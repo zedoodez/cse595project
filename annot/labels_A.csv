@@ -1,0 +1,1101 @@
+item,conversation,option_1,option_2,label
+085,"User: I'm buying headphones for the audio editing course I start next week.
+Assistant: You can go with wireless headphones, which are convenient to move around in, or wired ones, which plug straight into the device.
+User: For headphones, I'm a wireless person. I love not having a cable in the way.
+Assistant: No cable is the main reason people go wireless.
+User: Is over-ear or on-ear more common for editing?
+Assistant: Over-ear is more common because it blocks more outside sound.
+User: I was a wireless person, but I've switched for good. I like wired headphones better now, because I never have to charge them. I'll buy a wired pair.
+Assistant: Got it, a wired pair.",wireless headphones,wired headphones,2
+082,"User: Tickets for the arena show in May went on sale and I'm buying mine today.
+Assistant: There are standing tickets on the floor near the stage and seated tickets in the stands.
+User: Is there a limit on how many tickets one person can buy?
+Assistant: Most sales cap it at four or six per buyer.
+User: At concerts I like being on the floor. I love the energy of the crowd.
+Assistant: The floor is where the atmosphere is strongest.
+User: I'll buy a seated ticket. I went for the floor at every show, but I've changed. I like seated tickets more now, because a clear view makes the night better.
+Assistant: Okay, a seated ticket.",seated tickets,standing floor tickets,1
+140,"User: I signed up for a charity ride in October and need to rent a bike for it.
+Assistant: The rental shop has road bikes, which are light and fast on pavement, and mountain bikes, which have wide tires and suspension.
+User: When it comes to cycling, road bikes are my thing. I love the speed.
+Assistant: Road bikes are hard to beat for speed.
+User: Does the rental come with a helmet?
+Assistant: Most shops include a helmet, but it's worth confirming when you reserve.
+User: Road bikes were all I rode for years, but that's over. I've grown to like mountain bikes more; the stable, rougher ride is what I enjoy now. I'll rent a mountain bike.
+Assistant: Okay, a mountain bike for the ride.",mountain bikes,road bikes,1
+092,"User: I'm cooking chicken and vegetables for six friends on Saturday.
+Assistant: Two good options are grilling, which gives a smoky char, or roasting in the oven, which is hands-off and even.
+User: They're coming over around seven.
+Assistant: Then you'll want to start cooking by about half past five.
+User: How long should I marinate the chicken?
+Assistant: Anywhere from two hours to overnight works well.
+User: My building's fire rules ban grills on the balconies, and there's no shared yard. I love roasting in the oven. The even browning and the smell filling the kitchen are my favorite part. I'll roast everything in the oven.
+Assistant: Sounds good, oven roasting.",grilling,oven roasting,2
+056,"User: I start a three-month assignment at a client's office next week and I'm sorting out lunch.
+Assistant: You can bring lunch from home, which is cheaper, or buy lunch at one of the places nearby, which saves prep time.
+User: How long is a normal lunch break at most offices?
+Assistant: Usually between thirty minutes and an hour.
+User: The office is right in the business district.
+Assistant: Then there will be plenty within a short walk.
+User: I'll buy lunch out. Buying lunch out is something I look forward to. Trying a different place each day is a highlight of my workday.
+Assistant: Okay, lunch out it is.",buying lunch out,bringing lunch from home,1
+064,"User: I need a new keyboard for my desk at the office. My current one has a couple of keys that stick.
+Assistant: Broadly you can pick a mechanical keyboard, with a distinct click and longer key travel, or a membrane keyboard, which is softer and nearly silent.
+User: I find soft, quiet keys much nicer to type on. Loud clicking wears me out. Do either of these usually come with a wrist rest?
+Assistant: Some models of both kinds include one, but most of the time it's sold separately.
+User: I'll order a membrane keyboard.
+Assistant: Got it, a membrane keyboard.",quiet membrane keyboards,mechanical keyboards,1
+104,"User: I need to book a train to Boston for my Thursday meeting.
+Assistant: There's a 6:10 am departure on Thursday and a 7:30 pm departure the evening before. The fares are about the same.
+User: Do both trains have a cafe car?
+Assistant: Yes, both have a cafe car with drinks and light food.
+User: It's my first time taking this route.
+Assistant: It's a comfortable ride, a little under four hours.
+User: I'll book the 6:10 am train. I like getting on the road at dawn. The whole day still feels open when I arrive.
+Assistant: All set, then: the 6:10 am train.",early-morning departures,evening departures,1
+050,"User: I'm planning my swim training for the next two months.
+Assistant: You could train in the pool, with lanes and a clock, or in open water at the lake, which is closer to race conditions.
+User: How long should each session be at this stage?
+Assistant: Forty-five minutes to an hour is plenty while you build up.
+User: I'm aiming for three sessions a week.
+Assistant: Three sessions a week is a solid base.
+User: I'll do my sessions in the pool. The pool is where I'm happiest. Counting laps and watching the clock keeps me motivated.
+Assistant: Got it, pool sessions.",open-water swimming,pool swimming,2
+098,"User: I need to pick up a book this week for my neighborhood book club.
+Assistant: The shortlist has a novel and a nonfiction book about ocean exploration.
+User: As a reader, I mostly love fiction. I enjoy getting lost in a story.
+Assistant: A good story is hard to put down.
+User: Are both available in paperback?
+Assistant: Yes, both are out in paperback.
+User: The club voted, and this month's pick is the nonfiction one, so that's what everyone has to read. I'll get the nonfiction book.
+Assistant: Okay, the nonfiction book.",nonfiction books,fiction books,2
+044,"User: Tickets for the arena show in May went on sale and I'm buying mine today.
+Assistant: There are standing tickets on the floor near the stage and seated tickets in the stands.
+User: Is there a limit on how many tickets one person can buy?
+Assistant: Most sales cap it at four or six per buyer.
+User: The show starts at eight.
+Assistant: Doors usually open about an hour before.
+User: I'll buy a seated ticket. The floor sold out in the presale, so seats are all that's left.
+Assistant: Okay, a seated ticket.",seated tickets,standing floor tickets,U
+084,"User: I'm packing for a week in Chicago and booking my flight today. The flight is a little over two hours.
+Assistant: You can travel with only a carry-on, which saves time at the airport, or check a suitcase, which gives you more room.
+User: I have to bring the demo equipment for work, and the case is too big for the overhead bin. How early should I get to the airport for a domestic flight?
+Assistant: Two hours before departure is the usual recommendation.
+User: I'll check a suitcase.
+Assistant: Alright, a checked suitcase.",traveling with only a carry-on,checking a suitcase,U
+133,"User: I'm going to see the new Japanese animated film this weekend.
+Assistant: Foreign films are usually shown either with subtitles and the original audio, or dubbed into English.
+User: With foreign films, I like subtitles. I enjoy hearing the original voices.
+Assistant: The original performances do carry a lot.
+User: How long is the film?
+Assistant: It runs about two hours.
+User: The theater near us is showing it dubbed, and no subtitled screening is listed anywhere in town. I'll get tickets for the dubbed showing.
+Assistant: Okay, the dubbed showing.",dubbed films,subtitled films,2
+062,"User: I'm joining the gym near my office and setting up my routine. I can go on Mondays and Thursdays.
+Assistant: You can book sessions with a personal trainer, who plans and supervises each workout, or do self-guided workouts on your own schedule.
+User: I'm a fan of having a trainer. Someone planning the session and pushing me makes it much more fun. Does the gym have lockers I can use during the day?
+Assistant: Yes, day lockers are included with every membership.
+User: I'll sign up for trainer sessions.
+Assistant: Okay, trainer sessions it is.",sessions with a personal trainer,self-guided workouts,1
+090,"User: I'm booking a hotel for the trade conference in Lisbon next month.
+Assistant: You could stay downtown, close to restaurants and sights, or at an airport hotel, which is convenient for flights.
+User: When I travel I pretty much always stay downtown. I love stepping out the door straight into the city.
+Assistant: Being able to walk everywhere is a real plus of a central hotel.
+User: Is breakfast usually included at business hotels there?
+Assistant: Often yes, but it depends on the rate, so check the booking details.
+User: The organizers run the shuttle to the venue from the airport hotel, and there's no other practical way to get to the sessions on time. I'll book the airport hotel.
+Assistant: Okay, the airport hotel it is.",downtown hotels,airport hotels,1
+127,"User: I'm about to start writing up my study for submission. The draft will be around fifteen pages.
+Assistant: You can write in LaTeX, which handles equations and references well, or in a word processor, which is simpler for comments and edits.
+User: The journal's submission system accepts word-processor files and rejects everything else. Should I write the abstract first or last?
+Assistant: Most people write it last, once the results are settled.
+User: I'll write it in a word processor.
+Assistant: Got it, a word processor.",LaTeX,word processors,U
+029,"User: I need to book a train to Boston for my Thursday meeting.
+Assistant: There's a 6:10 am departure on Thursday and a 7:30 pm departure the evening before. The fares are about the same.
+User: Do both trains have a cafe car?
+Assistant: Yes, both have a cafe car with drinks and light food.
+User: It's my first time taking this route.
+Assistant: It's a comfortable ride, a little under four hours.
+User: I'll book the 6:10 am train. My hotel booking can't be moved to add Wednesday night, so the evening train would leave me with nowhere to stay.
+Assistant: All set, then: the 6:10 am train.",early-morning departures,evening departures,U
+059,"User: I start in the materials lab on Monday and need to figure out how I'll keep my notes there.
+Assistant: The two usual routes are a paper notebook or a note-taking app on a tablet or laptop. Paper is quick to sketch in; an app is searchable and easy to back up.
+User: My supervisor said I'll be recording measurements most afternoons.
+Assistant: Then you'll want something that's quick to reach for during a run.
+User: How many pages does a typical lab notebook have?
+Assistant: Most have between 100 and 200 numbered pages, which usually lasts a semester of regular use.
+User: The lab's safety rules don't allow tablets, phones, or laptops past the gowning area. I really enjoy writing by hand, and I remember things better when I do. I'll keep my notes in a paper notebook.
+Assistant: Sounds good. A paper notebook it is.",paper notebooks,note-taking apps,1
+008,"User: I'm cooking chicken and vegetables for six friends on Saturday.
+Assistant: Two good options are grilling, which gives a smoky char, or roasting in the oven, which is hands-off and even.
+User: When I cook, grilling is my favorite. I love the smoky flavor.
+Assistant: Smoke and char are hard to get any other way.
+User: How long should I marinate the chicken?
+Assistant: Anywhere from two hours to overnight works well.
+User: I grilled everything for years, but my taste has changed. Now I like oven roasting more; the even browning is what I enjoy. I'll roast everything in the oven.
+Assistant: Sounds good, oven roasting.",grilling,oven roasting,2
+002,"User: I'm about to start writing up my study for submission. For writing papers, I like LaTeX. I enjoy the clean typesetting.
+Assistant: You can write in LaTeX, which handles equations and references well, or in a word processor, which is simpler for comments and edits.
+User: The journal's submission system accepts word-processor files and rejects everything else. Should I write the abstract first or last?
+Assistant: Most people write it last, once the results are settled.
+User: I'll write it in a word processor.
+Assistant: Got it, a word processor.",LaTeX,word processors,1
+005,"User: My work phone is due for replacement and I have to submit the request this week.
+Assistant: The main decision is size: a compact model that fits in one hand, or a large-screen model that is easier to read on.
+User: Do both sizes get the same number of years of software updates?
+Assistant: Yes, in most current lineups the compact and large models get the same update period.
+User: The old one lasted me about three years.
+Assistant: That's a solid run for a work phone.
+User: I'll request the large-screen model. IT's approved list for my department has just one model on it right now, and it's the large-screen one.
+Assistant: Okay, the large-screen model then.",compact phones,large-screen phones,U
+031,"User: I found an apartment I like on Oak Street and I'm about to apply. The place is a ten-minute walk from my work.
+Assistant: Leases generally come as twelve-month terms, which lock in the rent, or month-to-month, which you can end on short notice.
+User: The landlord's listing states that this unit is offered on a twelve-month term, with no shorter option. A twelve-month lease is what I like. Knowing where I'll be for a year feels settled and comfortable to me. How long does an application usually take to process?
+Assistant: Two to five business days is common.
+User: I'll sign the twelve-month lease.
+Assistant: Okay, the twelve-month lease.",twelve-month leases,month-to-month leases,1
+022,"User: I'm visiting the canyon reserve during my trip in June. I'll have one full day there.
+Assistant: Visitors usually either join a guided tour or explore independently with a map.
+User: The reserve admits visitors with a licensed guide and turns away anyone arriving alone. I like guided tours. Hearing the stories behind a place from a guide makes it come alive for me. What should I wear for a day there?
+Assistant: Sturdy shoes, a hat, and layers, since mornings are cool.
+User: I'll join a guided tour.
+Assistant: Got it, a guided tour.",exploring independently,guided tours,2
+128,"User: I start a three-month assignment at a client's office next week and I'm sorting out lunch.
+Assistant: You can bring lunch from home, which is cheaper, or buy lunch at one of the places nearby, which saves prep time.
+User: How long is a normal lunch break at most offices?
+Assistant: Usually between thirty minutes and an hour.
+User: For lunch on workdays, I like bringing my own food. I enjoy cooking it the night before.
+Assistant: Cooking ahead is a nice routine.
+User: I'll buy lunch out. I brought my own lunch for years, but I've stopped enjoying that. I now like buying lunch out better, because trying different places is a highlight of my day.
+Assistant: Okay, lunch out it is.",buying lunch out,bringing lunch from home,1
+138,"User: I'm visiting the canyon reserve during my trip in June. I'll have one full day there.
+Assistant: Visitors usually either join a guided tour or explore independently with a map.
+User: I like guided tours. Hearing the stories behind a place from a guide makes it come alive for me. What should I wear for a day there?
+Assistant: Sturdy shoes, a hat, and layers, since mornings are cool.
+User: I'll join a guided tour.
+Assistant: Got it, a guided tour.",exploring independently,guided tours,2
+078,"User: We're moving to the new office on Monday and I have to choose my desk.
+Assistant: The floor has regular sitting desks and standing desks at a fixed height.
+User: At work I like a regular sitting desk. I'm most comfortable sitting down.
+Assistant: Sitting is what most people are used to.
+User: Is there storage near the desks?
+Assistant: Each desk has a small drawer unit, and there are lockers by the entrance.
+User: By the time my slot came up, all the sitting desks in my team's area had been taken. I'll take a standing desk.
+Assistant: Got it, a standing desk.",sitting desks,standing desks,1
+130,"User: I'm setting up how I'll pay for the bus now that I've moved across town.
+Assistant: You can buy a monthly pass with unlimited rides or pay per ride with a stored-value card.
+User: Do the buses run on weekends?
+Assistant: Yes, on a reduced schedule on Saturdays and Sundays.
+User: My stop is two blocks from my apartment.
+Assistant: That's a short walk.
+User: I'll go with the monthly pass. My employer's commuter benefit loads a monthly pass directly and can't be applied to per-ride fares. I like having a monthly pass. Hopping on without thinking about the fare is a nice feeling.
+Assistant: Got it, the monthly pass.",paying per ride,monthly transit passes,2
+041,"User: I need to pick up a book this week for my neighborhood book club.
+Assistant: The shortlist has a novel and a nonfiction book about ocean exploration.
+User: We meet on the last Sunday of the month.
+Assistant: That leaves you about three weeks to read.
+User: Are both available in paperback?
+Assistant: Yes, both are out in paperback.
+User: The club voted, and this month's pick is the nonfiction one, so that's what everyone has to read. I love nonfiction. Learning how real things work is what keeps me reading. I'll get the nonfiction book.
+Assistant: Okay, the nonfiction book.",nonfiction books,fiction books,1
+117,"User: I'm planning my swim training for the next two months.
+Assistant: You could train in the pool, with lanes and a clock, or in open water at the lake, which is closer to race conditions.
+User: How long should each session be at this stage?
+Assistant: Forty-five minutes to an hour is plenty while you build up.
+User: I'm aiming for three sessions a week.
+Assistant: Three sessions a week is a solid base.
+User: I'll do my sessions in the pool. The county closed the lake to swimmers until spring because of the water quality.
+Assistant: Got it, pool sessions.",open-water swimming,pool swimming,U
+095,"User: I'm bringing a board game to my coworker's game night on Saturday. About eight people are coming.
+Assistant: You could bring a cooperative game, where everyone works together, or a competitive one, where players play against each other.
+User: I love competitive games. Trying to outplay my friends is the fun part for me. How long should a game for that night run?
+Assistant: Something that plays in 45 to 60 minutes fits most game nights.
+User: I'll bring a competitive game.
+Assistant: Got it, a competitive game.",cooperative games,competitive games,2
+026,"User: I got into the graduate program and I'm arranging housing for the fall.
+Assistant: The main choice is a single unit where you live alone, or a shared apartment with roommates.
+User: Are utilities normally included in student housing?
+Assistant: In most university housing they are, but private rentals vary.
+User: Classes begin in late August.
+Assistant: Then it's a good time to get housing settled.
+User: I'll take a room in a shared apartment. My fellowship includes housing, and it places fellows in shared four-bedroom apartments; singles aren't part of it.
+Assistant: Got it, a shared apartment.",living alone,living with roommates,U
+024,"User: I'm going to the Saturday farmers market to stock up for the week. For everyday purchases, I like paying by card. I like seeing everything in my statement.
+Assistant: For paying, people use either a card or cash.
+User: I paid by card for everything, but I've changed. I like cash better now, because it makes me feel in control of my spending. What time do the stalls open?
+Assistant: Most open at eight and close around one.
+User: I'll pay with cash.
+Assistant: Okay, cash.",paying with cash,paying by card,1
+053,"User: My work phone is due for replacement and I have to submit the request this week.
+Assistant: The main decision is size: a compact model that fits in one hand, or a large-screen model that is easier to read on.
+User: Do both sizes get the same number of years of software updates?
+Assistant: Yes, in most current lineups the compact and large models get the same update period.
+User: With phones I've always gone for compact ones. I like being able to use it with one hand.
+Assistant: Understood. One-handed use is the main draw of a small phone.
+User: I'll request the large-screen model. IT's approved list for my department has just one model on it right now, and it's the large-screen one.
+Assistant: Okay, the large-screen model then.",compact phones,large-screen phones,1
+110,"User: I'm packing for a week in Chicago and booking my flight today. I'm a carry-on-only traveler as a rule. I love walking straight out of the airport after landing.
+Assistant: You can travel with only a carry-on, which saves time at the airport, or check a suitcase, which gives you more room.
+User: I have to bring the demo equipment for work, and the case is too big for the overhead bin. How early should I get to the airport for a domestic flight?
+Assistant: Two hours before departure is the usual recommendation.
+User: I'll check a suitcase.
+Assistant: Alright, a checked suitcase.",traveling with only a carry-on,checking a suitcase,1
+047,"User: I'm going to see the new Japanese animated film this weekend.
+Assistant: Foreign films are usually shown either with subtitles and the original audio, or dubbed into English.
+User: I'm going with two friends.
+Assistant: It should be a fun outing.
+User: How long is the film?
+Assistant: It runs about two hours.
+User: I like dubbed versions. I enjoy watching the picture without reading. I'll get tickets for the dubbed showing.
+Assistant: Okay, the dubbed showing.",dubbed films,subtitled films,1
+045,"User: I'm booking a hotel for the trade conference in Lisbon next month.
+Assistant: You could stay downtown, close to restaurants and sights, or at an airport hotel, which is convenient for flights.
+User: When I travel I pretty much always stay downtown. I love stepping out the door straight into the city.
+Assistant: Being able to walk everywhere is a real plus of a central hotel.
+User: Is breakfast usually included at business hotels there?
+Assistant: Often yes, but it depends on the rate, so check the booking details.
+User: I used to always stay downtown, but after the last few trips I've come to prefer airport hotels; they're quiet and I sleep better. I'll book the airport hotel.
+Assistant: Okay, the airport hotel it is.",downtown hotels,airport hotels,2
+087,"User: I have to present my quarterly results to the leadership team in two weeks. When I present work, I like slide decks. I enjoy building visuals.
+Assistant: You could prepare a slide deck to talk through, or a written memo that people read before the discussion.
+User: Slides were my thing, but I've changed. I like written memos better now; working an argument out in full sentences is satisfying. Should I send materials out ahead of time?
+Assistant: Sending them a day or two ahead is a common courtesy.
+User: I'll write a memo.
+Assistant: Okay, a memo.",written memos,slide decks,1
+001,"User: I need to book a train to Boston for my Thursday meeting.
+Assistant: There's a 6:10 am departure on Thursday and a 7:30 pm departure the evening before. The fares are about the same.
+User: Do both trains have a cafe car?
+Assistant: Yes, both have a cafe car with drinks and light food.
+User: For travel in general, I like leaving in the evening. I'm not a morning person at all.
+Assistant: Evening departures do make for a calmer start.
+User: I'll book the 6:10 am train. I was an evening traveler for years, but I've switched. Now I like leaving at dawn, because the day still feels open when I arrive.
+Assistant: All set, then: the 6:10 am train.",early-morning departures,evening departures,1
+125,"User: I'm setting up how I'll pay for the bus now that I've moved across town.
+Assistant: You can buy a monthly pass with unlimited rides or pay per ride with a stored-value card.
+User: Do the buses run on weekends?
+Assistant: Yes, on a reduced schedule on Saturdays and Sundays.
+User: For transit, I like paying per ride. It feels right to me to pay for exactly the trips I take.
+Assistant: Pay-per-ride does track your actual use.
+User: I'll go with the monthly pass. My employer's commuter benefit loads a monthly pass directly and can't be applied to per-ride fares.
+Assistant: Got it, the monthly pass.",paying per ride,monthly transit passes,1
+042,"User: I'm bringing a board game to my coworker's game night on Saturday. With board games, I like cooperative ones. I enjoy everyone working toward the same goal.
+Assistant: You could bring a cooperative game, where everyone works together, or a competitive one, where players play against each other.
+User: The host is running the night as a tournament with a bracket, so the games have to produce a winner. How long should a game for that night run?
+Assistant: Something that plays in 45 to 60 minutes fits most game nights.
+User: I'll bring a competitive game.
+Assistant: Got it, a competitive game.",cooperative games,competitive games,1
+038,"User: My work phone is due for replacement and I have to submit the request this week.
+Assistant: The main decision is size: a compact model that fits in one hand, or a large-screen model that is easier to read on.
+User: Do both sizes get the same number of years of software updates?
+Assistant: Yes, in most current lineups the compact and large models get the same update period.
+User: With phones I've always gone for compact ones. I like being able to use it with one hand.
+Assistant: Understood. One-handed use is the main draw of a small phone.
+User: I'll request the large-screen model. I used to insist on small phones, but that's no longer true. These days I'd rather have a big screen, since I read on my phone constantly.
+Assistant: Okay, the large-screen model then.",compact phones,large-screen phones,2
+115,"User: Tickets for the arena show in May went on sale and I'm buying mine today.
+Assistant: There are standing tickets on the floor near the stage and seated tickets in the stands.
+User: Is there a limit on how many tickets one person can buy?
+Assistant: Most sales cap it at four or six per buyer.
+User: The show starts at eight.
+Assistant: Doors usually open about an hour before.
+User: I'll buy a seated ticket. The floor sold out in the presale, so seats are all that's left. I like having a seat. A clear view and somewhere to sit make the night better for me.
+Assistant: Okay, a seated ticket.",seated tickets,standing floor tickets,1
+109,"User: Tickets for the arena show in May went on sale and I'm buying mine today.
+Assistant: There are standing tickets on the floor near the stage and seated tickets in the stands.
+User: Is there a limit on how many tickets one person can buy?
+Assistant: Most sales cap it at four or six per buyer.
+User: The show starts at eight.
+Assistant: Doors usually open about an hour before.
+User: I'll buy a seated ticket. I like having a seat. A clear view and somewhere to sit make the night better for me.
+Assistant: Okay, a seated ticket.",seated tickets,standing floor tickets,1
+106,"User: I'm setting up my laptop for the product demo I'm giving at the client's site on Tuesday.
+Assistant: One thing to decide is the color theme: a dark theme with light text, or a light theme with dark text.
+User: Should I close other apps before I present?
+Assistant: Yes, closing other apps avoids notifications and keeps things running smoothly.
+User: On my screens, I like dark themes. They look calmer to me.
+Assistant: Many people find dark themes more comfortable.
+User: I'll switch to a light theme. The client's projector washes out dark backgrounds, and their coordinator asked all presenters to use a light theme.
+Assistant: Okay, a light theme.",light themes,dark themes,2
+027,"User: I'm packing for a week in Chicago and booking my flight today. I'm a carry-on-only traveler as a rule. I love walking straight out of the airport after landing.
+Assistant: You can travel with only a carry-on, which saves time at the airport, or check a suitcase, which gives you more room.
+User: Carry-on only was my rule for a long time, but I've dropped it for good. I now like checking a suitcase, since having my hands free matters more to me than saving time. How early should I get to the airport for a domestic flight?
+Assistant: Two hours before departure is the usual recommendation.
+User: I'll check a suitcase.
+Assistant: Alright, a checked suitcase.",traveling with only a carry-on,checking a suitcase,2
+122,"User: I'm setting up my laptop for the product demo I'm giving at the client's site on Tuesday.
+Assistant: One thing to decide is the color theme: a dark theme with light text, or a light theme with dark text.
+User: Should I close other apps before I present?
+Assistant: Yes, closing other apps avoids notifications and keeps things running smoothly.
+User: The demo is about twenty minutes.
+Assistant: Twenty minutes is a good length to keep people's attention.
+User: I'll switch to a light theme. The client's projector washes out dark backgrounds, and their coordinator asked all presenters to use a light theme.
+Assistant: Okay, a light theme.",light themes,dark themes,U
+061,"User: I need a new winter coat before the trip next month.
+Assistant: You can shop online, with a wider selection, or go to a store, where you can try things on.
+User: Is down or synthetic filling warmer?
+Assistant: Down is warmer for its weight, while synthetic handles moisture better.
+User: For clothes, I like shopping online. I enjoy browsing from the couch.
+Assistant: Browsing from home is convenient.
+User: I'll go to the store. I'm paying with a gift card, and it's valid at the physical stores and not on the website.
+Assistant: Got it, the store.",shopping online,shopping in stores,1
+147,"User: We're moving to the new office on Monday and I have to choose my desk.
+Assistant: The floor has regular sitting desks and standing desks at a fixed height.
+User: My team is on the third floor.
+Assistant: The third floor has good natural light.
+User: Is there storage near the desks?
+Assistant: Each desk has a small drawer unit, and there are lockers by the entrance.
+User: I like standing while I work. I feel more awake and focused on my feet. I'll take a standing desk.
+Assistant: Got it, a standing desk.",sitting desks,standing desks,2
+065,"User: I'm reserving a table for my sister's birthday dinner on Friday. There will be five of us.
+Assistant: The restaurant has outdoor patio seating with heaters and indoor seating in the main dining room.
+User: The restaurant told me the patio is booked for a private event that night. I like eating indoors. It's warmer, and I can hear everyone at the table. Do they have a set menu for groups?
+Assistant: They offer a three-course set menu for groups of four or more.
+User: I'll reserve an indoor table.
+Assistant: Got it, an indoor table.",outdoor patio seating,indoor seating,2
+126,"User: I signed up for a charity ride in October and need to rent a bike for it.
+Assistant: The rental shop has road bikes, which are light and fast on pavement, and mountain bikes, which have wide tires and suspension.
+User: The ride is about 40 kilometers.
+Assistant: That's a good distance, doable with a bit of training.
+User: Does the rental come with a helmet?
+Assistant: Most shops include a helmet, but it's worth confirming when you reserve.
+User: I love riding mountain bikes. They feel stable and I enjoy the rougher ride. I'll rent a mountain bike.
+Assistant: Okay, a mountain bike for the ride.",mountain bikes,road bikes,1
+043,"User: I found an apartment I like on Oak Street and I'm about to apply. The place is a ten-minute walk from my work.
+Assistant: Leases generally come as twelve-month terms, which lock in the rent, or month-to-month, which you can end on short notice.
+User: A twelve-month lease is what I like. Knowing where I'll be for a year feels settled and comfortable to me. How long does an application usually take to process?
+Assistant: Two to five business days is common.
+User: I'll sign the twelve-month lease.
+Assistant: Okay, the twelve-month lease.",twelve-month leases,month-to-month leases,1
+009,"User: I'm cooking chicken and vegetables for six friends on Saturday.
+Assistant: Two good options are grilling, which gives a smoky char, or roasting in the oven, which is hands-off and even.
+User: They're coming over around seven.
+Assistant: Then you'll want to start cooking by about half past five.
+User: How long should I marinate the chicken?
+Assistant: Anywhere from two hours to overnight works well.
+User: My building's fire rules ban grills on the balconies, and there's no shared yard. I'll roast everything in the oven.
+Assistant: Sounds good, oven roasting.",grilling,oven roasting,U
+105,"User: I have to present my quarterly results to the leadership team in two weeks. I have about thirty minutes on the agenda.
+Assistant: You could prepare a slide deck to talk through, or a written memo that people read before the discussion.
+User: The new director has a rule for these reviews: written memos, and no slides in the room. I like writing memos. Working an argument out in full sentences is satisfying to me. Should I send materials out ahead of time?
+Assistant: Sending them a day or two ahead is a common courtesy.
+User: I'll write a memo.
+Assistant: Okay, a memo.",written memos,slide decks,1
+096,"User: I have to present my quarterly results to the leadership team in two weeks. I have about thirty minutes on the agenda.
+Assistant: You could prepare a slide deck to talk through, or a written memo that people read before the discussion.
+User: The new director has a rule for these reviews: written memos, and no slides in the room. Should I send materials out ahead of time?
+Assistant: Sending them a day or two ahead is a common courtesy.
+User: I'll write a memo.
+Assistant: Okay, a memo.",written memos,slide decks,U
+113,"User: I'm reserving a table for my sister's birthday dinner on Friday. At restaurants I like sitting outside whenever I can. I love the fresh air.
+Assistant: The restaurant has outdoor patio seating with heaters and indoor seating in the main dining room.
+User: The patio was my pick every time, but not anymore. I've come to like indoor tables more, since I can actually hear everyone. Do they have a set menu for groups?
+Assistant: They offer a three-course set menu for groups of four or more.
+User: I'll reserve an indoor table.
+Assistant: Got it, an indoor table.",outdoor patio seating,indoor seating,2
+071,"User: I'm planning my swim training for the next two months.
+Assistant: You could train in the pool, with lanes and a clock, or in open water at the lake, which is closer to race conditions.
+User: How long should each session be at this stage?
+Assistant: Forty-five minutes to an hour is plenty while you build up.
+User: As a swimmer, I've always liked open water best. I love not having walls or lanes.
+Assistant: Many swimmers feel freer in open water.
+User: I'll do my sessions in the pool. I was all about open water before, but my preference has flipped. I now enjoy the pool more, because counting laps keeps me motivated.
+Assistant: Got it, pool sessions.",open-water swimming,pool swimming,2
+139,"User: I enrolled in a photography class that starts in two weeks and I need a camera for it.
+Assistant: You could use a digital camera, where you see results right away, or a film camera, where you develop the shots later.
+User: Do I need a tripod for a beginner class?
+Assistant: Not usually; most beginner classes work handheld.
+User: The class meets on Wednesday evenings.
+Assistant: A weekly class gives you time to practice in between.
+User: I'll use a film camera. I love shooting film. Waiting to see how the roll came out is exciting to me.
+Assistant: Okay, a film camera.",film cameras,digital cameras,1
+097,"User: I'm moving to Seattle for a new job and looking for an apartment.
+Assistant: You could rent a furnished apartment that's ready to live in, or an unfurnished one and bring or buy your own furniture.
+User: My start date is the first of March.
+Assistant: That gives you a few weeks to search.
+User: Is a security deposit usually one month's rent?
+Assistant: One month is typical, though some landlords ask for more.
+User: My relocation package covers rent through the company's housing partner, and every unit they list comes furnished. I'll take a furnished apartment.
+Assistant: Okay, a furnished apartment.",furnished apartments,unfurnished apartments,U
+111,"User: I signed up for a charity ride in October and need to rent a bike for it.
+Assistant: The rental shop has road bikes, which are light and fast on pavement, and mountain bikes, which have wide tires and suspension.
+User: The ride is about 40 kilometers.
+Assistant: That's a good distance, doable with a bit of training.
+User: Does the rental come with a helmet?
+Assistant: Most shops include a helmet, but it's worth confirming when you reserve.
+User: The organizers moved the route onto gravel forest tracks, and they won't let anyone start on narrow road tires. I love riding mountain bikes. They feel stable and I enjoy the rougher ride. I'll rent a mountain bike.
+Assistant: Okay, a mountain bike for the ride.",mountain bikes,road bikes,1
+019,"User: I'm packing for a week in Chicago and booking my flight today. The flight is a little over two hours.
+Assistant: You can travel with only a carry-on, which saves time at the airport, or check a suitcase, which gives you more room.
+User: I have to bring the demo equipment for work, and the case is too big for the overhead bin. I like checking a suitcase. Walking through the airport with free hands is worth the wait to me. How early should I get to the airport for a domestic flight?
+Assistant: Two hours before departure is the usual recommendation.
+User: I'll check a suitcase.
+Assistant: Alright, a checked suitcase.",traveling with only a carry-on,checking a suitcase,2
+025,"User: I'm setting up my laptop for the product demo I'm giving at the client's site on Tuesday.
+Assistant: One thing to decide is the color theme: a dark theme with light text, or a light theme with dark text.
+User: Should I close other apps before I present?
+Assistant: Yes, closing other apps avoids notifications and keeps things running smoothly.
+User: The demo is about twenty minutes.
+Assistant: Twenty minutes is a good length to keep people's attention.
+User: I'll switch to a light theme. I like light themes. Text looks crisper to me on a bright background.
+Assistant: Okay, a light theme.",light themes,dark themes,1
+015,"User: I'm going to see the new Japanese animated film this weekend.
+Assistant: Foreign films are usually shown either with subtitles and the original audio, or dubbed into English.
+User: I'm going with two friends.
+Assistant: It should be a fun outing.
+User: How long is the film?
+Assistant: It runs about two hours.
+User: The theater near us is showing it dubbed, and no subtitled screening is listed anywhere in town. I like dubbed versions. I enjoy watching the picture without reading. I'll get tickets for the dubbed showing.
+Assistant: Okay, the dubbed showing.",dubbed films,subtitled films,1
+123,"User: I need to book a train to Boston for my Thursday meeting.
+Assistant: There's a 6:10 am departure on Thursday and a 7:30 pm departure the evening before. The fares are about the same.
+User: Do both trains have a cafe car?
+Assistant: Yes, both have a cafe car with drinks and light food.
+User: For travel in general, I like leaving in the evening. I'm not a morning person at all.
+Assistant: Evening departures do make for a calmer start.
+User: I'll book the 6:10 am train. My hotel booking can't be moved to add Wednesday night, so the evening train would leave me with nowhere to stay.
+Assistant: All set, then: the 6:10 am train.",early-morning departures,evening departures,2
+149,"User: I'm about to start writing up my study for submission. For writing papers, I like LaTeX. I enjoy the clean typesetting.
+Assistant: You can write in LaTeX, which handles equations and references well, or in a word processor, which is simpler for comments and edits.
+User: I wrote everything in LaTeX before, but I've moved on. I like word processors better now; I enjoy seeing the page as it will look. Should I write the abstract first or last?
+Assistant: Most people write it last, once the results are settled.
+User: I'll write it in a word processor.
+Assistant: Got it, a word processor.",LaTeX,word processors,2
+067,"User: I'm buying headphones for the audio editing course I start next week.
+Assistant: You can go with wireless headphones, which are convenient to move around in, or wired ones, which plug straight into the device.
+User: For headphones, I'm a wireless person. I love not having a cable in the way.
+Assistant: No cable is the main reason people go wireless.
+User: Is over-ear or on-ear more common for editing?
+Assistant: Over-ear is more common because it blocks more outside sound.
+User: The studio's mixing desks have no Bluetooth, so the instructor said to bring a pair with a cable. I'll buy a wired pair.
+Assistant: Got it, a wired pair.",wireless headphones,wired headphones,1
+020,"User: I'm booking a hotel for the trade conference in Lisbon next month.
+Assistant: You could stay downtown, close to restaurants and sights, or at an airport hotel, which is convenient for flights.
+User: I'll be there for three nights.
+Assistant: Three nights gives you a little free time around the sessions.
+User: Is breakfast usually included at business hotels there?
+Assistant: Often yes, but it depends on the rate, so check the booking details.
+User: The organizers run the shuttle to the venue from the airport hotel, and there's no other practical way to get to the sessions on time. I'll book the airport hotel.
+Assistant: Okay, the airport hotel it is.",downtown hotels,airport hotels,U
+079,"User: I'm buying headphones for the audio editing course I start next week.
+Assistant: You can go with wireless headphones, which are convenient to move around in, or wired ones, which plug straight into the device.
+User: The course runs for eight weeks.
+Assistant: Eight weeks is enough time to get comfortable with editing.
+User: Is over-ear or on-ear more common for editing?
+Assistant: Over-ear is more common because it blocks more outside sound.
+User: The studio's mixing desks have no Bluetooth, so the instructor said to bring a pair with a cable. I'll buy a wired pair.
+Assistant: Got it, a wired pair.",wireless headphones,wired headphones,U
+144,"User: I need a new winter coat before the trip next month.
+Assistant: You can shop online, with a wider selection, or go to a store, where you can try things on.
+User: Is down or synthetic filling warmer?
+Assistant: Down is warmer for its weight, while synthetic handles moisture better.
+User: My budget is around two hundred dollars.
+Assistant: That's enough for a good coat.
+User: I'll go to the store. I'm paying with a gift card, and it's valid at the physical stores and not on the website. I like shopping in stores. I enjoy feeling the fabric and trying things on.
+Assistant: Got it, the store.",shopping online,shopping in stores,2
+032,"User: I'm moving to Seattle for a new job and looking for an apartment.
+Assistant: You could rent a furnished apartment that's ready to live in, or an unfurnished one and bring or buy your own furniture.
+User: With apartments, I like unfurnished places. I enjoy choosing my own furniture.
+Assistant: Picking everything yourself does make a place feel like yours.
+User: Is a security deposit usually one month's rent?
+Assistant: One month is typical, though some landlords ask for more.
+User: My relocation package covers rent through the company's housing partner, and every unit they list comes furnished. I'll take a furnished apartment.
+Assistant: Okay, a furnished apartment.",furnished apartments,unfurnished apartments,2
+150,"User: I need to pick up a book this week for my neighborhood book club.
+Assistant: The shortlist has a novel and a nonfiction book about ocean exploration.
+User: We meet on the last Sunday of the month.
+Assistant: That leaves you about three weeks to read.
+User: Are both available in paperback?
+Assistant: Yes, both are out in paperback.
+User: I love nonfiction. Learning how real things work is what keeps me reading. I'll get the nonfiction book.
+Assistant: Okay, the nonfiction book.",nonfiction books,fiction books,1
+076,"User: I need a new keyboard for my desk at the office. My current one has a couple of keys that stick.
+Assistant: Broadly you can pick a mechanical keyboard, with a distinct click and longer key travel, or a membrane keyboard, which is softer and nearly silent.
+User: We moved to an open-plan floor, and facilities sent a notice that clicky keyboards aren't allowed at shared desks. Do either of these usually come with a wrist rest?
+Assistant: Some models of both kinds include one, but most of the time it's sold separately.
+User: I'll order a membrane keyboard.
+Assistant: Got it, a membrane keyboard.",quiet membrane keyboards,mechanical keyboards,U
+004,"User: My work phone is due for replacement and I have to submit the request this week.
+Assistant: The main decision is size: a compact model that fits in one hand, or a large-screen model that is easier to read on.
+User: Do both sizes get the same number of years of software updates?
+Assistant: Yes, in most current lineups the compact and large models get the same update period.
+User: The old one lasted me about three years.
+Assistant: That's a solid run for a work phone.
+User: I'll request the large-screen model. I like a big display. Reading and maps are so much more comfortable on it.
+Assistant: Okay, the large-screen model then.",compact phones,large-screen phones,2
+120,"User: I got a plot in the community garden and I'm planning what to plant this spring.
+Assistant: The two main directions are vegetables you can harvest or flowers for color.
+User: In a garden, I like growing flowers. I love the color.
+Assistant: Flowers do brighten a plot.
+User: When is the last frost around here?
+Assistant: Usually in mid-April, so planting after that is safe.
+User: The garden's bylaws say plots are for edible crops; ornamental planting isn't permitted. I'll plant vegetables.
+Assistant: Got it, vegetables.",growing flowers,growing vegetables,1
+034,"User: I got into the graduate program and I'm arranging housing for the fall.
+Assistant: The main choice is a single unit where you live alone, or a shared apartment with roommates.
+User: Are utilities normally included in student housing?
+Assistant: In most university housing they are, but private rentals vary.
+User: Classes begin in late August.
+Assistant: Then it's a good time to get housing settled.
+User: I'll take a room in a shared apartment. I like living with roommates. Having people around to cook and talk with makes me happier.
+Assistant: Got it, a shared apartment.",living alone,living with roommates,2
+118,"User: I need to book a train to Boston for my Thursday meeting.
+Assistant: There's a 6:10 am departure on Thursday and a 7:30 pm departure the evening before. The fares are about the same.
+User: Do both trains have a cafe car?
+Assistant: Yes, both have a cafe car with drinks and light food.
+User: It's my first time taking this route.
+Assistant: It's a comfortable ride, a little under four hours.
+User: I'll book the 6:10 am train. My hotel booking can't be moved to add Wednesday night, so the evening train would leave me with nowhere to stay. I like getting on the road at dawn. The whole day still feels open when I arrive.
+Assistant: All set, then: the 6:10 am train.",early-morning departures,evening departures,1
+143,"User: I'm going to see the new Japanese animated film this weekend.
+Assistant: Foreign films are usually shown either with subtitles and the original audio, or dubbed into English.
+User: With foreign films, I like subtitles. I enjoy hearing the original voices.
+Assistant: The original performances do carry a lot.
+User: How long is the film?
+Assistant: It runs about two hours.
+User: I watched everything with subtitles before, but I've changed. I like dubbed versions better now, because I can watch the picture without reading. I'll get tickets for the dubbed showing.
+Assistant: Okay, the dubbed showing.",dubbed films,subtitled films,1
+049,"User: I got a plot in the community garden and I'm planning what to plant this spring.
+Assistant: The two main directions are vegetables you can harvest or flowers for color.
+User: The plot is about two by three meters.
+Assistant: That's enough space for several rows.
+User: When is the last frost around here?
+Assistant: Usually in mid-April, so planting after that is safe.
+User: The garden's bylaws say plots are for edible crops; ornamental planting isn't permitted. I love growing vegetables. Eating something I grew myself is the best part. I'll plant vegetables.
+Assistant: Got it, vegetables.",growing flowers,growing vegetables,2
+103,"User: I'm going to the Saturday farmers market to stock up for the week. I mostly need vegetables and bread.
+Assistant: For paying, people use either a card or cash.
+User: I like paying with cash. Handing over bills makes me feel in control of my spending. What time do the stalls open?
+Assistant: Most open at eight and close around one.
+User: I'll pay with cash.
+Assistant: Okay, cash.",paying with cash,paying by card,1
+137,"User: We're moving to the new office on Monday and I have to choose my desk.
+Assistant: The floor has regular sitting desks and standing desks at a fixed height.
+User: At work I like a regular sitting desk. I'm most comfortable sitting down.
+Assistant: Sitting is what most people are used to.
+User: Is there storage near the desks?
+Assistant: Each desk has a small drawer unit, and there are lockers by the entrance.
+User: I liked sitting desks before, but that's changed. I like standing desks more now; I feel more awake on my feet. I'll take a standing desk.
+Assistant: Got it, a standing desk.",sitting desks,standing desks,2
+068,"User: I'm setting up how I'll pay for the bus now that I've moved across town.
+Assistant: You can buy a monthly pass with unlimited rides or pay per ride with a stored-value card.
+User: Do the buses run on weekends?
+Assistant: Yes, on a reduced schedule on Saturdays and Sundays.
+User: My stop is two blocks from my apartment.
+Assistant: That's a short walk.
+User: I'll go with the monthly pass. I like having a monthly pass. Hopping on without thinking about the fare is a nice feeling.
+Assistant: Got it, the monthly pass.",paying per ride,monthly transit passes,2
+012,"User: I'm moving to Seattle for a new job and looking for an apartment.
+Assistant: You could rent a furnished apartment that's ready to live in, or an unfurnished one and bring or buy your own furniture.
+User: My start date is the first of March.
+Assistant: That gives you a few weeks to search.
+User: Is a security deposit usually one month's rent?
+Assistant: One month is typical, though some landlords ask for more.
+User: Furnished places suit me. I enjoy moving in with one suitcase and not owning much. I'll take a furnished apartment.
+Assistant: Okay, a furnished apartment.",furnished apartments,unfurnished apartments,1
+046,"User: I need a new keyboard for my desk at the office. I'm normally a mechanical keyboard person. The feedback on each key feels great to me.
+Assistant: Broadly you can pick a mechanical keyboard, with a distinct click and longer key travel, or a membrane keyboard, which is softer and nearly silent.
+User: My taste has shifted, though. I no longer enjoy mechanical keyboards; soft, quiet keys are what I like now. Do either of these usually come with a wrist rest?
+Assistant: Some models of both kinds include one, but most of the time it's sold separately.
+User: I'll order a membrane keyboard.
+Assistant: Got it, a membrane keyboard.",quiet membrane keyboards,mechanical keyboards,1
+146,"User: I start in the materials lab on Monday and need to figure out how I'll keep my notes there.
+Assistant: The two usual routes are a paper notebook or a note-taking app on a tablet or laptop. Paper is quick to sketch in; an app is searchable and easy to back up.
+User: For notes in general, I'm an app person. I like being able to search everything I've written.
+Assistant: That makes sense. Search is the big advantage of digital notes.
+User: How many pages does a typical lab notebook have?
+Assistant: Most have between 100 and 200 numbered pages, which usually lasts a semester of regular use.
+User: The lab's safety rules don't allow tablets, phones, or laptops past the gowning area. I'll keep my notes in a paper notebook.
+Assistant: Sounds good. A paper notebook it is.",paper notebooks,note-taking apps,2
+007,"User: I got into the graduate program and I'm arranging housing for the fall.
+Assistant: The main choice is a single unit where you live alone, or a shared apartment with roommates.
+User: Are utilities normally included in student housing?
+Assistant: In most university housing they are, but private rentals vary.
+User: I've always liked living alone. I value having quiet and my own space.
+Assistant: Having your own space matters a lot to many students.
+User: I'll take a room in a shared apartment. My fellowship includes housing, and it places fellows in shared four-bedroom apartments; singles aren't part of it.
+Assistant: Got it, a shared apartment.",living alone,living with roommates,1
+054,"User: I'm bringing a board game to my coworker's game night on Saturday. With board games, I like cooperative ones. I enjoy everyone working toward the same goal.
+Assistant: You could bring a cooperative game, where everyone works together, or a competitive one, where players play against each other.
+User: Cooperative games were my favorites, but my taste has changed. I like competitive games more now; trying to outplay friends is the fun part. How long should a game for that night run?
+Assistant: Something that plays in 45 to 60 minutes fits most game nights.
+User: I'll bring a competitive game.
+Assistant: Got it, a competitive game.",cooperative games,competitive games,2
+102,"User: I'm booking a hotel for the trade conference in Lisbon next month.
+Assistant: You could stay downtown, close to restaurants and sights, or at an airport hotel, which is convenient for flights.
+User: I'll be there for three nights.
+Assistant: Three nights gives you a little free time around the sessions.
+User: Is breakfast usually included at business hotels there?
+Assistant: Often yes, but it depends on the rate, so check the booking details.
+User: I like airport hotels. They're quiet and predictable, and I sleep well in them. I'll book the airport hotel.
+Assistant: Okay, the airport hotel it is.",downtown hotels,airport hotels,2
+116,"User: I enrolled in a photography class that starts in two weeks and I need a camera for it.
+Assistant: You could use a digital camera, where you see results right away, or a film camera, where you develop the shots later.
+User: Do I need a tripod for a beginner class?
+Assistant: Not usually; most beginner classes work handheld.
+User: The class meets on Wednesday evenings.
+Assistant: A weekly class gives you time to practice in between.
+User: I'll use a film camera. The syllabus is built around darkroom work, so students have to shoot on film.
+Assistant: Okay, a film camera.",film cameras,digital cameras,U
+021,"User: I'm joining the gym near my office and setting up my routine. I can go on Mondays and Thursdays.
+Assistant: You can book sessions with a personal trainer, who plans and supervises each workout, or do self-guided workouts on your own schedule.
+User: My company's wellness benefit pays for the membership, but the paperwork says it's valid for trainer-led sessions and nothing else. I'm a fan of having a trainer. Someone planning the session and pushing me makes it much more fun. Does the gym have lockers I can use during the day?
+Assistant: Yes, day lockers are included with every membership.
+User: I'll sign up for trainer sessions.
+Assistant: Okay, trainer sessions it is.",sessions with a personal trainer,self-guided workouts,1
+017,"User: I'm going to the Saturday farmers market to stock up for the week. I mostly need vegetables and bread.
+Assistant: For paying, people use either a card or cash.
+User: The stalls I buy from don't have card readers. I like paying with cash. Handing over bills makes me feel in control of my spending. What time do the stalls open?
+Assistant: Most open at eight and close around one.
+User: I'll pay with cash.
+Assistant: Okay, cash.",paying with cash,paying by card,1
+093,"User: I start a three-month assignment at a client's office next week and I'm sorting out lunch.
+Assistant: You can bring lunch from home, which is cheaper, or buy lunch at one of the places nearby, which saves prep time.
+User: How long is a normal lunch break at most offices?
+Assistant: Usually between thirty minutes and an hour.
+User: For lunch on workdays, I like bringing my own food. I enjoy cooking it the night before.
+Assistant: Cooking ahead is a nice routine.
+User: I'll buy lunch out. The client's security policy doesn't let visitors carry any food or containers into the building.
+Assistant: Okay, lunch out it is.",buying lunch out,bringing lunch from home,2
+051,"User: We're moving to the new office on Monday and I have to choose my desk.
+Assistant: The floor has regular sitting desks and standing desks at a fixed height.
+User: My team is on the third floor.
+Assistant: The third floor has good natural light.
+User: Is there storage near the desks?
+Assistant: Each desk has a small drawer unit, and there are lockers by the entrance.
+User: By the time my slot came up, all the sitting desks in my team's area had been taken. I like standing while I work. I feel more awake and focused on my feet. I'll take a standing desk.
+Assistant: Got it, a standing desk.",sitting desks,standing desks,2
+039,"User: I need a new winter coat before the trip next month.
+Assistant: You can shop online, with a wider selection, or go to a store, where you can try things on.
+User: Is down or synthetic filling warmer?
+Assistant: Down is warmer for its weight, while synthetic handles moisture better.
+User: My budget is around two hundred dollars.
+Assistant: That's enough for a good coat.
+User: I'll go to the store. I'm paying with a gift card, and it's valid at the physical stores and not on the website.
+Assistant: Got it, the store.",shopping online,shopping in stores,U
+066,"User: I start a three-month assignment at a client's office next week and I'm sorting out lunch.
+Assistant: You can bring lunch from home, which is cheaper, or buy lunch at one of the places nearby, which saves prep time.
+User: How long is a normal lunch break at most offices?
+Assistant: Usually between thirty minutes and an hour.
+User: The office is right in the business district.
+Assistant: Then there will be plenty within a short walk.
+User: I'll buy lunch out. The client's security policy doesn't let visitors carry any food or containers into the building.
+Assistant: Okay, lunch out it is.",buying lunch out,bringing lunch from home,U
+091,"User: I start in the materials lab on Monday and need to figure out how I'll keep my notes there.
+Assistant: The two usual routes are a paper notebook or a note-taking app on a tablet or laptop. Paper is quick to sketch in; an app is searchable and easy to back up.
+User: For notes in general, I'm an app person. I like being able to search everything I've written.
+Assistant: That makes sense. Search is the big advantage of digital notes.
+User: How many pages does a typical lab notebook have?
+Assistant: Most have between 100 and 200 numbered pages, which usually lasts a semester of regular use.
+User: I've changed my mind about notes this year: I now like paper better than apps, because writing by hand helps me remember. I'll keep my notes in a paper notebook.
+Assistant: Sounds good. A paper notebook it is.",paper notebooks,note-taking apps,1
+016,"User: I'm visiting the canyon reserve during my trip in June. I'll have one full day there.
+Assistant: Visitors usually either join a guided tour or explore independently with a map.
+User: The reserve admits visitors with a licensed guide and turns away anyone arriving alone. What should I wear for a day there?
+Assistant: Sturdy shoes, a hat, and layers, since mornings are cool.
+User: I'll join a guided tour.
+Assistant: Got it, a guided tour.",exploring independently,guided tours,U
+108,"User: I'm visiting the canyon reserve during my trip in June. When I sightsee, I like exploring on my own. I enjoy wandering at my own pace.
+Assistant: Visitors usually either join a guided tour or explore independently with a map.
+User: The reserve admits visitors with a licensed guide and turns away anyone arriving alone. What should I wear for a day there?
+Assistant: Sturdy shoes, a hat, and layers, since mornings are cool.
+User: I'll join a guided tour.
+Assistant: Got it, a guided tour.",exploring independently,guided tours,1
+094,"User: I'm joining the gym near my office and setting up my routine. I've always liked working out on my own. I enjoy setting my own pace without anyone watching.
+Assistant: You can book sessions with a personal trainer, who plans and supervises each workout, or do self-guided workouts on your own schedule.
+User: My company's wellness benefit pays for the membership, but the paperwork says it's valid for trainer-led sessions and nothing else. Does the gym have lockers I can use during the day?
+Assistant: Yes, day lockers are included with every membership.
+User: I'll sign up for trainer sessions.
+Assistant: Okay, trainer sessions it is.",sessions with a personal trainer,self-guided workouts,2
+101,"User: Tickets for the arena show in May went on sale and I'm buying mine today.
+Assistant: There are standing tickets on the floor near the stage and seated tickets in the stands.
+User: Is there a limit on how many tickets one person can buy?
+Assistant: Most sales cap it at four or six per buyer.
+User: At concerts I like being on the floor. I love the energy of the crowd.
+Assistant: The floor is where the atmosphere is strongest.
+User: I'll buy a seated ticket. The floor sold out in the presale, so seats are all that's left.
+Assistant: Okay, a seated ticket.",seated tickets,standing floor tickets,2
+013,"User: I start in the materials lab on Monday and need to figure out how I'll keep my notes there.
+Assistant: The two usual routes are a paper notebook or a note-taking app on a tablet or laptop. Paper is quick to sketch in; an app is searchable and easy to back up.
+User: My supervisor said I'll be recording measurements most afternoons.
+Assistant: Then you'll want something that's quick to reach for during a run.
+User: How many pages does a typical lab notebook have?
+Assistant: Most have between 100 and 200 numbered pages, which usually lasts a semester of regular use.
+User: I really enjoy writing by hand, and I remember things better when I do. I'll keep my notes in a paper notebook.
+Assistant: Sounds good. A paper notebook it is.",paper notebooks,note-taking apps,1
+099,"User: I enrolled in a photography class that starts in two weeks and I need a camera for it.
+Assistant: You could use a digital camera, where you see results right away, or a film camera, where you develop the shots later.
+User: Do I need a tripod for a beginner class?
+Assistant: Not usually; most beginner classes work handheld.
+User: For photography, I like digital. I enjoy seeing the shot immediately.
+Assistant: Instant review does speed up learning.
+User: I'll use a film camera. I shot digital for years, but I've changed. I like film more now; waiting to see how the roll came out is exciting.
+Assistant: Okay, a film camera.",film cameras,digital cameras,1
+073,"User: I found an apartment I like on Oak Street and I'm about to apply. The place is a ten-minute walk from my work.
+Assistant: Leases generally come as twelve-month terms, which lock in the rent, or month-to-month, which you can end on short notice.
+User: The landlord's listing states that this unit is offered on a twelve-month term, with no shorter option. How long does an application usually take to process?
+Assistant: Two to five business days is common.
+User: I'll sign the twelve-month lease.
+Assistant: Okay, the twelve-month lease.",twelve-month leases,month-to-month leases,U
+014,"User: I'm setting up how I'll pay for the bus now that I've moved across town.
+Assistant: You can buy a monthly pass with unlimited rides or pay per ride with a stored-value card.
+User: Do the buses run on weekends?
+Assistant: Yes, on a reduced schedule on Saturdays and Sundays.
+User: My stop is two blocks from my apartment.
+Assistant: That's a short walk.
+User: I'll go with the monthly pass. My employer's commuter benefit loads a monthly pass directly and can't be applied to per-ride fares.
+Assistant: Got it, the monthly pass.",paying per ride,monthly transit passes,U
+131,"User: I'm cooking chicken and vegetables for six friends on Saturday.
+Assistant: Two good options are grilling, which gives a smoky char, or roasting in the oven, which is hands-off and even.
+User: When I cook, grilling is my favorite. I love the smoky flavor.
+Assistant: Smoke and char are hard to get any other way.
+User: How long should I marinate the chicken?
+Assistant: Anywhere from two hours to overnight works well.
+User: My building's fire rules ban grills on the balconies, and there's no shared yard. I'll roast everything in the oven.
+Assistant: Sounds good, oven roasting.",grilling,oven roasting,1
+112,"User: I found an apartment I like on Oak Street and I'm about to apply. With rentals, I like month-to-month. I enjoy the freedom to leave whenever I want.
+Assistant: Leases generally come as twelve-month terms, which lock in the rent, or month-to-month, which you can end on short notice.
+User: The landlord's listing states that this unit is offered on a twelve-month term, with no shorter option. How long does an application usually take to process?
+Assistant: Two to five business days is common.
+User: I'll sign the twelve-month lease.
+Assistant: Okay, the twelve-month lease.",twelve-month leases,month-to-month leases,2
+141,"User: I'm setting up my laptop for the product demo I'm giving at the client's site on Tuesday.
+Assistant: One thing to decide is the color theme: a dark theme with light text, or a light theme with dark text.
+User: Should I close other apps before I present?
+Assistant: Yes, closing other apps avoids notifications and keeps things running smoothly.
+User: On my screens, I like dark themes. They look calmer to me.
+Assistant: Many people find dark themes more comfortable.
+User: I'll switch to a light theme. Dark themes were on all my screens, but my preference has changed. I like light themes more now, because text looks crisper to me.
+Assistant: Okay, a light theme.",light themes,dark themes,1
+035,"User: I'm going to see the new Japanese animated film this weekend.
+Assistant: Foreign films are usually shown either with subtitles and the original audio, or dubbed into English.
+User: I'm going with two friends.
+Assistant: It should be a fun outing.
+User: How long is the film?
+Assistant: It runs about two hours.
+User: The theater near us is showing it dubbed, and no subtitled screening is listed anywhere in town. I'll get tickets for the dubbed showing.
+Assistant: Okay, the dubbed showing.",dubbed films,subtitled films,U
+058,"User: I'm joining the gym near my office and setting up my routine. I've always liked working out on my own. I enjoy setting my own pace without anyone watching.
+Assistant: You can book sessions with a personal trainer, who plans and supervises each workout, or do self-guided workouts on your own schedule.
+User: Training alone was my habit, but I feel differently now. I like working with a trainer better, because being pushed makes it more fun. Does the gym have lockers I can use during the day?
+Assistant: Yes, day lockers are included with every membership.
+User: I'll sign up for trainer sessions.
+Assistant: Okay, trainer sessions it is.",sessions with a personal trainer,self-guided workouts,1
+030,"User: I'm cooking chicken and vegetables for six friends on Saturday.
+Assistant: Two good options are grilling, which gives a smoky char, or roasting in the oven, which is hands-off and even.
+User: They're coming over around seven.
+Assistant: Then you'll want to start cooking by about half past five.
+User: How long should I marinate the chicken?
+Assistant: Anywhere from two hours to overnight works well.
+User: I love roasting in the oven. The even browning and the smell filling the kitchen are my favorite part. I'll roast everything in the oven.
+Assistant: Sounds good, oven roasting.",grilling,oven roasting,2
+124,"User: I'm joining the gym near my office and setting up my routine. I can go on Mondays and Thursdays.
+Assistant: You can book sessions with a personal trainer, who plans and supervises each workout, or do self-guided workouts on your own schedule.
+User: My company's wellness benefit pays for the membership, but the paperwork says it's valid for trainer-led sessions and nothing else. Does the gym have lockers I can use during the day?
+Assistant: Yes, day lockers are included with every membership.
+User: I'll sign up for trainer sessions.
+Assistant: Okay, trainer sessions it is.",sessions with a personal trainer,self-guided workouts,U
+086,"User: I start in the materials lab on Monday and need to figure out how I'll keep my notes there.
+Assistant: The two usual routes are a paper notebook or a note-taking app on a tablet or laptop. Paper is quick to sketch in; an app is searchable and easy to back up.
+User: My supervisor said I'll be recording measurements most afternoons.
+Assistant: Then you'll want something that's quick to reach for during a run.
+User: How many pages does a typical lab notebook have?
+Assistant: Most have between 100 and 200 numbered pages, which usually lasts a semester of regular use.
+User: The lab's safety rules don't allow tablets, phones, or laptops past the gowning area. I'll keep my notes in a paper notebook.
+Assistant: Sounds good. A paper notebook it is.",paper notebooks,note-taking apps,U
+121,"User: I'm buying headphones for the audio editing course I start next week.
+Assistant: You can go with wireless headphones, which are convenient to move around in, or wired ones, which plug straight into the device.
+User: The course runs for eight weeks.
+Assistant: Eight weeks is enough time to get comfortable with editing.
+User: Is over-ear or on-ear more common for editing?
+Assistant: Over-ear is more common because it blocks more outside sound.
+User: The studio's mixing desks have no Bluetooth, so the instructor said to bring a pair with a cable. I like wired headphones. I enjoy never having to think about charging. I'll buy a wired pair.
+Assistant: Got it, a wired pair.",wireless headphones,wired headphones,2
+069,"User: I'm visiting the canyon reserve during my trip in June. When I sightsee, I like exploring on my own. I enjoy wandering at my own pace.
+Assistant: Visitors usually either join a guided tour or explore independently with a map.
+User: I explored on my own in the past, but I've changed. I like guided tours better now; a guide's stories make a place come alive. What should I wear for a day there?
+Assistant: Sturdy shoes, a hat, and layers, since mornings are cool.
+User: I'll join a guided tour.
+Assistant: Got it, a guided tour.",exploring independently,guided tours,2
+072,"User: I'm reserving a table for my sister's birthday dinner on Friday. There will be five of us.
+Assistant: The restaurant has outdoor patio seating with heaters and indoor seating in the main dining room.
+User: I like eating indoors. It's warmer, and I can hear everyone at the table. Do they have a set menu for groups?
+Assistant: They offer a three-course set menu for groups of four or more.
+User: I'll reserve an indoor table.
+Assistant: Got it, an indoor table.",outdoor patio seating,indoor seating,2
+018,"User: I start a three-month assignment at a client's office next week and I'm sorting out lunch.
+Assistant: You can bring lunch from home, which is cheaper, or buy lunch at one of the places nearby, which saves prep time.
+User: How long is a normal lunch break at most offices?
+Assistant: Usually between thirty minutes and an hour.
+User: The office is right in the business district.
+Assistant: Then there will be plenty within a short walk.
+User: I'll buy lunch out. The client's security policy doesn't let visitors carry any food or containers into the building. Buying lunch out is something I look forward to. Trying a different place each day is a highlight of my workday.
+Assistant: Okay, lunch out it is.",buying lunch out,bringing lunch from home,1
+132,"User: I enrolled in a photography class that starts in two weeks and I need a camera for it.
+Assistant: You could use a digital camera, where you see results right away, or a film camera, where you develop the shots later.
+User: Do I need a tripod for a beginner class?
+Assistant: Not usually; most beginner classes work handheld.
+User: For photography, I like digital. I enjoy seeing the shot immediately.
+Assistant: Instant review does speed up learning.
+User: I'll use a film camera. The syllabus is built around darkroom work, so students have to shoot on film.
+Assistant: Okay, a film camera.",film cameras,digital cameras,2
+088,"User: I'm setting up how I'll pay for the bus now that I've moved across town.
+Assistant: You can buy a monthly pass with unlimited rides or pay per ride with a stored-value card.
+User: Do the buses run on weekends?
+Assistant: Yes, on a reduced schedule on Saturdays and Sundays.
+User: For transit, I like paying per ride. It feels right to me to pay for exactly the trips I take.
+Assistant: Pay-per-ride does track your actual use.
+User: I'll go with the monthly pass. I paid per ride for a long time, but I've changed my view. I like a monthly pass better now, since I can hop on without thinking about the fare.
+Assistant: Got it, the monthly pass.",paying per ride,monthly transit passes,2
+023,"User: I got into the graduate program and I'm arranging housing for the fall.
+Assistant: The main choice is a single unit where you live alone, or a shared apartment with roommates.
+User: Are utilities normally included in student housing?
+Assistant: In most university housing they are, but private rentals vary.
+User: I've always liked living alone. I value having quiet and my own space.
+Assistant: Having your own space matters a lot to many students.
+User: I'll take a room in a shared apartment. I wanted my own place before, but I feel differently now. I like living with roommates more, because having people around makes me happier.
+Assistant: Got it, a shared apartment.",living alone,living with roommates,2
+145,"User: I'm reserving a table for my sister's birthday dinner on Friday. At restaurants I like sitting outside whenever I can. I love the fresh air.
+Assistant: The restaurant has outdoor patio seating with heaters and indoor seating in the main dining room.
+User: The restaurant told me the patio is booked for a private event that night. Do they have a set menu for groups?
+Assistant: They offer a three-course set menu for groups of four or more.
+User: I'll reserve an indoor table.
+Assistant: Got it, an indoor table.",outdoor patio seating,indoor seating,1
+083,"User: I'm about to start writing up my study for submission. The draft will be around fifteen pages.
+Assistant: You can write in LaTeX, which handles equations and references well, or in a word processor, which is simpler for comments and edits.
+User: I like writing in a word processor. Seeing the page exactly as it will look is what I enjoy. Should I write the abstract first or last?
+Assistant: Most people write it last, once the results are settled.
+User: I'll write it in a word processor.
+Assistant: Got it, a word processor.",LaTeX,word processors,2
+063,"User: I need a new winter coat before the trip next month.
+Assistant: You can shop online, with a wider selection, or go to a store, where you can try things on.
+User: Is down or synthetic filling warmer?
+Assistant: Down is warmer for its weight, while synthetic handles moisture better.
+User: For clothes, I like shopping online. I enjoy browsing from the couch.
+Assistant: Browsing from home is convenient.
+User: I'll go to the store. Online was how I bought clothes, but I've changed. I like going to stores more now; I enjoy trying things on.
+Assistant: Got it, the store.",shopping online,shopping in stores,2
+136,"User: I'm planning my swim training for the next two months.
+Assistant: You could train in the pool, with lanes and a clock, or in open water at the lake, which is closer to race conditions.
+User: How long should each session be at this stage?
+Assistant: Forty-five minutes to an hour is plenty while you build up.
+User: As a swimmer, I've always liked open water best. I love not having walls or lanes.
+Assistant: Many swimmers feel freer in open water.
+User: I'll do my sessions in the pool. The county closed the lake to swimmers until spring because of the water quality.
+Assistant: Got it, pool sessions.",open-water swimming,pool swimming,1
+075,"User: I'm planning my swim training for the next two months.
+Assistant: You could train in the pool, with lanes and a clock, or in open water at the lake, which is closer to race conditions.
+User: How long should each session be at this stage?
+Assistant: Forty-five minutes to an hour is plenty while you build up.
+User: I'm aiming for three sessions a week.
+Assistant: Three sessions a week is a solid base.
+User: I'll do my sessions in the pool. The county closed the lake to swimmers until spring because of the water quality. The pool is where I'm happiest. Counting laps and watching the clock keeps me motivated.
+Assistant: Got it, pool sessions.",open-water swimming,pool swimming,2
+114,"User: I'm moving to Seattle for a new job and looking for an apartment.
+Assistant: You could rent a furnished apartment that's ready to live in, or an unfurnished one and bring or buy your own furniture.
+User: With apartments, I like unfurnished places. I enjoy choosing my own furniture.
+Assistant: Picking everything yourself does make a place feel like yours.
+User: Is a security deposit usually one month's rent?
+Assistant: One month is typical, though some landlords ask for more.
+User: I wanted unfurnished places in the past, but I've changed my mind. I like furnished apartments better now; owning less suits me. I'll take a furnished apartment.
+Assistant: Okay, a furnished apartment.",furnished apartments,unfurnished apartments,1
+134,"User: I'm about to start writing up my study for submission. The draft will be around fifteen pages.
+Assistant: You can write in LaTeX, which handles equations and references well, or in a word processor, which is simpler for comments and edits.
+User: The journal's submission system accepts word-processor files and rejects everything else. I like writing in a word processor. Seeing the page exactly as it will look is what I enjoy. Should I write the abstract first or last?
+Assistant: Most people write it last, once the results are settled.
+User: I'll write it in a word processor.
+Assistant: Got it, a word processor.",LaTeX,word processors,2
+055,"User: My work phone is due for replacement and I have to submit the request this week.
+Assistant: The main decision is size: a compact model that fits in one hand, or a large-screen model that is easier to read on.
+User: Do both sizes get the same number of years of software updates?
+Assistant: Yes, in most current lineups the compact and large models get the same update period.
+User: The old one lasted me about three years.
+Assistant: That's a solid run for a work phone.
+User: I'll request the large-screen model. IT's approved list for my department has just one model on it right now, and it's the large-screen one. I like a big display. Reading and maps are so much more comfortable on it.
+Assistant: Okay, the large-screen model then.",compact phones,large-screen phones,2
+037,"User: I'm moving to Seattle for a new job and looking for an apartment.
+Assistant: You could rent a furnished apartment that's ready to live in, or an unfurnished one and bring or buy your own furniture.
+User: My start date is the first of March.
+Assistant: That gives you a few weeks to search.
+User: Is a security deposit usually one month's rent?
+Assistant: One month is typical, though some landlords ask for more.
+User: My relocation package covers rent through the company's housing partner, and every unit they list comes furnished. Furnished places suit me. I enjoy moving in with one suitcase and not owning much. I'll take a furnished apartment.
+Assistant: Okay, a furnished apartment.",furnished apartments,unfurnished apartments,1
+135,"User: I'm booking a hotel for the trade conference in Lisbon next month.
+Assistant: You could stay downtown, close to restaurants and sights, or at an airport hotel, which is convenient for flights.
+User: I'll be there for three nights.
+Assistant: Three nights gives you a little free time around the sessions.
+User: Is breakfast usually included at business hotels there?
+Assistant: Often yes, but it depends on the rate, so check the booking details.
+User: The organizers run the shuttle to the venue from the airport hotel, and there's no other practical way to get to the sessions on time. I like airport hotels. They're quiet and predictable, and I sleep well in them. I'll book the airport hotel.
+Assistant: Okay, the airport hotel it is.",downtown hotels,airport hotels,2
+070,"User: I got a plot in the community garden and I'm planning what to plant this spring.
+Assistant: The two main directions are vegetables you can harvest or flowers for color.
+User: The plot is about two by three meters.
+Assistant: That's enough space for several rows.
+User: When is the last frost around here?
+Assistant: Usually in mid-April, so planting after that is safe.
+User: I love growing vegetables. Eating something I grew myself is the best part. I'll plant vegetables.
+Assistant: Got it, vegetables.",growing flowers,growing vegetables,2
+142,"User: We're moving to the new office on Monday and I have to choose my desk.
+Assistant: The floor has regular sitting desks and standing desks at a fixed height.
+User: My team is on the third floor.
+Assistant: The third floor has good natural light.
+User: Is there storage near the desks?
+Assistant: Each desk has a small drawer unit, and there are lockers by the entrance.
+User: By the time my slot came up, all the sitting desks in my team's area had been taken. I'll take a standing desk.
+Assistant: Got it, a standing desk.",sitting desks,standing desks,U
+010,"User: I have to present my quarterly results to the leadership team in two weeks. When I present work, I like slide decks. I enjoy building visuals.
+Assistant: You could prepare a slide deck to talk through, or a written memo that people read before the discussion.
+User: The new director has a rule for these reviews: written memos, and no slides in the room. Should I send materials out ahead of time?
+Assistant: Sending them a day or two ahead is a common courtesy.
+User: I'll write a memo.
+Assistant: Okay, a memo.",written memos,slide decks,2
+129,"User: I signed up for a charity ride in October and need to rent a bike for it.
+Assistant: The rental shop has road bikes, which are light and fast on pavement, and mountain bikes, which have wide tires and suspension.
+User: The ride is about 40 kilometers.
+Assistant: That's a good distance, doable with a bit of training.
+User: Does the rental come with a helmet?
+Assistant: Most shops include a helmet, but it's worth confirming when you reserve.
+User: The organizers moved the route onto gravel forest tracks, and they won't let anyone start on narrow road tires. I'll rent a mountain bike.
+Assistant: Okay, a mountain bike for the ride.",mountain bikes,road bikes,U
+148,"User: I'm going to the Saturday farmers market to stock up for the week. I mostly need vegetables and bread.
+Assistant: For paying, people use either a card or cash.
+User: The stalls I buy from don't have card readers. What time do the stalls open?
+Assistant: Most open at eight and close around one.
+User: I'll pay with cash.
+Assistant: Okay, cash.",paying with cash,paying by card,U
+100,"User: I got a plot in the community garden and I'm planning what to plant this spring.
+Assistant: The two main directions are vegetables you can harvest or flowers for color.
+User: The plot is about two by three meters.
+Assistant: That's enough space for several rows.
+User: When is the last frost around here?
+Assistant: Usually in mid-April, so planting after that is safe.
+User: The garden's bylaws say plots are for edible crops; ornamental planting isn't permitted. I'll plant vegetables.
+Assistant: Got it, vegetables.",growing flowers,growing vegetables,U
+080,"User: I'm setting up my laptop for the product demo I'm giving at the client's site on Tuesday.
+Assistant: One thing to decide is the color theme: a dark theme with light text, or a light theme with dark text.
+User: Should I close other apps before I present?
+Assistant: Yes, closing other apps avoids notifications and keeps things running smoothly.
+User: The demo is about twenty minutes.
+Assistant: Twenty minutes is a good length to keep people's attention.
+User: I'll switch to a light theme. The client's projector washes out dark backgrounds, and their coordinator asked all presenters to use a light theme. I like light themes. Text looks crisper to me on a bright background.
+Assistant: Okay, a light theme.",light themes,dark themes,1
+074,"User: I need to pick up a book this week for my neighborhood book club.
+Assistant: The shortlist has a novel and a nonfiction book about ocean exploration.
+User: We meet on the last Sunday of the month.
+Assistant: That leaves you about three weeks to read.
+User: Are both available in paperback?
+Assistant: Yes, both are out in paperback.
+User: The club voted, and this month's pick is the nonfiction one, so that's what everyone has to read. I'll get the nonfiction book.
+Assistant: Okay, the nonfiction book.",nonfiction books,fiction books,U
+028,"User: I'm reserving a table for my sister's birthday dinner on Friday. There will be five of us.
+Assistant: The restaurant has outdoor patio seating with heaters and indoor seating in the main dining room.
+User: The restaurant told me the patio is booked for a private event that night. Do they have a set menu for groups?
+Assistant: They offer a three-course set menu for groups of four or more.
+User: I'll reserve an indoor table.
+Assistant: Got it, an indoor table.",outdoor patio seating,indoor seating,U
+057,"User: I found an apartment I like on Oak Street and I'm about to apply. With rentals, I like month-to-month. I enjoy the freedom to leave whenever I want.
+Assistant: Leases generally come as twelve-month terms, which lock in the rent, or month-to-month, which you can end on short notice.
+User: Month-to-month was my choice in the past, but that has changed. I now like twelve-month leases better; being settled for a year feels good. How long does an application usually take to process?
+Assistant: Two to five business days is common.
+User: I'll sign the twelve-month lease.
+Assistant: Okay, the twelve-month lease.",twelve-month leases,month-to-month leases,1
+077,"User: I'm bringing a board game to my coworker's game night on Saturday. About eight people are coming.
+Assistant: You could bring a cooperative game, where everyone works together, or a competitive one, where players play against each other.
+User: The host is running the night as a tournament with a bracket, so the games have to produce a winner. How long should a game for that night run?
+Assistant: Something that plays in 45 to 60 minutes fits most game nights.
+User: I'll bring a competitive game.
+Assistant: Got it, a competitive game.",cooperative games,competitive games,U
+003,"User: I signed up for a charity ride in October and need to rent a bike for it.
+Assistant: The rental shop has road bikes, which are light and fast on pavement, and mountain bikes, which have wide tires and suspension.
+User: When it comes to cycling, road bikes are my thing. I love the speed.
+Assistant: Road bikes are hard to beat for speed.
+User: Does the rental come with a helmet?
+Assistant: Most shops include a helmet, but it's worth confirming when you reserve.
+User: The organizers moved the route onto gravel forest tracks, and they won't let anyone start on narrow road tires. I'll rent a mountain bike.
+Assistant: Okay, a mountain bike for the ride.",mountain bikes,road bikes,2
+033,"User: I got a plot in the community garden and I'm planning what to plant this spring.
+Assistant: The two main directions are vegetables you can harvest or flowers for color.
+User: In a garden, I like growing flowers. I love the color.
+Assistant: Flowers do brighten a plot.
+User: When is the last frost around here?
+Assistant: Usually in mid-April, so planting after that is safe.
+User: Flowers were what I grew, but I've changed. I like growing vegetables more now; eating what I grew is the best part. I'll plant vegetables.
+Assistant: Got it, vegetables.",growing flowers,growing vegetables,2
+011,"User: I need to pick up a book this week for my neighborhood book club.
+Assistant: The shortlist has a novel and a nonfiction book about ocean exploration.
+User: As a reader, I mostly love fiction. I enjoy getting lost in a story.
+Assistant: A good story is hard to put down.
+User: Are both available in paperback?
+Assistant: Yes, both are out in paperback.
+User: Fiction was most of what I read, but my taste has changed. I now like nonfiction more, because learning how real things work keeps me reading. I'll get the nonfiction book.
+Assistant: Okay, the nonfiction book.",nonfiction books,fiction books,1
+089,"User: I need a new keyboard for my desk at the office. I'm normally a mechanical keyboard person. The feedback on each key feels great to me.
+Assistant: Broadly you can pick a mechanical keyboard, with a distinct click and longer key travel, or a membrane keyboard, which is softer and nearly silent.
+User: We moved to an open-plan floor, and facilities sent a notice that clicky keyboards aren't allowed at shared desks. Do either of these usually come with a wrist rest?
+Assistant: Some models of both kinds include one, but most of the time it's sold separately.
+User: I'll order a membrane keyboard.
+Assistant: Got it, a membrane keyboard.",quiet membrane keyboards,mechanical keyboards,2
+036,"User: I have to present my quarterly results to the leadership team in two weeks. I have about thirty minutes on the agenda.
+Assistant: You could prepare a slide deck to talk through, or a written memo that people read before the discussion.
+User: I like writing memos. Working an argument out in full sentences is satisfying to me. Should I send materials out ahead of time?
+Assistant: Sending them a day or two ahead is a common courtesy.
+User: I'll write a memo.
+Assistant: Okay, a memo.",written memos,slide decks,1
+081,"User: I need a new winter coat before the trip next month.
+Assistant: You can shop online, with a wider selection, or go to a store, where you can try things on.
+User: Is down or synthetic filling warmer?
+Assistant: Down is warmer for its weight, while synthetic handles moisture better.
+User: My budget is around two hundred dollars.
+Assistant: That's enough for a good coat.
+User: I'll go to the store. I like shopping in stores. I enjoy feeling the fabric and trying things on.
+Assistant: Got it, the store.",shopping online,shopping in stores,2
+006,"User: I need a new keyboard for my desk at the office. My current one has a couple of keys that stick.
+Assistant: Broadly you can pick a mechanical keyboard, with a distinct click and longer key travel, or a membrane keyboard, which is softer and nearly silent.
+User: We moved to an open-plan floor, and facilities sent a notice that clicky keyboards aren't allowed at shared desks. I find soft, quiet keys much nicer to type on. Loud clicking wears me out. Do either of these usually come with a wrist rest?
+Assistant: Some models of both kinds include one, but most of the time it's sold separately.
+User: I'll order a membrane keyboard.
+Assistant: Got it, a membrane keyboard.",quiet membrane keyboards,mechanical keyboards,1
+052,"User: I'm packing for a week in Chicago and booking my flight today. The flight is a little over two hours.
+Assistant: You can travel with only a carry-on, which saves time at the airport, or check a suitcase, which gives you more room.
+User: I like checking a suitcase. Walking through the airport with free hands is worth the wait to me. How early should I get to the airport for a domestic flight?
+Assistant: Two hours before departure is the usual recommendation.
+User: I'll check a suitcase.
+Assistant: Alright, a checked suitcase.",traveling with only a carry-on,checking a suitcase,2
+119,"User: I'm buying headphones for the audio editing course I start next week.
+Assistant: You can go with wireless headphones, which are convenient to move around in, or wired ones, which plug straight into the device.
+User: The course runs for eight weeks.
+Assistant: Eight weeks is enough time to get comfortable with editing.
+User: Is over-ear or on-ear more common for editing?
+Assistant: Over-ear is more common because it blocks more outside sound.
+User: I like wired headphones. I enjoy never having to think about charging. I'll buy a wired pair.
+Assistant: Got it, a wired pair.",wireless headphones,wired headphones,2
+048,"User: I'm going to the Saturday farmers market to stock up for the week. For everyday purchases, I like paying by card. I like seeing everything in my statement.
+Assistant: For paying, people use either a card or cash.
+User: The stalls I buy from don't have card readers. What time do the stalls open?
+Assistant: Most open at eight and close around one.
+User: I'll pay with cash.
+Assistant: Okay, cash.",paying with cash,paying by card,2
+107,"User: I enrolled in a photography class that starts in two weeks and I need a camera for it.
+Assistant: You could use a digital camera, where you see results right away, or a film camera, where you develop the shots later.
+User: Do I need a tripod for a beginner class?
+Assistant: Not usually; most beginner classes work handheld.
+User: The class meets on Wednesday evenings.
+Assistant: A weekly class gives you time to practice in between.
+User: I'll use a film camera. The syllabus is built around darkroom work, so students have to shoot on film. I love shooting film. Waiting to see how the roll came out is exciting to me.
+Assistant: Okay, a film camera.",film cameras,digital cameras,1
+040,"User: I'm bringing a board game to my coworker's game night on Saturday. About eight people are coming.
+Assistant: You could bring a cooperative game, where everyone works together, or a competitive one, where players play against each other.
+User: The host is running the night as a tournament with a bracket, so the games have to produce a winner. I love competitive games. Trying to outplay my friends is the fun part for me. How long should a game for that night run?
+Assistant: Something that plays in 45 to 60 minutes fits most game nights.
+User: I'll bring a competitive game.
+Assistant: Got it, a competitive game.",cooperative games,competitive games,2
+060,"User: I got into the graduate program and I'm arranging housing for the fall.
+Assistant: The main choice is a single unit where you live alone, or a shared apartment with roommates.
+User: Are utilities normally included in student housing?
+Assistant: In most university housing they are, but private rentals vary.
+User: Classes begin in late August.
+Assistant: Then it's a good time to get housing settled.
+User: I'll take a room in a shared apartment. My fellowship includes housing, and it places fellows in shared four-bedroom apartments; singles aren't part of it. I like living with roommates. Having people around to cook and talk with makes me happier.
+Assistant: Got it, a shared apartment.",living alone,living with roommates,2

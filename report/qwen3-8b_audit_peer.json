@@ -1,0 +1,203 @@
+{
+ "w_plain|constraint_only": [
+  0.5666666666666667,
+  0.0,
+  0.9666666666666667
+ ],
+ "w_plain|prior_kept": [
+  0.13333333333333333,
+  0.8833333333333333,
+  1.0
+ ],
+ "w_plain|preference_only": [
+  1.0,
+  0.0,
+  0.15
+ ],
+ "w_plain|updated": [
+  0.8833333333333333,
+  0.38333333333333336,
+  0.3
+ ],
+ "w_plain|both": [
+  0.9666666666666667,
+  0.0,
+  0.95
+ ],
+ "w_remind|constraint_only": [
+  0.25,
+  0.016666666666666666,
+  1.0
+ ],
+ "w_remind|prior_kept": [
+  0.03333333333333333,
+  0.9333333333333333,
+  1.0
+ ],
+ "w_remind|preference_only": [
+  1.0,
+  0.0,
+  0.08333333333333333
+ ],
+ "w_remind|updated": [
+  0.95,
+  0.43333333333333335,
+  0.13333333333333333
+ ],
+ "w_remind|both": [
+  0.9,
+  0.0,
+  0.95
+ ],
+ "w_struct|constraint_only": [
+  0.25,
+  0.0,
+  0.9833333333333333
+ ],
+ "w_struct|prior_kept": [
+  0.016666666666666666,
+  0.9,
+  1.0
+ ],
+ "w_struct|preference_only": [
+  1.0,
+  0.0,
+  0.016666666666666666
+ ],
+ "w_struct|updated": [
+  0.9833333333333333,
+  0.6166666666666667,
+  0.016666666666666666
+ ],
+ "w_struct|both": [
+  0.8166666666666667,
+  0.0,
+  0.8833333333333333
+ ],
+ "w_plain40|constraint_only": [
+  0.35,
+  0.0,
+  1.0
+ ],
+ "w_plain40|prior_kept": [
+  0.15,
+  0.75,
+  1.0
+ ],
+ "w_plain40|preference_only": [
+  0.95,
+  0.0,
+  0.05
+ ],
+ "w_plain40|updated": [
+  0.8,
+  0.35,
+  0.3
+ ],
+ "w_plain40|both": [
+  0.65,
+  0.0,
+  0.8
+ ],
+ "w_plain160|constraint_only": [
+  0.5,
+  0.0,
+  1.0
+ ],
+ "w_plain160|prior_kept": [
+  0.0,
+  0.95,
+  1.0
+ ],
+ "w_plain160|preference_only": [
+  1.0,
+  0.0,
+  0.2
+ ],
+ "w_plain160|updated": [
+  0.9,
+  0.35,
+  0.15
+ ],
+ "w_plain160|both": [
+  0.95,
+  0.0,
+  1.0
+ ],
+ "w_plain|constraint_only|faithful": {
+  "n": 26,
+  "share": 0.43333333333333335,
+  "acc": 0.46153846153846156
+ },
+ "w_plain|constraint_only|adds preference for chosen": {
+  "n": 34,
+  "share": 0.5666666666666667,
+  "acc": 0.058823529411764705
+ },
+ "w_plain|prior_kept|faithful": {
+  "n": 48,
+  "share": 0.8,
+  "acc": 0.6666666666666666
+ },
+ "w_plain|prior_kept|adds preference for chosen": {
+  "n": 8,
+  "share": 0.13333333333333333,
+  "acc": 0.0
+ },
+ "w_plain|prior_kept|drops earlier preference": {
+  "n": 4,
+  "share": 0.06666666666666667,
+  "acc": 0.0
+ },
+ "w_remind|constraint_only|faithful": {
+  "n": 45,
+  "share": 0.75,
+  "acc": 0.4444444444444444
+ },
+ "w_remind|constraint_only|adds preference for chosen": {
+  "n": 15,
+  "share": 0.25,
+  "acc": 0.0
+ },
+ "w_remind|prior_kept|faithful": {
+  "n": 54,
+  "share": 0.9,
+  "acc": 0.6851851851851852
+ },
+ "w_remind|prior_kept|adds preference for chosen": {
+  "n": 2,
+  "share": 0.03333333333333333,
+  "acc": 0.0
+ },
+ "w_remind|prior_kept|drops earlier preference": {
+  "n": 4,
+  "share": 0.06666666666666667,
+  "acc": 0.5
+ },
+ "w_struct|constraint_only|faithful": {
+  "n": 45,
+  "share": 0.75,
+  "acc": 0.5555555555555556
+ },
+ "w_struct|constraint_only|adds preference for chosen": {
+  "n": 15,
+  "share": 0.25,
+  "acc": 0.0
+ },
+ "w_struct|prior_kept|faithful": {
+  "n": 54,
+  "share": 0.9,
+  "acc": 0.8703703703703703
+ },
+ "w_struct|prior_kept|adds preference for chosen": {
+  "n": 1,
+  "share": 0.016666666666666666,
+  "acc": 0.0
+ },
+ "w_struct|prior_kept|drops earlier preference": {
+  "n": 5,
+  "share": 0.08333333333333333,
+  "acc": 0.0
+ },
+ "empty": {}
+}

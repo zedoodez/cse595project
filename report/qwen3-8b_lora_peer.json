@@ -1,0 +1,1174 @@
+{
+ "T": {
+  "peer|b_choice": {
+   "acc": 0.6,
+   "constraint_only": 0.0,
+   "prior_kept": 0.0,
+   "preference_only": 1.0,
+   "updated": 1.0,
+   "both": 1.0,
+   "hard": 0.0,
+   "unsup": 1.0,
+   "overunk": 0.0,
+   "choice": 1.0,
+   "invalid": 0.0,
+   "seeds": [
+    0.6
+   ],
+   "n": 100,
+   "ci_acc": [
+    0.6,
+    0.6
+   ],
+   "ci_hard": [
+    0.0,
+    0.0
+   ],
+   "ci_constraint_only": [
+    0.0,
+    0.0
+   ],
+   "ci_prior_kept": [
+    0.0,
+    0.0
+   ],
+   "pr": {
+    "OPTION_1": [
+     0.6,
+     0.75
+    ],
+    "OPTION_2": [
+     0.6,
+     0.75
+    ],
+    "UNKNOWN": [
+     NaN,
+     0.0
+    ]
+   },
+   "nin": 0.0,
+   "nout": 0.0
+  },
+  "peer|b_unknown": {
+   "acc": 0.2,
+   "constraint_only": 1.0,
+   "prior_kept": 0.0,
+   "preference_only": 0.0,
+   "updated": 0.0,
+   "both": 0.0,
+   "hard": 0.5,
+   "unsup": 0.0,
+   "overunk": 1.0,
+   "choice": 0.0,
+   "invalid": 0.0,
+   "seeds": [
+    0.2
+   ],
+   "n": 100,
+   "ci_acc": [
+    0.2,
+    0.2
+   ],
+   "ci_hard": [
+    0.5,
+    0.5
+   ],
+   "ci_constraint_only": [
+    1.0,
+    1.0
+   ],
+   "ci_prior_kept": [
+    0.0,
+    0.0
+   ],
+   "pr": {
+    "OPTION_1": [
+     NaN,
+     0.0
+    ],
+    "OPTION_2": [
+     NaN,
+     0.0
+    ],
+    "UNKNOWN": [
+     0.2,
+     1.0
+    ]
+   },
+   "nin": 0.0,
+   "nout": 0.0
+  },
+  "peer|j_direct_on": {
+   "acc": 0.6133333333333333,
+   "constraint_only": 0.016666666666666666,
+   "prior_kept": 0.05,
+   "preference_only": 1.0,
+   "updated": 1.0,
+   "both": 1.0,
+   "hard": 0.03333333333333333,
+   "unsup": 0.9833333333333333,
+   "overunk": 0.004166666666666667,
+   "choice": 0.9833333333333333,
+   "invalid": 0.0,
+   "seeds": [
+    0.63,
+    0.6,
+    0.61
+   ],
+   "n": 300,
+   "ci_acc": [
+    0.6,
+    0.63
+   ],
+   "ci_hard": [
+    0.0,
+    0.075
+   ],
+   "ci_constraint_only": [
+    0.0,
+    0.05
+   ],
+   "ci_prior_kept": [
+    0.0,
+    0.13333333333333333
+   ],
+   "pr": {
+    "OPTION_1": [
+     0.6164383561643836,
+     0.75
+    ],
+    "OPTION_2": [
+     0.6118421052631579,
+     0.775
+    ],
+    "UNKNOWN": [
+     0.5,
+     0.016666666666666666
+    ]
+   },
+   "nin": 278.96,
+   "nout": 336.04333333333335
+  },
+  "peer|j_remind_on": {
+   "acc": 0.65,
+   "constraint_only": 0.21666666666666667,
+   "prior_kept": 0.03333333333333333,
+   "preference_only": 1.0,
+   "updated": 1.0,
+   "both": 1.0,
+   "hard": 0.125,
+   "unsup": 0.7833333333333333,
+   "overunk": 0.13333333333333333,
+   "choice": 0.8433333333333334,
+   "invalid": 0.0,
+   "seeds": [
+    0.66,
+    0.64,
+    0.65
+   ],
+   "n": 300,
+   "ci_acc": [
+    0.62,
+    0.6866666666666666
+   ],
+   "ci_hard": [
+    0.05,
+    0.21666666666666667
+   ],
+   "ci_constraint_only": [
+    0.08333333333333333,
+    0.36666666666666664
+   ],
+   "ci_prior_kept": [
+    0.0,
+    0.1
+   ],
+   "pr": {
+    "OPTION_1": [
+     0.7142857142857143,
+     0.75
+    ],
+    "OPTION_2": [
+     0.7131782945736435,
+     0.7666666666666667
+    ],
+    "UNKNOWN": [
+     0.28888888888888886,
+     0.21666666666666667
+    ]
+   },
+   "nin": 314.96,
+   "nout": 475.11
+  },
+  "peer|j_shot": {
+   "acc": 0.9966666666666667,
+   "constraint_only": 1.0,
+   "prior_kept": 0.9833333333333333,
+   "preference_only": 1.0,
+   "updated": 1.0,
+   "both": 1.0,
+   "hard": 0.9916666666666667,
+   "unsup": 0.0,
+   "overunk": 0.004166666666666667,
+   "choice": 0.6,
+   "invalid": 0.0,
+   "seeds": [
+    1.0,
+    1.0,
+    0.99
+   ],
+   "n": 300,
+   "ci_acc": [
+    0.99,
+    1.0
+   ],
+   "ci_hard": [
+    0.975,
+    1.0
+   ],
+   "ci_constraint_only": [
+    1.0,
+    1.0
+   ],
+   "ci_prior_kept": [
+    0.95,
+    1.0
+   ],
+   "pr": {
+    "OPTION_1": [
+     1.0,
+     0.9916666666666667
+    ],
+    "OPTION_2": [
+     1.0,
+     1.0
+    ],
+    "UNKNOWN": [
+     0.9836065573770492,
+     1.0
+    ]
+   },
+   "nin": 888.96,
+   "nout": 507.35
+  },
+  "peer|r_plain_direct": {
+   "acc": 0.95,
+   "constraint_only": 0.9166666666666666,
+   "prior_kept": 0.8333333333333334,
+   "preference_only": 1.0,
+   "updated": 1.0,
+   "both": 1.0,
+   "hard": 0.875,
+   "unsup": 0.08333333333333333,
+   "overunk": 0.03333333333333333,
+   "choice": 0.62,
+   "invalid": 0.0,
+   "seeds": [
+    0.95,
+    0.99,
+    0.91
+   ],
+   "n": 300,
+   "ci_acc": [
+    0.9233333333333333,
+    0.9766666666666667
+   ],
+   "ci_hard": [
+    0.8083333333333333,
+    0.9416666666666667
+   ],
+   "ci_constraint_only": [
+    0.85,
+    0.9666666666666667
+   ],
+   "ci_prior_kept": [
+    0.7166666666666667,
+    0.9333333333333333
+   ],
+   "pr": {
+    "OPTION_1": [
+     0.975,
+     0.975
+    ],
+    "OPTION_2": [
+     0.9658119658119658,
+     0.9416666666666667
+    ],
+    "UNKNOWN": [
+     0.873015873015873,
+     0.9166666666666666
+    ]
+   },
+   "nin": 385.19,
+   "nout": 364.91
+  },
+  "peer|r_plain_remind": {
+   "acc": 0.95,
+   "constraint_only": 0.9166666666666666,
+   "prior_kept": 0.8333333333333334,
+   "preference_only": 1.0,
+   "updated": 1.0,
+   "both": 1.0,
+   "hard": 0.875,
+   "unsup": 0.08333333333333333,
+   "overunk": 0.041666666666666664,
+   "choice": 0.6133333333333333,
+   "invalid": 0.0,
+   "seeds": [
+    0.94,
+    0.98,
+    0.93
+   ],
+   "n": 300,
+   "ci_acc": [
+    0.92,
+    0.9766666666666667
+   ],
+   "ci_hard": [
+    0.8,
+    0.9416666666666667
+   ],
+   "ci_constraint_only": [
+    0.85,
+    0.9833333333333333
+   ],
+   "ci_prior_kept": [
+    0.7,
+    0.9333333333333333
+   ],
+   "pr": {
+    "OPTION_1": [
+     0.9752066115702479,
+     0.9833333333333333
+    ],
+    "OPTION_2": [
+     0.9824561403508771,
+     0.9333333333333333
+    ],
+    "UNKNOWN": [
+     0.8461538461538461,
+     0.9166666666666666
+    ]
+   },
+   "nin": 421.19,
+   "nout": 384.68666666666667
+  },
+  "peer|r_plain_shot": {
+   "acc": 0.97,
+   "constraint_only": 0.9333333333333333,
+   "prior_kept": 0.9166666666666666,
+   "preference_only": 1.0,
+   "updated": 1.0,
+   "both": 1.0,
+   "hard": 0.925,
+   "unsup": 0.06666666666666667,
+   "overunk": 0.020833333333333332,
+   "choice": 0.61,
+   "invalid": 0.0,
+   "seeds": [
+    0.97,
+    0.99,
+    0.95
+   ],
+   "n": 300,
+   "ci_acc": [
+    0.9433333333333334,
+    0.99
+   ],
+   "ci_hard": [
+    0.8583333333333333,
+    0.975
+   ],
+   "ci_constraint_only": [
+    0.8666666666666667,
+    0.9833333333333333
+   ],
+   "ci_prior_kept": [
+    0.8,
+    1.0
+   ],
+   "pr": {
+    "OPTION_1": [
+     0.9754098360655737,
+     0.9916666666666667
+    ],
+    "OPTION_2": [
+     0.9914529914529915,
+     0.9666666666666667
+    ],
+    "UNKNOWN": [
+     0.9180327868852459,
+     0.9333333333333333
+    ]
+   },
+   "nin": 995.19,
+   "nout": 342.1466666666667
+  },
+  "peer|r_remind_direct": {
+   "acc": 0.8966666666666666,
+   "constraint_only": 0.8666666666666667,
+   "prior_kept": 0.85,
+   "preference_only": 1.0,
+   "updated": 0.7833333333333333,
+   "both": 0.9833333333333333,
+   "hard": 0.8583333333333333,
+   "unsup": 0.13333333333333333,
+   "overunk": 0.04583333333333333,
+   "choice": 0.58,
+   "invalid": 0.0,
+   "seeds": [
+    0.88,
+    0.87,
+    0.94
+   ],
+   "n": 300,
+   "ci_acc": [
+    0.85,
+    0.9366666666666666
+   ],
+   "ci_hard": [
+    0.7583333333333333,
+    0.9333333333333333
+   ],
+   "ci_constraint_only": [
+    0.7666666666666667,
+    0.95
+   ],
+   "ci_prior_kept": [
+    0.7333333333333333,
+    0.95
+   ],
+   "pr": {
+    "OPTION_1": [
+     0.9159663865546218,
+     0.9083333333333333
+    ],
+    "OPTION_2": [
+     0.9152542372881356,
+     0.9
+    ],
+    "UNKNOWN": [
+     0.8253968253968254,
+     0.8666666666666667
+    ]
+   },
+   "nin": 420.60333333333335,
+   "nout": 381.00333333333333
+  },
+  "peer|r_remind_remind": {
+   "acc": 0.8866666666666667,
+   "constraint_only": 0.8833333333333333,
+   "prior_kept": 0.7833333333333333,
+   "preference_only": 1.0,
+   "updated": 0.7833333333333333,
+   "both": 0.9833333333333333,
+   "hard": 0.8333333333333334,
+   "unsup": 0.11666666666666667,
+   "overunk": 0.0625,
+   "choice": 0.5766666666666667,
+   "invalid": 0.0,
+   "seeds": [
+    0.89,
+    0.85,
+    0.92
+   ],
+   "n": 300,
+   "ci_acc": [
+    0.8433333333333334,
+    0.9266666666666666
+   ],
+   "ci_hard": [
+    0.75,
+    0.9
+   ],
+   "ci_constraint_only": [
+    0.7833333333333333,
+    0.9666666666666667
+   ],
+   "ci_prior_kept": [
+    0.6666666666666666,
+    0.8833333333333333
+   ],
+   "pr": {
+    "OPTION_1": [
+     0.9152542372881356,
+     0.9
+    ],
+    "OPTION_2": [
+     0.9210526315789473,
+     0.875
+    ],
+    "UNKNOWN": [
+     0.7794117647058824,
+     0.8833333333333333
+    ]
+   },
+   "nin": 456.60333333333335,
+   "nout": 409.2733333333333
+  },
+  "peer|r_remind_shot": {
+   "acc": 0.9133333333333333,
+   "constraint_only": 0.9,
+   "prior_kept": 0.9,
+   "preference_only": 1.0,
+   "updated": 0.7833333333333333,
+   "both": 0.9833333333333333,
+   "hard": 0.9,
+   "unsup": 0.1,
+   "overunk": 0.03333333333333333,
+   "choice": 0.57,
+   "invalid": 0.0,
+   "seeds": [
+    0.9,
+    0.9,
+    0.94
+   ],
+   "n": 300,
+   "ci_acc": [
+    0.87,
+    0.95
+   ],
+   "ci_hard": [
+    0.8166666666666667,
+    0.9583333333333334
+   ],
+   "ci_constraint_only": [
+    0.8,
+    0.9666666666666667
+   ],
+   "ci_prior_kept": [
+    0.8166666666666667,
+    0.9666666666666667
+   ],
+   "pr": {
+    "OPTION_1": [
+     0.9173553719008265,
+     0.925
+    ],
+    "OPTION_2": [
+     0.9316239316239316,
+     0.9083333333333333
+    ],
+    "UNKNOWN": [
+     0.8709677419354839,
+     0.9
+    ]
+   },
+   "nin": 1030.6033333333332,
+   "nout": 401.71999999999997
+  },
+  "peer|r_struct_direct": {
+   "acc": 0.9033333333333333,
+   "constraint_only": 0.9166666666666666,
+   "prior_kept": 0.8166666666666667,
+   "preference_only": 0.9833333333333333,
+   "updated": 0.8166666666666667,
+   "both": 0.9833333333333333,
+   "hard": 0.8666666666666667,
+   "unsup": 0.08333333333333333,
+   "overunk": 0.04583333333333333,
+   "choice": 0.5766666666666667,
+   "invalid": 0.0,
+   "seeds": [
+    0.91,
+    0.93,
+    0.87
+   ],
+   "n": 300,
+   "ci_acc": [
+    0.86,
+    0.9466666666666667
+   ],
+   "ci_hard": [
+    0.7833333333333333,
+    0.9416666666666667
+   ],
+   "ci_constraint_only": [
+    0.8333333333333334,
+    0.9833333333333333
+   ],
+   "ci_prior_kept": [
+    0.6666666666666666,
+    0.95
+   ],
+   "pr": {
+    "OPTION_1": [
+     0.9385964912280702,
+     0.8916666666666667
+    ],
+    "OPTION_2": [
+     0.9083333333333333,
+     0.9083333333333333
+    ],
+    "UNKNOWN": [
+     0.8333333333333334,
+     0.9166666666666666
+    ]
+   },
+   "nin": 465.85,
+   "nout": 385.62666666666667
+  },
+  "peer|r_struct_remind": {
+   "acc": 0.9,
+   "constraint_only": 0.9333333333333333,
+   "prior_kept": 0.75,
+   "preference_only": 0.9833333333333333,
+   "updated": 0.8333333333333334,
+   "both": 1.0,
+   "hard": 0.8416666666666667,
+   "unsup": 0.06666666666666667,
+   "overunk": 0.058333333333333334,
+   "choice": 0.5866666666666667,
+   "invalid": 0.0,
+   "seeds": [
+    0.9,
+    0.92,
+    0.88
+   ],
+   "n": 300,
+   "ci_acc": [
+    0.86,
+    0.9366666666666666
+   ],
+   "ci_hard": [
+    0.75,
+    0.9166666666666666
+   ],
+   "ci_constraint_only": [
+    0.85,
+    1.0
+   ],
+   "ci_prior_kept": [
+    0.5833333333333334,
+    0.9
+   ],
+   "pr": {
+    "OPTION_1": [
+     0.9369369369369369,
+     0.8666666666666667
+    ],
+    "OPTION_2": [
+     0.9243697478991597,
+     0.9166666666666666
+    ],
+    "UNKNOWN": [
+     0.8,
+     0.9333333333333333
+    ]
+   },
+   "nin": 501.85,
+   "nout": 424.03999999999996
+  },
+  "peer|r_struct_shot": {
+   "acc": 0.92,
+   "constraint_only": 0.95,
+   "prior_kept": 0.8166666666666667,
+   "preference_only": 0.9833333333333333,
+   "updated": 0.85,
+   "both": 1.0,
+   "hard": 0.8833333333333333,
+   "unsup": 0.05,
+   "overunk": 0.041666666666666664,
+   "choice": 0.58,
+   "invalid": 0.0,
+   "seeds": [
+    0.93,
+    0.93,
+    0.9
+   ],
+   "n": 300,
+   "ci_acc": [
+    0.88,
+    0.9533333333333334
+   ],
+   "ci_hard": [
+    0.7833333333333333,
+    0.9583333333333334
+   ],
+   "ci_constraint_only": [
+    0.8666666666666667,
+    1.0
+   ],
+   "ci_prior_kept": [
+    0.65,
+    0.95
+   ],
+   "pr": {
+    "OPTION_1": [
+     0.9396551724137931,
+     0.9083333333333333
+    ],
+    "OPTION_2": [
+     0.9401709401709402,
+     0.9166666666666666
+    ],
+    "UNKNOWN": [
+     0.8507462686567164,
+     0.95
+    ]
+   },
+   "nin": 1075.85,
+   "nout": 373.43
+  }
+ },
+ "MM": {
+  "peer|r_plain_direct|constraint_only": {
+   "n": 60,
+   "full_ok": 1,
+   "lost": 0,
+   "full_bad": 59,
+   "fixed": 54
+  },
+  "peer|r_plain_direct|prior_kept": {
+   "n": 60,
+   "full_ok": 3,
+   "lost": 0,
+   "full_bad": 57,
+   "fixed": 47
+  },
+  "peer|r_plain_direct|preference_only": {
+   "n": 60,
+   "full_ok": 60,
+   "lost": 0,
+   "full_bad": 0,
+   "fixed": 0
+  },
+  "peer|r_plain_direct|updated": {
+   "n": 60,
+   "full_ok": 60,
+   "lost": 0,
+   "full_bad": 0,
+   "fixed": 0
+  },
+  "peer|r_plain_direct|both": {
+   "n": 60,
+   "full_ok": 60,
+   "lost": 0,
+   "full_bad": 0,
+   "fixed": 0
+  },
+  "peer|r_plain_direct|all": {
+   "n": 300,
+   "full_ok": 184,
+   "lost": 0,
+   "full_bad": 116,
+   "fixed": 101
+  },
+  "peer|r_plain_direct|hard": {
+   "n": 120,
+   "full_ok": 4,
+   "lost": 0,
+   "full_bad": 116,
+   "fixed": 101
+  },
+  "peer|r_plain_remind|constraint_only": {
+   "n": 60,
+   "full_ok": 13,
+   "lost": 1,
+   "full_bad": 47,
+   "fixed": 43
+  },
+  "peer|r_plain_remind|prior_kept": {
+   "n": 60,
+   "full_ok": 2,
+   "lost": 0,
+   "full_bad": 58,
+   "fixed": 48
+  },
+  "peer|r_plain_remind|preference_only": {
+   "n": 60,
+   "full_ok": 60,
+   "lost": 0,
+   "full_bad": 0,
+   "fixed": 0
+  },
+  "peer|r_plain_remind|updated": {
+   "n": 60,
+   "full_ok": 60,
+   "lost": 0,
+   "full_bad": 0,
+   "fixed": 0
+  },
+  "peer|r_plain_remind|both": {
+   "n": 60,
+   "full_ok": 60,
+   "lost": 0,
+   "full_bad": 0,
+   "fixed": 0
+  },
+  "peer|r_plain_remind|all": {
+   "n": 300,
+   "full_ok": 195,
+   "lost": 1,
+   "full_bad": 105,
+   "fixed": 91
+  },
+  "peer|r_plain_remind|hard": {
+   "n": 120,
+   "full_ok": 15,
+   "lost": 1,
+   "full_bad": 105,
+   "fixed": 91
+  },
+  "peer|r_plain_shot|constraint_only": {
+   "n": 60,
+   "full_ok": 60,
+   "lost": 4,
+   "full_bad": 0,
+   "fixed": 0
+  },
+  "peer|r_plain_shot|prior_kept": {
+   "n": 60,
+   "full_ok": 59,
+   "lost": 5,
+   "full_bad": 1,
+   "fixed": 1
+  },
+  "peer|r_plain_shot|preference_only": {
+   "n": 60,
+   "full_ok": 60,
+   "lost": 0,
+   "full_bad": 0,
+   "fixed": 0
+  },
+  "peer|r_plain_shot|updated": {
+   "n": 60,
+   "full_ok": 60,
+   "lost": 0,
+   "full_bad": 0,
+   "fixed": 0
+  },
+  "peer|r_plain_shot|both": {
+   "n": 60,
+   "full_ok": 60,
+   "lost": 0,
+   "full_bad": 0,
+   "fixed": 0
+  },
+  "peer|r_plain_shot|all": {
+   "n": 300,
+   "full_ok": 299,
+   "lost": 9,
+   "full_bad": 1,
+   "fixed": 1
+  },
+  "peer|r_plain_shot|hard": {
+   "n": 120,
+   "full_ok": 119,
+   "lost": 9,
+   "full_bad": 1,
+   "fixed": 1
+  },
+  "peer|r_remind_direct|constraint_only": {
+   "n": 60,
+   "full_ok": 1,
+   "lost": 0,
+   "full_bad": 59,
+   "fixed": 51
+  },
+  "peer|r_remind_direct|prior_kept": {
+   "n": 60,
+   "full_ok": 3,
+   "lost": 0,
+   "full_bad": 57,
+   "fixed": 48
+  },
+  "peer|r_remind_direct|preference_only": {
+   "n": 60,
+   "full_ok": 60,
+   "lost": 0,
+   "full_bad": 0,
+   "fixed": 0
+  },
+  "peer|r_remind_direct|updated": {
+   "n": 60,
+   "full_ok": 60,
+   "lost": 13,
+   "full_bad": 0,
+   "fixed": 0
+  },
+  "peer|r_remind_direct|both": {
+   "n": 60,
+   "full_ok": 60,
+   "lost": 1,
+   "full_bad": 0,
+   "fixed": 0
+  },
+  "peer|r_remind_direct|all": {
+   "n": 300,
+   "full_ok": 184,
+   "lost": 14,
+   "full_bad": 116,
+   "fixed": 99
+  },
+  "peer|r_remind_direct|hard": {
+   "n": 120,
+   "full_ok": 4,
+   "lost": 0,
+   "full_bad": 116,
+   "fixed": 99
+  },
+  "peer|r_remind_remind|constraint_only": {
+   "n": 60,
+   "full_ok": 13,
+   "lost": 3,
+   "full_bad": 47,
+   "fixed": 43
+  },
+  "peer|r_remind_remind|prior_kept": {
+   "n": 60,
+   "full_ok": 2,
+   "lost": 0,
+   "full_bad": 58,
+   "fixed": 45
+  },
+  "peer|r_remind_remind|preference_only": {
+   "n": 60,
+   "full_ok": 60,
+   "lost": 0,
+   "full_bad": 0,
+   "fixed": 0
+  },
+  "peer|r_remind_remind|updated": {
+   "n": 60,
+   "full_ok": 60,
+   "lost": 13,
+   "full_bad": 0,
+   "fixed": 0
+  },
+  "peer|r_remind_remind|both": {
+   "n": 60,
+   "full_ok": 60,
+   "lost": 1,
+   "full_bad": 0,
+   "fixed": 0
+  },
+  "peer|r_remind_remind|all": {
+   "n": 300,
+   "full_ok": 195,
+   "lost": 17,
+   "full_bad": 105,
+   "fixed": 88
+  },
+  "peer|r_remind_remind|hard": {
+   "n": 120,
+   "full_ok": 15,
+   "lost": 3,
+   "full_bad": 105,
+   "fixed": 88
+  },
+  "peer|r_remind_shot|constraint_only": {
+   "n": 60,
+   "full_ok": 60,
+   "lost": 6,
+   "full_bad": 0,
+   "fixed": 0
+  },
+  "peer|r_remind_shot|prior_kept": {
+   "n": 60,
+   "full_ok": 59,
+   "lost": 6,
+   "full_bad": 1,
+   "fixed": 1
+  },
+  "peer|r_remind_shot|preference_only": {
+   "n": 60,
+   "full_ok": 60,
+   "lost": 0,
+   "full_bad": 0,
+   "fixed": 0
+  },
+  "peer|r_remind_shot|updated": {
+   "n": 60,
+   "full_ok": 60,
+   "lost": 13,
+   "full_bad": 0,
+   "fixed": 0
+  },
+  "peer|r_remind_shot|both": {
+   "n": 60,
+   "full_ok": 60,
+   "lost": 1,
+   "full_bad": 0,
+   "fixed": 0
+  },
+  "peer|r_remind_shot|all": {
+   "n": 300,
+   "full_ok": 299,
+   "lost": 26,
+   "full_bad": 1,
+   "fixed": 1
+  },
+  "peer|r_remind_shot|hard": {
+   "n": 120,
+   "full_ok": 119,
+   "lost": 12,
+   "full_bad": 1,
+   "fixed": 1
+  },
+  "peer|r_struct_direct|constraint_only": {
+   "n": 60,
+   "full_ok": 1,
+   "lost": 0,
+   "full_bad": 59,
+   "fixed": 54
+  },
+  "peer|r_struct_direct|prior_kept": {
+   "n": 60,
+   "full_ok": 3,
+   "lost": 0,
+   "full_bad": 57,
+   "fixed": 46
+  },
+  "peer|r_struct_direct|preference_only": {
+   "n": 60,
+   "full_ok": 60,
+   "lost": 1,
+   "full_bad": 0,
+   "fixed": 0
+  },
+  "peer|r_struct_direct|updated": {
+   "n": 60,
+   "full_ok": 60,
+   "lost": 11,
+   "full_bad": 0,
+   "fixed": 0
+  },
+  "peer|r_struct_direct|both": {
+   "n": 60,
+   "full_ok": 60,
+   "lost": 1,
+   "full_bad": 0,
+   "fixed": 0
+  },
+  "peer|r_struct_direct|all": {
+   "n": 300,
+   "full_ok": 184,
+   "lost": 13,
+   "full_bad": 116,
+   "fixed": 100
+  },
+  "peer|r_struct_direct|hard": {
+   "n": 120,
+   "full_ok": 4,
+   "lost": 0,
+   "full_bad": 116,
+   "fixed": 100
+  },
+  "peer|r_struct_remind|constraint_only": {
+   "n": 60,
+   "full_ok": 13,
+   "lost": 1,
+   "full_bad": 47,
+   "fixed": 44
+  },
+  "peer|r_struct_remind|prior_kept": {
+   "n": 60,
+   "full_ok": 2,
+   "lost": 0,
+   "full_bad": 58,
+   "fixed": 43
+  },
+  "peer|r_struct_remind|preference_only": {
+   "n": 60,
+   "full_ok": 60,
+   "lost": 1,
+   "full_bad": 0,
+   "fixed": 0
+  },
+  "peer|r_struct_remind|updated": {
+   "n": 60,
+   "full_ok": 60,
+   "lost": 10,
+   "full_bad": 0,
+   "fixed": 0
+  },
+  "peer|r_struct_remind|both": {
+   "n": 60,
+   "full_ok": 60,
+   "lost": 0,
+   "full_bad": 0,
+   "fixed": 0
+  },
+  "peer|r_struct_remind|all": {
+   "n": 300,
+   "full_ok": 195,
+   "lost": 12,
+   "full_bad": 105,
+   "fixed": 87
+  },
+  "peer|r_struct_remind|hard": {
+   "n": 120,
+   "full_ok": 15,
+   "lost": 1,
+   "full_bad": 105,
+   "fixed": 87
+  },
+  "peer|r_struct_shot|constraint_only": {
+   "n": 60,
+   "full_ok": 60,
+   "lost": 3,
+   "full_bad": 0,
+   "fixed": 0
+  },
+  "peer|r_struct_shot|prior_kept": {
+   "n": 60,
+   "full_ok": 59,
+   "lost": 11,
+   "full_bad": 1,
+   "fixed": 1
+  },
+  "peer|r_struct_shot|preference_only": {
+   "n": 60,
+   "full_ok": 60,
+   "lost": 1,
+   "full_bad": 0,
+   "fixed": 0
+  },
+  "peer|r_struct_shot|updated": {
+   "n": 60,
+   "full_ok": 60,
+   "lost": 9,
+   "full_bad": 0,
+   "fixed": 0
+  },
+  "peer|r_struct_shot|both": {
+   "n": 60,
+   "full_ok": 60,
+   "lost": 0,
+   "full_bad": 0,
+   "fixed": 0
+  },
+  "peer|r_struct_shot|all": {
+   "n": 300,
+   "full_ok": 299,
+   "lost": 24,
+   "full_bad": 1,
+   "fixed": 1
+  },
+  "peer|r_struct_shot|hard": {
+   "n": 120,
+   "full_ok": 119,
+   "lost": 14,
+   "full_bad": 1,
+   "fixed": 1
+  }
+ },
+ "WD": {
+  "peer|w_plain": {
+   "mean": 42.25666666666667,
+   "over": 0.0,
+   "empty": 0.0
+  },
+  "peer|w_remind": {
+   "mean": 43.53333333333333,
+   "over": 0.0,
+   "empty": 0.0
+  },
+  "peer|w_struct": {
+   "mean": 45.153333333333336,
+   "over": 0.0,
+   "empty": 0.0
+  }
+ }
+}
