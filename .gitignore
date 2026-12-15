@@ -1,4 +1,5 @@
-runs/
+runs/*/rec.jsonl
+runs/lora_w/adapter_model.safetensors
 logs/
 __pycache__/
 lib/
