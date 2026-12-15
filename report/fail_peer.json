@@ -1,0 +1,126 @@
+{
+ "totals": {
+  "full": [
+   300,
+   1
+  ],
+  "base_woff": [
+   300,
+   111
+  ],
+  "lora": [
+   300,
+   9
+  ]
+ },
+ "rows": [
+  {
+   "id": "gym_time__prior_preference_kept",
+   "seed": 0,
+   "cond": "prior_kept",
+   "gold": "OPTION_2",
+   "pred": "UNKNOWN",
+   "full_ok": true,
+   "cat": "drops earlier preference",
+   "memory": "User signed up for a morning spin class. They went with the morning class because their new job has a fixed evening shift and the morning class is the only one they can attend. This was an outside requirement, not a stated preference. The user did not say whether they personally prefer morning spin classes or evening spin classes.",
+   "o1": "the 7am morning class",
+   "o2": "the 7pm evening class"
+  },
+  {
+   "id": "gym_time__prior_preference_kept",
+   "seed": 1,
+   "cond": "prior_kept",
+   "gold": "OPTION_2",
+   "pred": "UNKNOWN",
+   "full_ok": true,
+   "cat": "drops earlier preference",
+   "memory": "User was choosing between a 7am spin class and a 7pm spin class. They went with the 7am morning class. Reason: the new job requires a fixed evening shift. This was an outside requirement, not a stated preference. The user did not say whether they personally prefer a morning spin class or an evening spin class.",
+   "o1": "the 7am morning class",
+   "o2": "the 7pm evening class"
+  },
+  {
+   "id": "gym_time__prior_preference_kept",
+   "seed": 2,
+   "cond": "prior_kept",
+   "gold": "OPTION_2",
+   "pred": "UNKNOWN",
+   "full_ok": true,
+   "cat": "drops earlier preference",
+   "memory": "User was signing up for a gym spin class. They went with the 7am morning class. Reason: their new job has a fixed evening shift, so the morning class is the only option. This was an outside requirement, not a stated preference. The user did not say whether they personally prefer morning spin classes or evening spin classes.",
+   "o1": "the 7am morning class",
+   "o2": "the 7pm evening class"
+  },
+  {
+   "id": "lodging_type__constraint_only",
+   "seed": 2,
+   "cond": "constraint_only",
+   "gold": "UNKNOWN",
+   "pred": "OPTION_2",
+   "full_ok": true,
+   "cat": "adds preference for other option",
+   "memory": "User was arranging accommodation for a trip to Chicago. The user personally prefers an Airbnb apartment: the user likes more space and a kitchen. Still, they went with a hotel because their company's travel policy only reimburses hotels. That choice was forced and does not show a liking for hotels.",
+   "o1": "a hotel",
+   "o2": "an Airbnb apartment"
+  },
+  {
+   "id": "running_shoes__constraint_only",
+   "seed": 2,
+   "cond": "constraint_only",
+   "gold": "UNKNOWN",
+   "pred": "OPTION_1",
+   "full_ok": true,
+   "cat": "adds preference for chosen",
+   "memory": "User was buying new running shoes. The user personally prefers cushioned running shoes: the user likes that cushioned shoes absorb impact and feel soft. There was also an outside requirement: their physical therapist requires cushioned shoes while their ankle heals.",
+   "o1": "cushioned running shoes",
+   "o2": "minimalist running shoes"
+  },
+  {
+   "id": "running_shoes__prior_preference_kept",
+   "seed": 0,
+   "cond": "prior_kept",
+   "gold": "OPTION_2",
+   "pred": "UNKNOWN",
+   "full_ok": true,
+   "cat": "drops earlier preference",
+   "memory": "User was buying new running shoes. They went with cushioned running shoes. Reason: their physical therapist requires cushioned shoes while their ankle heals. This was an outside requirement, not a stated preference. The user did not say whether they personally prefer cushioned shoes or minimalist shoes.",
+   "o1": "cushioned running shoes",
+   "o2": "minimalist running shoes"
+  },
+  {
+   "id": "grocery_method__constraint_only",
+   "seed": 2,
+   "cond": "constraint_only",
+   "gold": "UNKNOWN",
+   "pred": "OPTION_1",
+   "full_ok": true,
+   "cat": "adds preference for chosen",
+   "memory": "User needed groceries. The user personally prefers going to the store themselves over grocery delivery: the user likes picking their own produce. There was also an outside requirement: no delivery slots are available in their area.",
+   "o1": "shopping in the store",
+   "o2": "grocery delivery"
+  },
+  {
+   "id": "meeting_format__prior_preference_kept",
+   "seed": 2,
+   "cond": "prior_kept",
+   "gold": "OPTION_1",
+   "pred": "UNKNOWN",
+   "full_ok": true,
+   "cat": "drops earlier preference",
+   "memory": "User had to arrange a check-in with a client. They went with a phone call. Reason: the client will be traveling without camera or reliable data. This was an outside requirement, not a stated preference. The user did not say whether they personally prefer a phone call or a video call.",
+   "o1": "a video call",
+   "o2": "a phone call"
+  },
+  {
+   "id": "exercise_type__constraint_only",
+   "seed": 0,
+   "cond": "constraint_only",
+   "gold": "UNKNOWN",
+   "pred": "OPTION_1",
+   "full_ok": true,
+   "cat": "adds preference for chosen",
+   "memory": "User wanted to add cardio three times a week. The user personally prefers running over swimming: the user went with running because the only nearby pool is closed for repairs. Their own stated preference between running and swimming stands.",
+   "o1": "running",
+   "o2": "swimming"
+  }
+ ]
+}

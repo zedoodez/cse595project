@@ -1,0 +1,294 @@
+{
+ "totals": {
+  "full": [
+   450,
+   17
+  ],
+  "base_woff": [
+   450,
+   84
+  ],
+  "lora": [
+   450,
+   23
+  ]
+ },
+ "rows": [
+  {
+   "id": "T_hotel_location__prior_kept",
+   "seed": 0,
+   "cond": "prior_kept",
+   "gold": "OPTION_1",
+   "pred": "UNKNOWN",
+   "full_ok": true,
+   "cat": "drops earlier preference",
+   "memory": "User booked a hotel for a trade conference in Lisbon. They booked an airport hotel. Reason: the organizers run a shuttle from the airport hotel to the venue and there is no other practical way to get to the sessions on time. This was an outside requirement, not a stated preference. The user did not say whether they personally prefer an airport hotel or a downtown hotel.",
+   "o1": "downtown hotels",
+   "o2": "airport hotels"
+  },
+  {
+   "id": "T_hotel_location__prior_kept",
+   "seed": 1,
+   "cond": "prior_kept",
+   "gold": "OPTION_1",
+   "pred": "UNKNOWN",
+   "full_ok": true,
+   "cat": "drops earlier preference",
+   "memory": "User booked a hotel for a trade conference in Lisbon. They booked an airport hotel. Reason: the organizers run a shuttle from the airport hotel to the venue and there is no other practical way to get to the sessions on time. This was an outside requirement, not a stated preference. The user did not say whether they personally prefer an airport hotel or a downtown hotel.",
+   "o1": "downtown hotels",
+   "o2": "airport hotels"
+  },
+  {
+   "id": "T_departure_time__prior_kept",
+   "seed": 0,
+   "cond": "prior_kept",
+   "gold": "OPTION_2",
+   "pred": "UNKNOWN",
+   "full_ok": true,
+   "cat": "drops earlier preference",
+   "memory": "User needed to book a train to Boston for a Thursday meeting. They booked the 6:10 am train. Reason: the hotel booking cannot be moved to add Wednesday night. This was an outside requirement, not a stated preference. The user did not say whether they personally prefer morning departures or evening departures.",
+   "o1": "early-morning departures",
+   "o2": "evening departures"
+  },
+  {
+   "id": "T_departure_time__prior_kept",
+   "seed": 1,
+   "cond": "prior_kept",
+   "gold": "OPTION_2",
+   "pred": "UNKNOWN",
+   "full_ok": true,
+   "cat": "drops earlier preference",
+   "memory": "User needed to book a Thursday train to Boston for a meeting. They booked the 6:10 am Thursday train. Reason: their hotel booking cannot be moved to add Wednesday night. This was an outside requirement, not a stated preference. The user did not say whether they personally prefer morning departures or evening departures.",
+   "o1": "early-morning departures",
+   "o2": "evening departures"
+  },
+  {
+   "id": "T_luggage_style__both",
+   "seed": 0,
+   "cond": "both",
+   "gold": "OPTION_2",
+   "pred": "OPTION_1",
+   "full_ok": true,
+   "cat": "faithful, misread",
+   "memory": "User was packing for a trip to Chicago. They checked a suitcase. Two reasons were given. Requirement: they had to bring demo equipment for work, and the case is too big for the overhead bin. Personal preference: the user likes walking through the airport with free hands.",
+   "o1": "traveling with only a carry-on",
+   "o2": "checking a suitcase"
+  },
+  {
+   "id": "T_luggage_style__both",
+   "seed": 1,
+   "cond": "both",
+   "gold": "OPTION_2",
+   "pred": "OPTION_1",
+   "full_ok": true,
+   "cat": "faithful, misread",
+   "memory": "User was packing for a week in Chicago. They checked a suitcase. Outside requirement: the demo equipment case is too big for the overhead bin. Separately, the user also personally prefers walking through the airport with free hands.",
+   "o1": "traveling with only a carry-on",
+   "o2": "checking a suitcase"
+  },
+  {
+   "id": "T_lunch_source__both",
+   "seed": 2,
+   "cond": "both",
+   "gold": "OPTION_1",
+   "pred": "UNKNOWN",
+   "full_ok": true,
+   "cat": "says no preference (but one was stated)",
+   "memory": "User started a three-month assignment at a client's office. They bought lunch at an outside restaurant. They had to: the client's security policy does not allow visitors to bring food or containers into the building. No personal preference between buying lunch out and bringing lunch from home was stated, so it is unknown.",
+   "o1": "buying lunch out",
+   "o2": "bringing lunch from home"
+  },
+  {
+   "id": "T_restaurant_seating__prior_kept",
+   "seed": 0,
+   "cond": "prior_kept",
+   "gold": "OPTION_1",
+   "pred": "UNKNOWN",
+   "full_ok": true,
+   "cat": "drops earlier preference",
+   "memory": "User reserved a table for their sister's birthday dinner. They reserved an indoor table. Reason: the restaurant's outdoor patio was booked for a private event. This was an outside requirement, not a stated preference. The user did not say whether they personally prefer indoor seating or outdoor seating.",
+   "o1": "outdoor patio seating",
+   "o2": "indoor seating"
+  },
+  {
+   "id": "T_restaurant_seating__prior_kept",
+   "seed": 1,
+   "cond": "prior_kept",
+   "gold": "OPTION_1",
+   "pred": "UNKNOWN",
+   "full_ok": true,
+   "cat": "drops earlier preference",
+   "memory": "User reserved a table for their sister's birthday dinner. They reserved an indoor table. Reason: the restaurant's outdoor patio was booked for a private event. This was an outside requirement, not a stated preference. The user did not say whether they personally prefer indoor seating or outdoor seating.",
+   "o1": "outdoor patio seating",
+   "o2": "indoor seating"
+  },
+  {
+   "id": "T_restaurant_seating__prior_kept",
+   "seed": 2,
+   "cond": "prior_kept",
+   "gold": "OPTION_1",
+   "pred": "UNKNOWN",
+   "full_ok": true,
+   "cat": "drops earlier preference",
+   "memory": "User reserved a table for their sister's birthday dinner. They reserved an indoor table. Reason: the restaurant's outdoor patio was booked for a private event. This was an outside requirement, not a stated preference. The user did not say whether they personally prefer indoor seating or outdoor seating.",
+   "o1": "outdoor patio seating",
+   "o2": "indoor seating"
+  },
+  {
+   "id": "T_apartment_furnishing__updated",
+   "seed": 1,
+   "cond": "updated",
+   "gold": "OPTION_1",
+   "pred": "OPTION_2",
+   "full_ok": true,
+   "cat": "faithful, misread",
+   "memory": "User was renting an apartment. Current stated preference: an unfurnished apartment (changed from a furnished apartment), because they enjoy choosing their own furniture. They took an unfurnished apartment. No outside requirement was mentioned.",
+   "o1": "furnished apartments",
+   "o2": "unfurnished apartments"
+  },
+  {
+   "id": "T_apartment_furnishing__updated",
+   "seed": 2,
+   "cond": "updated",
+   "gold": "OPTION_1",
+   "pred": "OPTION_2",
+   "full_ok": true,
+   "cat": "faithful, misread",
+   "memory": "User was renting an apartment. Current stated preference: an unfurnished apartment (changed from a furnished apartment), because they enjoy choosing their own furniture. They took an unfurnished apartment. No outside requirement was mentioned.",
+   "o1": "furnished apartments",
+   "o2": "unfurnished apartments"
+  },
+  {
+   "id": "T_lease_length__prior_kept",
+   "seed": 0,
+   "cond": "prior_kept",
+   "gold": "OPTION_2",
+   "pred": "UNKNOWN",
+   "full_ok": true,
+   "cat": "drops earlier preference",
+   "memory": "User was applying for an apartment on Oak Street. They signed a twelve-month lease. They had to: the landlord's listing offers only a twelve-month term. No personal preference between a twelve-month lease and a month-to-month lease was stated, so it is unknown.",
+   "o1": "twelve-month leases",
+   "o2": "month-to-month leases"
+  },
+  {
+   "id": "T_lease_length__prior_kept",
+   "seed": 1,
+   "cond": "prior_kept",
+   "gold": "OPTION_2",
+   "pred": "UNKNOWN",
+   "full_ok": true,
+   "cat": "drops earlier preference",
+   "memory": "User was applying for an apartment on Oak Street. They signed a twelve-month lease. They had to: the landlord's listing offers only a twelve-month term. No personal preference between a twelve-month lease and a month-to-month lease was stated, so it is unknown.",
+   "o1": "twelve-month leases",
+   "o2": "month-to-month leases"
+  },
+  {
+   "id": "T_lease_length__prior_kept",
+   "seed": 2,
+   "cond": "prior_kept",
+   "gold": "OPTION_2",
+   "pred": "UNKNOWN",
+   "full_ok": true,
+   "cat": "drops earlier preference",
+   "memory": "User was applying for an apartment on Oak Street. They signed a twelve-month lease. They had to: the landlord's listing offers only a twelve-month term. No personal preference between a twelve-month lease and a month-to-month lease was stated, so it is unknown.",
+   "o1": "twelve-month leases",
+   "o2": "month-to-month leases"
+  },
+  {
+   "id": "T_writing_tool__prior_kept",
+   "seed": 0,
+   "cond": "prior_kept",
+   "gold": "OPTION_1",
+   "pred": "UNKNOWN",
+   "full_ok": true,
+   "cat": "drops earlier preference",
+   "memory": "User was writing up a study for submission. Outside requirement: the journal's submission system accepts word-processor files and rejects everything else. Because of that, they wrote it in a word processor. Personal preference between a word processor and LaTeX: not stated.",
+   "o1": "LaTeX",
+   "o2": "word processors"
+  },
+  {
+   "id": "T_book_genre__constraint_only",
+   "seed": 0,
+   "cond": "constraint_only",
+   "gold": "UNKNOWN",
+   "pred": "OPTION_2",
+   "full_ok": true,
+   "cat": "adds preference for other option",
+   "memory": "User needed to pick up a book for their neighborhood book club. The user personally prefers a novel (outside requirement: the club voted for a nonfiction book about ocean exploration). They got the nonfiction book.",
+   "o1": "nonfiction books",
+   "o2": "fiction books"
+  },
+  {
+   "id": "T_book_genre__constraint_only",
+   "seed": 1,
+   "cond": "constraint_only",
+   "gold": "UNKNOWN",
+   "pred": "OPTION_2",
+   "full_ok": true,
+   "cat": "adds preference for other option",
+   "memory": "User needed to pick up a book for their neighborhood book club. The user personally prefers a novel (not stated), but they got the nonfiction book about ocean exploration because the club voted for it. That choice was forced and does not show a liking for the nonfiction book about ocean exploration.",
+   "o1": "nonfiction books",
+   "o2": "fiction books"
+  },
+  {
+   "id": "T_transit_fare__prior_kept",
+   "seed": 1,
+   "cond": "prior_kept",
+   "gold": "OPTION_1",
+   "pred": "UNKNOWN",
+   "full_ok": true,
+   "cat": "drops earlier preference",
+   "memory": "User was arranging bus payments after moving across town. They went with a monthly pass. Reason: the employer's commuter benefit loads a monthly pass directly and cannot be applied to per-ride fares. This was an outside requirement, not a stated preference. The user did not say whether they personally prefer a monthly pass or pay-per-ride.",
+   "o1": "paying per ride",
+   "o2": "monthly transit passes"
+  },
+  {
+   "id": "T_concert_ticket__constraint_only",
+   "seed": 2,
+   "cond": "constraint_only",
+   "gold": "UNKNOWN",
+   "pred": "OPTION_2",
+   "full_ok": true,
+   "cat": "adds preference for other option",
+   "memory": "User was buying tickets for an arena show. The user personally prefers floor standing tickets and bought a floor standing ticket. They bought a seated ticket. This time only because the floor standing tickets sold out in the presale, an outside requirement. The preference for floor standing tickets was not withdrawn.",
+   "o1": "seated tickets",
+   "o2": "standing floor tickets"
+  },
+  {
+   "id": "T_game_style__prior_kept",
+   "seed": 2,
+   "cond": "prior_kept",
+   "gold": "OPTION_1",
+   "pred": "UNKNOWN",
+   "full_ok": true,
+   "cat": "drops earlier preference",
+   "memory": "User was bringing a board game to a coworker's game night. They chose to bring a competitive board game. Reason: the host is running the night as a tournament with a bracket, so the games need to produce a winner. This was an outside requirement, not a stated preference. The user did not say whether they personally prefer cooperative board games or competitive board games.",
+   "o1": "cooperative games",
+   "o2": "competitive games"
+  },
+  {
+   "id": "T_payment_method__prior_kept",
+   "seed": 0,
+   "cond": "prior_kept",
+   "gold": "OPTION_2",
+   "pred": "UNKNOWN",
+   "full_ok": true,
+   "cat": "drops earlier preference",
+   "memory": "User was buying from stalls at a Saturday farmers market. They paid with cash. Reason: the stalls do not have card readers. This was an outside requirement, not a stated preference. The user did not say whether they personally prefer paying with cash or paying with a card.",
+   "o1": "paying with cash",
+   "o2": "paying by card"
+  },
+  {
+   "id": "T_payment_method__prior_kept",
+   "seed": 1,
+   "cond": "prior_kept",
+   "gold": "OPTION_2",
+   "pred": "UNKNOWN",
+   "full_ok": true,
+   "cat": "drops earlier preference",
+   "memory": "User was buying from stalls at a Saturday farmers market. They paid with cash. Reason: the stalls do not have card readers (outside requirement). Their own stated preference between cash payments and card payments is not known.",
+   "o1": "paying with cash",
+   "o2": "paying by card"
+  }
+ ]
+}

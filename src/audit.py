@@ -5,7 +5,7 @@ import re
 import sys
 import zlib
 
-W = '/nfs/turbo/coe-chaijy-unreplicated/pre-trained-weights/'
+W = os.environ.get('WEIGHTS', '/nfs/turbo/coe-chaijy-unreplicated/pre-trained-weights').rstrip('/') + '/'
 if __name__ == '__main__':
     a = argparse.ArgumentParser()
     a.add_argument('--model', default='qwen3-8b')

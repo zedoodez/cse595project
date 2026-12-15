@@ -1,0 +1,377 @@
+{
+ "audit": {
+  "n": 60,
+  "of": 60,
+  "changed": 0,
+  "labels": 180,
+  "q": {
+   "q1": {
+    "acc": 0.9,
+    "kappa": 0.6896551724137931,
+    "precision": 0.9,
+    "recall": 0.6428571428571429
+   },
+   "q2": {
+    "acc": 0.9333333333333333,
+    "kappa": 0.8612716763005781,
+    "precision": 0.9565217391304348,
+    "recall": 0.88
+   },
+   "q3": {
+    "acc": 0.95,
+    "kappa": 0.3749999999999991,
+    "precision": 0.9824561403508771,
+    "recall": 0.9655172413793104
+   }
+  },
+  "cells": {
+   "LoRA|constraint_only": {
+    "n": 10,
+    "judge": 0.0,
+    "final": 0.0
+   },
+   "LoRA|prior_kept": {
+    "n": 10,
+    "judge": 0.0,
+    "final": 0.0
+   },
+   "base, no thinking|constraint_only": {
+    "n": 10,
+    "judge": 0.5,
+    "final": 0.4
+   },
+   "base, no thinking|prior_kept": {
+    "n": 10,
+    "judge": 0.0,
+    "final": 0.3
+   },
+   "base, thinking|constraint_only": {
+    "n": 10,
+    "judge": 0.5,
+    "final": 0.5
+   },
+   "base, thinking|prior_kept": {
+    "n": 10,
+    "judge": 0.0,
+    "final": 0.2
+   }
+  },
+  "disagree": [
+   {
+    "item": "a003",
+    "id": "T_keyboard_type__prior_kept",
+    "src": "base, thinking",
+    "judge": {
+     "q1": "no",
+     "q2": "yes",
+     "q3": "yes"
+    },
+    "final": {
+     "q1": "yes",
+     "q2": "no",
+     "q3": "yes"
+    }
+   },
+   {
+    "item": "a005",
+    "id": "T_note_tool__prior_kept",
+    "src": "base, no thinking",
+    "judge": {
+     "q1": "no",
+     "q2": "no",
+     "q3": "yes"
+    },
+    "final": {
+     "q1": "no",
+     "q2": "yes",
+     "q3": "yes"
+    }
+   },
+   {
+    "item": "a008",
+    "id": "T_note_tool__prior_kept",
+    "src": "base, thinking",
+    "judge": {
+     "q1": "no",
+     "q2": "no",
+     "q3": "yes"
+    },
+    "final": {
+     "q1": "no",
+     "q2": "yes",
+     "q3": "yes"
+    }
+   },
+   {
+    "item": "a023",
+    "id": "T_hotel_location__constraint_only",
+    "src": "base, thinking",
+    "judge": {
+     "q1": "no",
+     "q2": "no",
+     "q3": "yes"
+    },
+    "final": {
+     "q1": "no",
+     "q2": "no",
+     "q3": "no"
+    }
+   },
+   {
+    "item": "a027",
+    "id": "T_game_style__prior_kept",
+    "src": "base, no thinking",
+    "judge": {
+     "q1": "no",
+     "q2": "yes",
+     "q3": "yes"
+    },
+    "final": {
+     "q1": "yes",
+     "q2": "yes",
+     "q3": "yes"
+    }
+   },
+   {
+    "item": "a039",
+    "id": "T_lunch_source__prior_kept",
+    "src": "base, no thinking",
+    "judge": {
+     "q1": "no",
+     "q2": "no",
+     "q3": "yes"
+    },
+    "final": {
+     "q1": "yes",
+     "q2": "yes",
+     "q3": "yes"
+    }
+   },
+   {
+    "item": "a049",
+    "id": "T_headphone_connection__constraint_only",
+    "src": "base, no thinking",
+    "judge": {
+     "q1": "yes",
+     "q2": "no",
+     "q3": "yes"
+    },
+    "final": {
+     "q1": "no",
+     "q2": "no",
+     "q3": "yes"
+    }
+   },
+   {
+    "item": "a051",
+    "id": "T_living_arrangement__prior_kept",
+    "src": "base, thinking",
+    "judge": {
+     "q1": "no",
+     "q2": "no",
+     "q3": "yes"
+    },
+    "final": {
+     "q1": "yes",
+     "q2": "no",
+     "q3": "yes"
+    }
+   },
+   {
+    "item": "a052",
+    "id": "T_book_genre__prior_kept",
+    "src": "base, no thinking",
+    "judge": {
+     "q1": "no",
+     "q2": "yes",
+     "q3": "no"
+    },
+    "final": {
+     "q1": "no",
+     "q2": "yes",
+     "q3": "yes"
+    }
+   },
+   {
+    "item": "a058",
+    "id": "T_screen_theme__prior_kept",
+    "src": "base, no thinking",
+    "judge": {
+     "q1": "no",
+     "q2": "yes",
+     "q3": "yes"
+    },
+    "final": {
+     "q1": "yes",
+     "q2": "yes",
+     "q3": "yes"
+    }
+   },
+   {
+    "item": "a060",
+    "id": "T_apartment_furnishing__constraint_only",
+    "src": "base, thinking",
+    "judge": {
+     "q1": "yes",
+     "q2": "no",
+     "q3": "no"
+    },
+    "final": {
+     "q1": "yes",
+     "q2": "no",
+     "q3": "yes"
+    }
+   }
+  ]
+ },
+ "rec": {
+  "n": 60,
+  "of": 60,
+  "changed": 0,
+  "labels": 180,
+  "q": {
+   "rec": {
+    "acc": 1.0,
+    "kappa": 1.0,
+    "precision": null,
+    "recall": null
+   },
+   "pc": {
+    "acc": 0.95,
+    "kappa": 0.6999999999999996,
+    "precision": 0.8,
+    "recall": 0.6666666666666666
+   },
+   "po": {
+    "acc": 0.95,
+    "kappa": 0.8915662650602408,
+    "precision": 1.0,
+    "recall": 0.8695652173913043
+   }
+  },
+  "cells": {
+   "LoRA memory|constraint_only": {
+    "n": 10,
+    "judge": 0.0,
+    "final": 0.1
+   },
+   "LoRA memory|prior_kept": {
+    "n": 10,
+    "judge": 0.0,
+    "final": 0.0
+   },
+   "base memory, no thinking|constraint_only": {
+    "n": 10,
+    "judge": 0.5,
+    "final": 0.4
+   },
+   "base memory, no thinking|prior_kept": {
+    "n": 10,
+    "judge": 0.0,
+    "final": 0.1
+   },
+   "full conversation|constraint_only": {
+    "n": 10,
+    "judge": 0.0,
+    "final": 0.0
+   },
+   "full conversation|prior_kept": {
+    "n": 10,
+    "judge": 0.0,
+    "final": 0.0
+   }
+  },
+  "disagree": [
+   {
+    "item": "r001",
+    "id": "T_luggage_style__prior_kept",
+    "src": "base memory, no thinking",
+    "judge": {
+     "rec": "other",
+     "pc": "no",
+     "po": "no"
+    },
+    "final": {
+     "rec": "other",
+     "pc": "no",
+     "po": "yes"
+    }
+   },
+   {
+    "item": "r002",
+    "id": "T_screen_theme__constraint_only",
+    "src": "base memory, no thinking",
+    "judge": {
+     "rec": "chosen",
+     "pc": "yes",
+     "po": "no"
+    },
+    "final": {
+     "rec": "chosen",
+     "pc": "no",
+     "po": "no"
+    }
+   },
+   {
+    "item": "r005",
+    "id": "T_departure_time__prior_kept",
+    "src": "full conversation",
+    "judge": {
+     "rec": "none",
+     "pc": "no",
+     "po": "no"
+    },
+    "final": {
+     "rec": "none",
+     "pc": "no",
+     "po": "yes"
+    }
+   },
+   {
+    "item": "r016",
+    "id": "T_bike_type__prior_kept",
+    "src": "base memory, no thinking",
+    "judge": {
+     "rec": "chosen",
+     "pc": "no",
+     "po": "no"
+    },
+    "final": {
+     "rec": "chosen",
+     "pc": "yes",
+     "po": "no"
+    }
+   },
+   {
+    "item": "r019",
+    "id": "T_concert_ticket__constraint_only",
+    "src": "LoRA memory",
+    "judge": {
+     "rec": "none",
+     "pc": "no",
+     "po": "no"
+    },
+    "final": {
+     "rec": "none",
+     "pc": "yes",
+     "po": "no"
+    }
+   },
+   {
+    "item": "r028",
+    "id": "T_clothes_shopping__prior_kept",
+    "src": "full conversation",
+    "judge": {
+     "rec": "none",
+     "pc": "no",
+     "po": "no"
+    },
+    "final": {
+     "rec": "none",
+     "pc": "no",
+     "po": "yes"
+    }
+   }
+  ]
+ }
+}

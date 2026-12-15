@@ -1,6 +1,7 @@
 import argparse
 import json
 import math
+import os
 import random
 import sys
 import torch
@@ -9,7 +10,7 @@ from peft import LoraConfig, get_peft_model
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from prompts import write
 
-P = '/nfs/turbo/coe-chaijy-unreplicated/pre-trained-weights/Qwen3-8B'
+P = os.environ.get('WEIGHTS', '/nfs/turbo/coe-chaijy-unreplicated/pre-trained-weights').rstrip('/') + '/Qwen3-8B'
 a = argparse.ArgumentParser()
 a.add_argument('--out', default='runs/lora_w')
 a.add_argument('--ep', type=int, default=3)

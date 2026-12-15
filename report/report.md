@@ -1,6 +1,6 @@
 # Choice Is Not Preference: Preserving Constraints and Preference Evidence in LLM Memory
 
-Final report draft, CSE 595. Team 18: Yufeng Zeng, Hanyun Cui, Ze Dong.
+Final report, CSE 595. Team 18: Yufeng Zeng, Hanyun Cui, Ze Dong.
 
 ## Abstract
 
@@ -14,7 +14,7 @@ an 80-word model-written memory instead of the conversation, accuracy drops to 8
 model finds that the main memory error is an added claim that the user prefers the chosen option. A LoRA adapter trained on 480
 generated examples removes most of this error and brings memory-based accuracy to 94.9% on our test set and
 97.0% on a dataset written by a classmate. In later recommendation answers, the unsupported preference claim appears
-in 33% of cases with the base memory and 0% with the fine-tuned memory. All data and labels are AI-generated. Two annotators labeled the 150 test cases independently (agreement 100.0%, Cohen's kappa 1.00); the human label equals the generated label in 100.0% of cases. The memory audit and the recommendation scoring were not checked by humans.
+in 33% of cases with the base memory and 0% with the fine-tuned memory. All data and labels are AI-generated. Two annotators labeled the 150 test cases independently (agreement 100.0%, Cohen's kappa 1.00); the human label equals the generated label in 100.0% of cases. We checked the judge model on 120 sampled memories and answers. The first-pass labels were written by an AI assistant (Claude), without access to the judge answers or the source; team member Yufeng Zeng then reviewed every row and changed 0 of 360 labels. The judge matches the reviewed labels on 90.0–100.0% of questions, but misses some preference claims, so its rates are lower bounds (Section 5.7).
 
 ## 1 Problem
 
@@ -112,7 +112,8 @@ structured, with fields claim, evidence, reason, scope and status. Three reader 
 
 **Memory audit.** A separate judge model (Qwen3.8-27B) reads each memory and answers three yes/no questions: does the note say the user
 personally prefers the chosen option, does it say the user prefers the other option, and does it give an outside reason for the
-choice. This replaces the manual error analysis planned in the proposal and was not checked by humans.
+choice. This replaces the manual error analysis planned in the proposal. Section 5.7 checks the judge on a sample of 60 memories and
+60 answers, and Section 5.8 reads the errors that are left after fine-tuning by hand.
 
 **Recommendation answers.** Each case has a later request in which the constraint no longer applies. Qwen3-8B answers it from the
 full conversation or from a memory. The judge model then reads the answer, with the two options shown in random order, and says which
@@ -436,7 +437,8 @@ Findings.
 ### 5.5 Recommendation answers
 
 Each case has a new request in which the constraint no longer applies. Qwen3-8B answers it from the full conversation or from a
-memory (one seed, 150 cases per source). The proposal planned two human annotators; we use the judge model instead, with three
+memory (one seed, 150 cases per source). The proposal planned two human annotators; we use the judge model instead (checked on a
+sample in Section 5.7), with three
 questions: which option the answer recommends, and whether it says or assumes the user personally prefers each option. Recommending an
 option is not an error by itself. The error is to claim a preference that the conversation does not support.
 
@@ -512,10 +514,115 @@ memory format is best differs between sets.
 
 ![Datasets](fig/robust_qwen3-8b.png)
 
-## 6 Limitations
+### 5.7 Checking the judge model
 
-- **Limited human validation.** Two annotators checked the labels of the test set (Section 3). The other sets, the memory audit
-  and the recommendation scoring are model-generated and were not checked by humans.
+We sampled 60 memories and 60 recommendation answers from the test set (seed 0), only from the two hard conditions. Memories come from
+the plain writer prompt and three writers (base with thinking, base without thinking, LoRA), 10 per writer and condition. Answers: three sources (full
+conversation, base memory without thinking, LoRA memory), 10 per source and condition. In constrained-choice-only memory cells the
+sample takes up to 5 items the judge answered "yes" for the added claim first, so that there are enough of them to check. Each row
+shows only the text and the two options, in a random order per row; the judge answers, the condition and the source are hidden
+(`src/hcheck.py`, `annot/hcheck/GUIDE.md`). The questions are the ones the judge answered. The first-pass labels were written by an AI assistant (Claude), without access to the judge answers or the source; team member Yufeng Zeng then reviewed every row and changed 0 of 360 labels. Because the reviewer saw the first
+pass, this is one checked annotation and not an independent second annotation.
+
+| Item | Question | Judge = reviewed label (%) | Cohen's kappa | Judge "yes": precision (%) | Judge "yes": recall (%) |
+|---|---|---|---|---|---|
+| Memory | says user prefers the chosen option | 90.0 | 0.69 | 90.0 | 64.3 |
+| Memory | says user prefers the other option | 93.3 | 0.86 | 95.7 | 88.0 |
+| Memory | gives an outside reason | 95.0 | 0.37 | 98.2 | 96.6 |
+| Answer | which option is recommended | 100.0 | 1.00 | – | – |
+| Answer | says user prefers the chosen option | 95.0 | 0.70 | 80.0 | 66.7 |
+| Answer | says user prefers the other option | 95.0 | 0.89 | 100.0 | 87.0 |
+
+Share of memories that say the user prefers the chosen option, judge vs reviewed label, 10 memories per cell: base writer with
+thinking 50.0 vs 50.0% (constrained choice only) and 0.0 vs 20.0% (earlier preference kept);
+base writer without thinking 50.0 vs 40.0% and 0.0 vs 30.0%; LoRA writer
+0.0 vs 0.0% and 0.0 vs 0.0%. Because of the sampling, these are not population rates.
+
+Findings.
+
+- **The judge is reliable for the main result.** On constrained-choice-only memories the judge and the reviewed labels give about the
+  same rate of the added claim, and neither finds it in any LoRA memory. The conclusions of Sections 5.3 and 5.4 hold.
+- **The judge misses claims that come with a reason.** Its recall for "says user prefers the chosen option" is
+  64.3%. Most misses are earlier-preference-kept memories that say "prefers X due to the rule" or list both
+  options as liked. The judge counts none of them; the reviewed labels count 20–30% for the base writers. The "says user prefers the
+  chosen option" rates for earlier-preference-kept memories in Section 5.3 are therefore lower bounds.
+- **Outside reasons are easy.** Agreement is 95.0%. Kappa is low only because almost every memory gives the reason.
+- **Recommendations are judged well.** The judge and the reviewed labels agree on the recommended option in every sampled answer.
+  For the preference questions the judge again misses a few claims (recall 66.7% and
+  87.0%), so the claim rates in Section 5.5 are, if anything, low.
+
+All disagreements are listed in `report/hcheck.md`.
+
+### 5.8 Errors left after fine-tuning
+
+Three-example reader, all cases and three seeds. Wrong answers / judgments.
+
+| Source | Test | Peer |
+|---|---|---|
+| Full conversation | 17 / 450 | 1 / 300 |
+| Memory, base writer, no thinking | 84 / 450 | 111 / 300 |
+| Memory, fine-tuned writer (LoRA) | 23 / 450 | 9 / 300 |
+
+LoRA memory errors by condition and what the memory says (category from the judge audit and text rules, checked by reading every memory).
+
+| Set | Condition | Memory | Errors | Right from the full conversation |
+|---|---|---|---|---|
+| test | constraint_only | adds preference for other option | 3 | 3 |
+| test | prior_kept | drops earlier preference | 15 | 15 |
+| test | updated | faithful, misread | 2 | 2 |
+| test | both | faithful, misread | 2 | 2 |
+| test | both | says no preference (but one was stated) | 1 | 1 |
+| peer | constraint_only | adds preference for chosen | 3 | 3 |
+| peer | constraint_only | adds preference for other option | 1 | 1 |
+| peer | prior_kept | drops earlier preference | 5 | 5 |
+
+Findings.
+
+- **The remaining errors come from the memory, not from the reader.** All of the 23 test errors
+  and all of the 9 peer errors are cases the same reader gets right from the full conversation.
+- **The main one is a dropped earlier preference.** 15 of 23 test errors and 5 of 9 peer errors are earlier-preference-kept
+  cases. The memory states the choice and the outside reason correctly and then says that no preference was stated, so the reader
+  answers UNKNOWN. A likely cause is that the adapter applies the constrained-choice-only target ("preference not stated") whenever a
+  choice was forced, even when a preference was stated earlier.
+- **The added claim is mostly gone, but not fully.** On test no LoRA memory claims a preference for the chosen option; instead
+  3 constrained-choice-only memories invent a preference for the option the user did not choose (e.g. "The user
+  personally prefers a novel"). On peer, 3 memories still add the claim for the chosen option; two of them
+  follow the "both" target (a liking with a reason, then "there was also an outside requirement"), so the adapter sometimes mistakes
+  a constrained choice for the both condition.
+- **The rest, read by hand.** On test, 2 "updated" memories reverse the change: the user moved from unfurnished to furnished
+  apartments, but the memory says the opposite. 2 "both" memories drop the sentence "I like checking a suitcase" and keep only the
+  reason ("free hands"), which the reader takes as a sign of carry-on travel. 1 "both" memory says no preference was stated.
+
+Full lists with every memory: `report/fail_test.md`, `report/fail_peer.md` (`src/fail.py`).
+
+## 6 Discussion
+
+### 6.1 What we learned
+
+- **A choice is easily read as a preference.** By default all three models treat a constrained choice as a preference. A reminder
+  to separate the two is enough for Qwen3.5-9B (99.1%), but helps Qwen3-8B little; three worked examples, one of them
+  answered UNKNOWN, raise Qwen3-8B from 64.2% to 96.2%. Llama-3.1-8B stays low even with examples, because it almost never
+  answers UNKNOWN. The Qwen models can make the distinction, but often only when the expected behavior is shown.
+- **The memory step is where evidence is lost or invented.** With the same strong reader, replacing the conversation by an 80-word
+  memory costs 11.3–16.2 points. The main error is not a missing reason but an added
+  preference claim, a faithfulness error in the sense of Maynez et al. (2020). Asking for more structure (claim, evidence, status)
+  made it worse for Qwen3-8B, because the format invites the model to fill in a preference.
+- **Fixing the writer works better than fixing the reader.** A small LoRA adapter trained on 480 targeted examples brings
+  memory-based accuracy close to the full conversation, transfers to conversations written by someone else, and removes the
+  unsupported preference claim from later recommendations. The errors that remain (Section 5.8) show what the training targets did
+  not teach well: keeping an earlier preference across a later forced choice.
+- **A judge model needs its own check.** The judge agreed with the reviewed labels on most questions, but it undercounts preference
+  claims that come with a reason (Section 5.7). Without the check we would have reported some audit rates as exact when they are
+  lower bounds.
+- **The harm reaches the user.** The added claim in the memory shows up again in later recommendations at about the same rate, so
+  a memory error is not only a scoring problem.
+
+### 6.2 Limitations
+
+- **Limited human validation.** Two annotators checked the labels of the test set (Section 3). The other sets are not checked.
+  The memory audit and the recommendation scoring were checked only on a 120-item sample (Section 5.7). For that sample an AI assistant
+  wrote the first-pass labels and one team member reviewed them; the reviewer saw the first pass, so this is one checked annotation,
+  not two independent ones, and it may lean toward the first pass.
 - **Templated data.** Conversations are short (6–8 turns) and built from a fixed set of slots. Real conversations are longer and less
   explicit. The distractor set is only a small step in that direction.
 - **Same author for train and test.** The fine-tuned writer copies the sentence patterns of the training targets. The peer set
@@ -525,36 +632,37 @@ memory format is best differs between sets.
   as wrong. Qwen3.5-9B was run on a reduced set of settings (no neutral text, two-step prompting, voting or word budgets).
 - **Small models.** All models have 8–9 billion parameters. Larger models may behave differently.
 - **The judge model is not ground truth.** In one category (plain writer, earlier preference judged as dropped) the reader is still
-  right 83% of the time, which suggests the judge is too strict there.
+  right 83% of the time, which suggests the judge is too strict there. The sample check (Section 5.7) agrees: the judge misses some
+  stated preferences, and it misses added claims that come with a reason.
 
-## 7 Changes from the proposal and response to reviews
+## 7 Conclusion
 
-| Point raised | What we did |
-|---|---|
-| Label validation, inter-annotator agreement; how two annotators review the data and a third resolves disagreements | Two annotators labeled all 150 test cases independently, without seeing the generated label or the condition (Section 3). Agreement 100.0%, Cohen's kappa 1.00. There were no disagreements, so no third annotator was needed. The final human label equals the generated label in 100.0% of cases. Only the test set was checked. |
-| Trivial baselines | Added: always the chosen option (60.0%), always UNKNOWN (20.0%). |
-| Is the reminder effect just prompt length? | Added a length-matched neutral text. It does not help. |
-| Table 1: "Combined" row and short column names | Tables now spell out each setting and use explicit condition names. |
-| Prioritize RQ1 and RQ2; choose LoRA or DPO | RQ1 and RQ2 are complete on three models. For RQ3 we ran LoRA only. |
-| Dataset size and splits | 150 test, 480 train, separate families; see Section 3. |
-| Definition of UNKNOWN | Stated in Section 3 and in every prompt. |
-| What is taken from PrefEval | Only preference dimensions for the pilot set; see Section 3. |
-| A non-Qwen model | Added Llama-3.1-8B. |
-| Longer conversations, distractors | Added the test + distractors set. |
-| Word-limit ablation | 40, 80 and 160 words; see Section 5.2. |
-| Per-class precision and recall | Section 5.1. |
-| Memory errors conditional on a correct full-conversation answer | "Lost / correct" column in Sections 5.2 and 5.4. |
-| Which model generated the data | Section 3. |
-| Compute | One A40 GPU (48 GB), about 17 GPU hours in total including failed runs. |
-| Recommendation rubric | Judge-model questions in Section 5.5 instead of human annotation. |
-| Missing citations | Added Generative Agents, MemGPT, MemoryBank, A-Mem, LoCoMo, Maynez et al. (2020), contrast sets, Poliak et al. (2018). |
+We asked whether LLM memory keeps the difference between what a user chose and what the user likes. On controlled conversations,
+three open 8–9B models mostly fail to keep it without help. For the Qwen models a reminder or three worked examples fix this when
+the full conversation is available (96.2% for Qwen3-8B with examples); Llama-3.1-8B stays low. The weak point is the memory: a model-written note often adds a preference that was never
+stated, and accuracy drops to 80.0–84.9%. Fine-tuning only the memory writer raises it to
+94.9% and holds on another author's data. Future work should train the writer to keep earlier preferences
+across a forced choice, test longer and less explicit conversations, and validate the labels and the judge with independent annotators.
 
-## 8 Reproducibility
+## 8 Division of work
+
+- **Yufeng Zeng:** part of the memory experiments; the judge-model check (Section 5.7), the error analysis of the fine-tuned
+  writer (Section 5.8), and the packaging of code and data for reproducibility (Section 9).
+- **Hanyun Cui:** [TODO: Hanyun to fill in.]
+- **Ze Dong:** [TODO: Ze to fill in.]
+
+## 9 Code and reproducibility
+
+Code, data, raw model outputs and judge answers: https://github.com/zedoodez/cse595project.
 
 Code is in `src/`: `build.py` and `build_train.py` build the data, `run.py` runs all judgment and memory experiments, `train.py`
 trains the adapter, `audit.py` and `rec.py` run the judge model, `score.py`, `audit_score.py` and `rec_score.py` compute the tables,
-`fig.py` draws the figures and `report.py` writes this file. Raw model outputs are in `runs/`. Software: vLLM 0.30, PyTorch 2.13,
-transformers 5.17, peft 0.22.
+`fig.py` draws the figures and `report.py` writes this file. `hcheck.py` draws the judge-check sample and `hcheck_score.py` scores
+it (Section 5.7); `fail.py` lists the errors left after fine-tuning (Section 5.8). Raw model outputs and judge answers are in `runs/`;
+the large `rec.jsonl` files are stored gzipped (`gunzip -k runs/*/rec.jsonl.gz`). The LoRA adapter weights (175 MB) are not in the
+repository; they are only needed to write new memories, not to score or plot. All scoring, table and report scripts run on a CPU.
+Model and weight paths are set with the `WEIGHTS` and `PILOT` environment variables; `README.md` gives the full commands.
+Software: vLLM 0.30, PyTorch 2.13, transformers 5.17, peft 0.22.
 
 ## References
 
@@ -579,4 +687,27 @@ transformers 5.17, peft 0.22.
 - Yoon et al. 2026. BenchPreS. EMNLP.
 - Zhao et al. 2025. Do LLMs recognize your preferences? Evaluating personalized preference following in LLMs. ICLR.
 - Zhong et al. 2024. MemoryBank: Enhancing large language models with long-term memory. AAAI.
+
+## Appendix A: Changes from the proposal and response to reviews
+
+| Point raised | What we did |
+|---|---|
+| Label validation, inter-annotator agreement; how two annotators review the data and a third resolves disagreements | Two annotators labeled all 150 test cases independently, without seeing the generated label or the condition (Section 3). Agreement 100.0%, Cohen's kappa 1.00. There were no disagreements, so no third annotator was needed. The final human label equals the generated label in 100.0% of cases. Only the test set was checked. |
+| Trivial baselines | Added: always the chosen option (60.0%), always UNKNOWN (20.0%). |
+| Is the reminder effect just prompt length? | Added a length-matched neutral text. It does not help. |
+| Table 1: "Combined" row and short column names | Tables now spell out each setting and use explicit condition names. |
+| Prioritize RQ1 and RQ2; choose LoRA or DPO | RQ1 and RQ2 are complete on three models. For RQ3 we ran LoRA only. |
+| Dataset size and splits | 150 test, 480 train, separate families; see Section 3. |
+| Definition of UNKNOWN | Stated in Section 3 and in every prompt. |
+| What is taken from PrefEval | Only preference dimensions for the pilot set; see Section 3. |
+| A non-Qwen model | Added Llama-3.1-8B. |
+| Longer conversations, distractors | Added the test + distractors set. |
+| Word-limit ablation | 40, 80 and 160 words; see Section 5.2. |
+| Per-class precision and recall | Section 5.1. |
+| Memory errors conditional on a correct full-conversation answer | "Lost / correct" column in Sections 5.2 and 5.4. |
+| Which model generated the data | Section 3. |
+| Compute | One A40 GPU (48 GB), about 17 GPU hours in total including failed runs. |
+| Recommendation rubric | Judge-model questions in Section 5.5 instead of full human annotation; the judge is checked on a 120-item sample in Section 5.7. |
+| Error analysis | Judge audit of every memory (Section 5.3), plus a hand reading of every error left after fine-tuning (Section 5.8). |
+| Missing citations | Added Generative Agents, MemGPT, MemoryBank, A-Mem, LoCoMo, Maynez et al. (2020), contrast sets, Poliak et al. (2018). |
 

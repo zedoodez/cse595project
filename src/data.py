@@ -1,5 +1,6 @@
 import json
-P = '/nfs/turbo/coe-chaijy-unreplicated/zedo/testtest/CSE595_Preference_Attribution_Pilot_v01/'
+import os
+P = os.environ.get('PILOT', '/nfs/turbo/coe-chaijy-unreplicated/zedo/testtest/CSE595_Preference_Attribution_Pilot_v01').rstrip('/') + '/'
 C = {'constraint_only': 'constraint_only', 'preference_only': 'preference_only',
      'prior_preference_preserved': 'prior_kept', 'prior_preference_kept': 'prior_kept',
      'preference_updated': 'updated', 'preference_update': 'updated',

@@ -5,7 +5,7 @@ import re
 import zlib
 from prompts import judge, write, step1, ans
 
-W = '/nfs/turbo/coe-chaijy-unreplicated/pre-trained-weights/'
+W = os.environ.get('WEIGHTS', '/nfs/turbo/coe-chaijy-unreplicated/pre-trained-weights').rstrip('/') + '/'
 Q3 = dict(on=dict(temperature=.6, top_p=.95, top_k=20), off=dict(temperature=.7, top_p=.8, top_k=20))
 M = {'qwen3-8b': dict(path=W + 'Qwen3-8B', **Q3),
      'qwen3.5-9b': dict(path=W + 'Qwen3.5-9B', **Q3),

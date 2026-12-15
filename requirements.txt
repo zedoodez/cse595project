@@ -1,0 +1,9 @@
+# GPU jobs (src/run.py, audit.py, rec.py, train.py), versions used for the report
+vllm==0.30.*
+torch==2.13.*
+transformers==5.17.*
+peft==0.22.*
+psutil
+# analysis and figures (CPU only: score.py, audit_score.py, rec_score.py, hcheck*.py, fail.py, bow.py, fig.py, report.py)
+numpy
+matplotlib

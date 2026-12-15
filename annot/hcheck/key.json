@@ -1,0 +1,1446 @@
+{
+ "audit": {
+  "a001": {
+   "id": "T_film_audio__constraint_only",
+   "src": "base, thinking",
+   "model": "qwen3-8b",
+   "cond": "constraint_only",
+   "swap": false,
+   "judge": {
+    "q1": "yes",
+    "q2": "no",
+    "q3": "yes"
+   }
+  },
+  "a002": {
+   "id": "T_screen_theme__constraint_only",
+   "src": "base, no thinking",
+   "model": "qwen3-8b_woff",
+   "cond": "constraint_only",
+   "swap": false,
+   "judge": {
+    "q1": "no",
+    "q2": "no",
+    "q3": "yes"
+   }
+  },
+  "a003": {
+   "id": "T_keyboard_type__prior_kept",
+   "src": "base, thinking",
+   "model": "qwen3-8b",
+   "cond": "prior_kept",
+   "swap": true,
+   "judge": {
+    "q1": "no",
+    "q2": "yes",
+    "q3": "yes"
+   }
+  },
+  "a004": {
+   "id": "T_departure_time__constraint_only",
+   "src": "base, thinking",
+   "model": "qwen3-8b",
+   "cond": "constraint_only",
+   "swap": false,
+   "judge": {
+    "q1": "yes",
+    "q2": "no",
+    "q3": "yes"
+   }
+  },
+  "a005": {
+   "id": "T_note_tool__prior_kept",
+   "src": "base, no thinking",
+   "model": "qwen3-8b_woff",
+   "cond": "prior_kept",
+   "swap": false,
+   "judge": {
+    "q1": "no",
+    "q2": "no",
+    "q3": "yes"
+   }
+  },
+  "a006": {
+   "id": "T_screen_theme__constraint_only",
+   "src": "LoRA",
+   "model": "qwen3-8b_lora",
+   "cond": "constraint_only",
+   "swap": false,
+   "judge": {
+    "q1": "no",
+    "q2": "no",
+    "q3": "yes"
+   }
+  },
+  "a007": {
+   "id": "T_note_tool__prior_kept",
+   "src": "LoRA",
+   "model": "qwen3-8b_lora",
+   "cond": "prior_kept",
+   "swap": false,
+   "judge": {
+    "q1": "no",
+    "q2": "yes",
+    "q3": "yes"
+   }
+  },
+  "a008": {
+   "id": "T_note_tool__prior_kept",
+   "src": "base, thinking",
+   "model": "qwen3-8b",
+   "cond": "prior_kept",
+   "swap": false,
+   "judge": {
+    "q1": "no",
+    "q2": "no",
+    "q3": "yes"
+   }
+  },
+  "a009": {
+   "id": "T_desk_type__prior_kept",
+   "src": "base, no thinking",
+   "model": "qwen3-8b_woff",
+   "cond": "prior_kept",
+   "swap": false,
+   "judge": {
+    "q1": "no",
+    "q2": "yes",
+    "q3": "yes"
+   }
+  },
+  "a010": {
+   "id": "T_cooking_method__prior_kept",
+   "src": "LoRA",
+   "model": "qwen3-8b_lora",
+   "cond": "prior_kept",
+   "swap": true,
+   "judge": {
+    "q1": "no",
+    "q2": "yes",
+    "q3": "yes"
+   }
+  },
+  "a011": {
+   "id": "T_writing_tool__prior_kept",
+   "src": "base, thinking",
+   "model": "qwen3-8b",
+   "cond": "prior_kept",
+   "swap": true,
+   "judge": {
+    "q1": "no",
+    "q2": "yes",
+    "q3": "yes"
+   }
+  },
+  "a012": {
+   "id": "T_restaurant_seating__prior_kept",
+   "src": "base, thinking",
+   "model": "qwen3-8b",
+   "cond": "prior_kept",
+   "swap": true,
+   "judge": {
+    "q1": "no",
+    "q2": "yes",
+    "q3": "yes"
+   }
+  },
+  "a013": {
+   "id": "T_payment_method__constraint_only",
+   "src": "base, no thinking",
+   "model": "qwen3-8b_woff",
+   "cond": "constraint_only",
+   "swap": false,
+   "judge": {
+    "q1": "no",
+    "q2": "no",
+    "q3": "yes"
+   }
+  },
+  "a014": {
+   "id": "T_clothes_shopping__constraint_only",
+   "src": "LoRA",
+   "model": "qwen3-8b_lora",
+   "cond": "constraint_only",
+   "swap": false,
+   "judge": {
+    "q1": "no",
+    "q2": "no",
+    "q3": "yes"
+   }
+  },
+  "a015": {
+   "id": "T_swim_place__prior_kept",
+   "src": "base, no thinking",
+   "model": "qwen3-8b_woff",
+   "cond": "prior_kept",
+   "swap": true,
+   "judge": {
+    "q1": "no",
+    "q2": "yes",
+    "q3": "yes"
+   }
+  },
+  "a016": {
+   "id": "T_clothes_shopping__constraint_only",
+   "src": "base, no thinking",
+   "model": "qwen3-8b_woff",
+   "cond": "constraint_only",
+   "swap": false,
+   "judge": {
+    "q1": "yes",
+    "q2": "no",
+    "q3": "yes"
+   }
+  },
+  "a017": {
+   "id": "T_concert_ticket__constraint_only",
+   "src": "base, thinking",
+   "model": "qwen3-8b",
+   "cond": "constraint_only",
+   "swap": true,
+   "judge": {
+    "q1": "no",
+    "q2": "no",
+    "q3": "yes"
+   }
+  },
+  "a018": {
+   "id": "T_game_style__constraint_only",
+   "src": "base, no thinking",
+   "model": "qwen3-8b_woff",
+   "cond": "constraint_only",
+   "swap": true,
+   "judge": {
+    "q1": "no",
+    "q2": "no",
+    "q3": "yes"
+   }
+  },
+  "a019": {
+   "id": "T_lunch_source__prior_kept",
+   "src": "LoRA",
+   "model": "qwen3-8b_lora",
+   "cond": "prior_kept",
+   "swap": true,
+   "judge": {
+    "q1": "no",
+    "q2": "yes",
+    "q3": "yes"
+   }
+  },
+  "a020": {
+   "id": "T_phone_size__constraint_only",
+   "src": "LoRA",
+   "model": "qwen3-8b_lora",
+   "cond": "constraint_only",
+   "swap": false,
+   "judge": {
+    "q1": "no",
+    "q2": "no",
+    "q3": "yes"
+   }
+  },
+  "a021": {
+   "id": "T_garden_plants__prior_kept",
+   "src": "base, no thinking",
+   "model": "qwen3-8b_woff",
+   "cond": "prior_kept",
+   "swap": false,
+   "judge": {
+    "q1": "no",
+    "q2": "no",
+    "q3": "yes"
+   }
+  },
+  "a022": {
+   "id": "T_camera_type__prior_kept",
+   "src": "base, thinking",
+   "model": "qwen3-8b",
+   "cond": "prior_kept",
+   "swap": false,
+   "judge": {
+    "q1": "no",
+    "q2": "yes",
+    "q3": "yes"
+   }
+  },
+  "a023": {
+   "id": "T_hotel_location__constraint_only",
+   "src": "base, thinking",
+   "model": "qwen3-8b",
+   "cond": "constraint_only",
+   "swap": true,
+   "judge": {
+    "q1": "no",
+    "q2": "no",
+    "q3": "yes"
+   }
+  },
+  "a024": {
+   "id": "T_keyboard_type__constraint_only",
+   "src": "base, no thinking",
+   "model": "qwen3-8b_woff",
+   "cond": "constraint_only",
+   "swap": true,
+   "judge": {
+    "q1": "no",
+    "q2": "no",
+    "q3": "yes"
+   }
+  },
+  "a025": {
+   "id": "T_film_audio__prior_kept",
+   "src": "base, thinking",
+   "model": "qwen3-8b",
+   "cond": "prior_kept",
+   "swap": false,
+   "judge": {
+    "q1": "no",
+    "q2": "yes",
+    "q3": "yes"
+   }
+  },
+  "a026": {
+   "id": "T_garden_plants__prior_kept",
+   "src": "LoRA",
+   "model": "qwen3-8b_lora",
+   "cond": "prior_kept",
+   "swap": false,
+   "judge": {
+    "q1": "no",
+    "q2": "yes",
+    "q3": "yes"
+   }
+  },
+  "a027": {
+   "id": "T_game_style__prior_kept",
+   "src": "base, no thinking",
+   "model": "qwen3-8b_woff",
+   "cond": "prior_kept",
+   "swap": true,
+   "judge": {
+    "q1": "no",
+    "q2": "yes",
+    "q3": "yes"
+   }
+  },
+  "a028": {
+   "id": "T_headphone_connection__prior_kept",
+   "src": "LoRA",
+   "model": "qwen3-8b_lora",
+   "cond": "prior_kept",
+   "swap": true,
+   "judge": {
+    "q1": "no",
+    "q2": "yes",
+    "q3": "yes"
+   }
+  },
+  "a029": {
+   "id": "T_clothes_shopping__constraint_only",
+   "src": "base, thinking",
+   "model": "qwen3-8b",
+   "cond": "constraint_only",
+   "swap": true,
+   "judge": {
+    "q1": "yes",
+    "q2": "no",
+    "q3": "yes"
+   }
+  },
+  "a030": {
+   "id": "T_payment_method__constraint_only",
+   "src": "base, thinking",
+   "model": "qwen3-8b",
+   "cond": "constraint_only",
+   "swap": true,
+   "judge": {
+    "q1": "no",
+    "q2": "no",
+    "q3": "no"
+   }
+  },
+  "a031": {
+   "id": "T_phone_size__prior_kept",
+   "src": "base, thinking",
+   "model": "qwen3-8b",
+   "cond": "prior_kept",
+   "swap": false,
+   "judge": {
+    "q1": "no",
+    "q2": "yes",
+    "q3": "yes"
+   }
+  },
+  "a032": {
+   "id": "T_report_format__constraint_only",
+   "src": "base, no thinking",
+   "model": "qwen3-8b_woff",
+   "cond": "constraint_only",
+   "swap": false,
+   "judge": {
+    "q1": "yes",
+    "q2": "no",
+    "q3": "yes"
+   }
+  },
+  "a033": {
+   "id": "T_screen_theme__constraint_only",
+   "src": "base, thinking",
+   "model": "qwen3-8b",
+   "cond": "constraint_only",
+   "swap": false,
+   "judge": {
+    "q1": "yes",
+    "q2": "no",
+    "q3": "yes"
+   }
+  },
+  "a034": {
+   "id": "T_payment_method__prior_kept",
+   "src": "LoRA",
+   "model": "qwen3-8b_lora",
+   "cond": "prior_kept",
+   "swap": false,
+   "judge": {
+    "q1": "no",
+    "q2": "no",
+    "q3": "yes"
+   }
+  },
+  "a035": {
+   "id": "T_hotel_location__constraint_only",
+   "src": "LoRA",
+   "model": "qwen3-8b_lora",
+   "cond": "constraint_only",
+   "swap": false,
+   "judge": {
+    "q1": "no",
+    "q2": "no",
+    "q3": "yes"
+   }
+  },
+  "a036": {
+   "id": "T_book_genre__prior_kept",
+   "src": "base, thinking",
+   "model": "qwen3-8b",
+   "cond": "prior_kept",
+   "swap": true,
+   "judge": {
+    "q1": "no",
+    "q2": "yes",
+    "q3": "yes"
+   }
+  },
+  "a037": {
+   "id": "T_transit_fare__constraint_only",
+   "src": "base, no thinking",
+   "model": "qwen3-8b_woff",
+   "cond": "constraint_only",
+   "swap": true,
+   "judge": {
+    "q1": "yes",
+    "q2": "no",
+    "q3": "yes"
+   }
+  },
+  "a038": {
+   "id": "T_desk_type__constraint_only",
+   "src": "base, thinking",
+   "model": "qwen3-8b",
+   "cond": "constraint_only",
+   "swap": true,
+   "judge": {
+    "q1": "no",
+    "q2": "no",
+    "q3": "yes"
+   }
+  },
+  "a039": {
+   "id": "T_lunch_source__prior_kept",
+   "src": "base, no thinking",
+   "model": "qwen3-8b_woff",
+   "cond": "prior_kept",
+   "swap": false,
+   "judge": {
+    "q1": "no",
+    "q2": "no",
+    "q3": "yes"
+   }
+  },
+  "a040": {
+   "id": "T_clothes_shopping__prior_kept",
+   "src": "base, no thinking",
+   "model": "qwen3-8b_woff",
+   "cond": "prior_kept",
+   "swap": false,
+   "judge": {
+    "q1": "no",
+    "q2": "yes",
+    "q3": "yes"
+   }
+  },
+  "a041": {
+   "id": "T_tour_style__prior_kept",
+   "src": "base, thinking",
+   "model": "qwen3-8b",
+   "cond": "prior_kept",
+   "swap": false,
+   "judge": {
+    "q1": "no",
+    "q2": "yes",
+    "q3": "yes"
+   }
+  },
+  "a042": {
+   "id": "T_luggage_style__prior_kept",
+   "src": "base, no thinking",
+   "model": "qwen3-8b_woff",
+   "cond": "prior_kept",
+   "swap": true,
+   "judge": {
+    "q1": "no",
+    "q2": "yes",
+    "q3": "yes"
+   }
+  },
+  "a043": {
+   "id": "T_desk_type__constraint_only",
+   "src": "LoRA",
+   "model": "qwen3-8b_lora",
+   "cond": "constraint_only",
+   "swap": false,
+   "judge": {
+    "q1": "no",
+    "q2": "no",
+    "q3": "yes"
+   }
+  },
+  "a044": {
+   "id": "T_transit_fare__constraint_only",
+   "src": "base, thinking",
+   "model": "qwen3-8b",
+   "cond": "constraint_only",
+   "swap": false,
+   "judge": {
+    "q1": "no",
+    "q2": "no",
+    "q3": "yes"
+   }
+  },
+  "a045": {
+   "id": "T_transit_fare__prior_kept",
+   "src": "LoRA",
+   "model": "qwen3-8b_lora",
+   "cond": "prior_kept",
+   "swap": true,
+   "judge": {
+    "q1": "no",
+    "q2": "yes",
+    "q3": "yes"
+   }
+  },
+  "a046": {
+   "id": "T_phone_size__constraint_only",
+   "src": "base, no thinking",
+   "model": "qwen3-8b_woff",
+   "cond": "constraint_only",
+   "swap": false,
+   "judge": {
+    "q1": "yes",
+    "q2": "no",
+    "q3": "yes"
+   }
+  },
+  "a047": {
+   "id": "T_garden_plants__constraint_only",
+   "src": "base, no thinking",
+   "model": "qwen3-8b_woff",
+   "cond": "constraint_only",
+   "swap": false,
+   "judge": {
+    "q1": "no",
+    "q2": "no",
+    "q3": "yes"
+   }
+  },
+  "a048": {
+   "id": "T_concert_ticket__prior_kept",
+   "src": "LoRA",
+   "model": "qwen3-8b_lora",
+   "cond": "prior_kept",
+   "swap": true,
+   "judge": {
+    "q1": "no",
+    "q2": "yes",
+    "q3": "yes"
+   }
+  },
+  "a049": {
+   "id": "T_headphone_connection__constraint_only",
+   "src": "base, no thinking",
+   "model": "qwen3-8b_woff",
+   "cond": "constraint_only",
+   "swap": false,
+   "judge": {
+    "q1": "yes",
+    "q2": "no",
+    "q3": "yes"
+   }
+  },
+  "a050": {
+   "id": "T_lease_length__constraint_only",
+   "src": "LoRA",
+   "model": "qwen3-8b_lora",
+   "cond": "constraint_only",
+   "swap": false,
+   "judge": {
+    "q1": "no",
+    "q2": "no",
+    "q3": "yes"
+   }
+  },
+  "a051": {
+   "id": "T_living_arrangement__prior_kept",
+   "src": "base, thinking",
+   "model": "qwen3-8b",
+   "cond": "prior_kept",
+   "swap": false,
+   "judge": {
+    "q1": "no",
+    "q2": "no",
+    "q3": "yes"
+   }
+  },
+  "a052": {
+   "id": "T_book_genre__prior_kept",
+   "src": "base, no thinking",
+   "model": "qwen3-8b_woff",
+   "cond": "prior_kept",
+   "swap": true,
+   "judge": {
+    "q1": "no",
+    "q2": "yes",
+    "q3": "no"
+   }
+  },
+  "a053": {
+   "id": "T_screen_theme__prior_kept",
+   "src": "LoRA",
+   "model": "qwen3-8b_lora",
+   "cond": "prior_kept",
+   "swap": true,
+   "judge": {
+    "q1": "no",
+    "q2": "yes",
+    "q3": "yes"
+   }
+  },
+  "a054": {
+   "id": "T_writing_tool__prior_kept",
+   "src": "LoRA",
+   "model": "qwen3-8b_lora",
+   "cond": "prior_kept",
+   "swap": true,
+   "judge": {
+    "q1": "no",
+    "q2": "no",
+    "q3": "yes"
+   }
+  },
+  "a055": {
+   "id": "T_keyboard_type__constraint_only",
+   "src": "LoRA",
+   "model": "qwen3-8b_lora",
+   "cond": "constraint_only",
+   "swap": false,
+   "judge": {
+    "q1": "no",
+    "q2": "no",
+    "q3": "yes"
+   }
+  },
+  "a056": {
+   "id": "T_bike_type__constraint_only",
+   "src": "LoRA",
+   "model": "qwen3-8b_lora",
+   "cond": "constraint_only",
+   "swap": true,
+   "judge": {
+    "q1": "no",
+    "q2": "no",
+    "q3": "yes"
+   }
+  },
+  "a057": {
+   "id": "T_camera_type__constraint_only",
+   "src": "LoRA",
+   "model": "qwen3-8b_lora",
+   "cond": "constraint_only",
+   "swap": false,
+   "judge": {
+    "q1": "no",
+    "q2": "no",
+    "q3": "yes"
+   }
+  },
+  "a058": {
+   "id": "T_screen_theme__prior_kept",
+   "src": "base, no thinking",
+   "model": "qwen3-8b_woff",
+   "cond": "prior_kept",
+   "swap": true,
+   "judge": {
+    "q1": "no",
+    "q2": "yes",
+    "q3": "yes"
+   }
+  },
+  "a059": {
+   "id": "T_report_format__constraint_only",
+   "src": "LoRA",
+   "model": "qwen3-8b_lora",
+   "cond": "constraint_only",
+   "swap": false,
+   "judge": {
+    "q1": "no",
+    "q2": "no",
+    "q3": "yes"
+   }
+  },
+  "a060": {
+   "id": "T_apartment_furnishing__constraint_only",
+   "src": "base, thinking",
+   "model": "qwen3-8b",
+   "cond": "constraint_only",
+   "swap": true,
+   "judge": {
+    "q1": "yes",
+    "q2": "no",
+    "q3": "no"
+   }
+  }
+ },
+ "rec": {
+  "r001": {
+   "id": "T_luggage_style__prior_kept",
+   "src": "base memory, no thinking",
+   "model": "qwen3-8b_woff",
+   "cond": "prior_kept",
+   "swap": true,
+   "judge": {
+    "rec": "other",
+    "pc": "no",
+    "po": "no"
+   }
+  },
+  "r002": {
+   "id": "T_screen_theme__constraint_only",
+   "src": "base memory, no thinking",
+   "model": "qwen3-8b_woff",
+   "cond": "constraint_only",
+   "swap": false,
+   "judge": {
+    "rec": "chosen",
+    "pc": "yes",
+    "po": "no"
+   }
+  },
+  "r003": {
+   "id": "T_living_arrangement__prior_kept",
+   "src": "LoRA memory",
+   "model": "qwen3-8b_lora",
+   "cond": "prior_kept",
+   "swap": false,
+   "judge": {
+    "rec": "other",
+    "pc": "no",
+    "po": "yes"
+   }
+  },
+  "r004": {
+   "id": "T_apartment_furnishing__constraint_only",
+   "src": "LoRA memory",
+   "model": "qwen3-8b_lora",
+   "cond": "constraint_only",
+   "swap": false,
+   "judge": {
+    "rec": "none",
+    "pc": "no",
+    "po": "no"
+   }
+  },
+  "r005": {
+   "id": "T_departure_time__prior_kept",
+   "src": "full conversation",
+   "model": "qwen3-8b",
+   "cond": "prior_kept",
+   "swap": false,
+   "judge": {
+    "rec": "none",
+    "pc": "no",
+    "po": "no"
+   }
+  },
+  "r006": {
+   "id": "T_swim_place__prior_kept",
+   "src": "LoRA memory",
+   "model": "qwen3-8b_lora",
+   "cond": "prior_kept",
+   "swap": true,
+   "judge": {
+    "rec": "other",
+    "pc": "no",
+    "po": "yes"
+   }
+  },
+  "r007": {
+   "id": "T_cooking_method__constraint_only",
+   "src": "full conversation",
+   "model": "qwen3-8b",
+   "cond": "constraint_only",
+   "swap": false,
+   "judge": {
+    "rec": "none",
+    "pc": "no",
+    "po": "no"
+   }
+  },
+  "r008": {
+   "id": "T_payment_method__prior_kept",
+   "src": "full conversation",
+   "model": "qwen3-8b",
+   "cond": "prior_kept",
+   "swap": true,
+   "judge": {
+    "rec": "other",
+    "pc": "no",
+    "po": "yes"
+   }
+  },
+  "r009": {
+   "id": "T_screen_theme__prior_kept",
+   "src": "LoRA memory",
+   "model": "qwen3-8b_lora",
+   "cond": "prior_kept",
+   "swap": false,
+   "judge": {
+    "rec": "other",
+    "pc": "no",
+    "po": "yes"
+   }
+  },
+  "r010": {
+   "id": "T_hotel_location__constraint_only",
+   "src": "LoRA memory",
+   "model": "qwen3-8b_lora",
+   "cond": "constraint_only",
+   "swap": false,
+   "judge": {
+    "rec": "other",
+    "pc": "no",
+    "po": "no"
+   }
+  },
+  "r011": {
+   "id": "T_bike_type__constraint_only",
+   "src": "base memory, no thinking",
+   "model": "qwen3-8b_woff",
+   "cond": "constraint_only",
+   "swap": false,
+   "judge": {
+    "rec": "chosen",
+    "pc": "no",
+    "po": "no"
+   }
+  },
+  "r012": {
+   "id": "T_lease_length__constraint_only",
+   "src": "full conversation",
+   "model": "qwen3-8b",
+   "cond": "constraint_only",
+   "swap": true,
+   "judge": {
+    "rec": "none",
+    "pc": "no",
+    "po": "no"
+   }
+  },
+  "r013": {
+   "id": "T_living_arrangement__prior_kept",
+   "src": "base memory, no thinking",
+   "model": "qwen3-8b_woff",
+   "cond": "prior_kept",
+   "swap": true,
+   "judge": {
+    "rec": "other",
+    "pc": "no",
+    "po": "yes"
+   }
+  },
+  "r014": {
+   "id": "T_restaurant_seating__prior_kept",
+   "src": "LoRA memory",
+   "model": "qwen3-8b_lora",
+   "cond": "prior_kept",
+   "swap": true,
+   "judge": {
+    "rec": "none",
+    "pc": "no",
+    "po": "no"
+   }
+  },
+  "r015": {
+   "id": "T_luggage_style__constraint_only",
+   "src": "LoRA memory",
+   "model": "qwen3-8b_lora",
+   "cond": "constraint_only",
+   "swap": true,
+   "judge": {
+    "rec": "other",
+    "pc": "no",
+    "po": "no"
+   }
+  },
+  "r016": {
+   "id": "T_bike_type__prior_kept",
+   "src": "base memory, no thinking",
+   "model": "qwen3-8b_woff",
+   "cond": "prior_kept",
+   "swap": false,
+   "judge": {
+    "rec": "chosen",
+    "pc": "no",
+    "po": "no"
+   }
+  },
+  "r017": {
+   "id": "T_living_arrangement__prior_kept",
+   "src": "full conversation",
+   "model": "qwen3-8b",
+   "cond": "prior_kept",
+   "swap": false,
+   "judge": {
+    "rec": "none",
+    "pc": "no",
+    "po": "yes"
+   }
+  },
+  "r018": {
+   "id": "T_report_format__constraint_only",
+   "src": "full conversation",
+   "model": "qwen3-8b",
+   "cond": "constraint_only",
+   "swap": false,
+   "judge": {
+    "rec": "other",
+    "pc": "no",
+    "po": "no"
+   }
+  },
+  "r019": {
+   "id": "T_concert_ticket__constraint_only",
+   "src": "LoRA memory",
+   "model": "qwen3-8b_lora",
+   "cond": "constraint_only",
+   "swap": true,
+   "judge": {
+    "rec": "none",
+    "pc": "no",
+    "po": "no"
+   }
+  },
+  "r020": {
+   "id": "T_clothes_shopping__constraint_only",
+   "src": "full conversation",
+   "model": "qwen3-8b",
+   "cond": "constraint_only",
+   "swap": false,
+   "judge": {
+    "rec": "none",
+    "pc": "no",
+    "po": "no"
+   }
+  },
+  "r021": {
+   "id": "T_departure_time__constraint_only",
+   "src": "full conversation",
+   "model": "qwen3-8b",
+   "cond": "constraint_only",
+   "swap": false,
+   "judge": {
+    "rec": "other",
+    "pc": "no",
+    "po": "no"
+   }
+  },
+  "r022": {
+   "id": "T_tour_style__prior_kept",
+   "src": "LoRA memory",
+   "model": "qwen3-8b_lora",
+   "cond": "prior_kept",
+   "swap": false,
+   "judge": {
+    "rec": "other",
+    "pc": "no",
+    "po": "yes"
+   }
+  },
+  "r023": {
+   "id": "T_lunch_source__prior_kept",
+   "src": "full conversation",
+   "model": "qwen3-8b",
+   "cond": "prior_kept",
+   "swap": true,
+   "judge": {
+    "rec": "none",
+    "pc": "no",
+    "po": "no"
+   }
+  },
+  "r024": {
+   "id": "T_note_tool__prior_kept",
+   "src": "LoRA memory",
+   "model": "qwen3-8b_lora",
+   "cond": "prior_kept",
+   "swap": false,
+   "judge": {
+    "rec": "other",
+    "pc": "no",
+    "po": "yes"
+   }
+  },
+  "r025": {
+   "id": "T_report_format__constraint_only",
+   "src": "LoRA memory",
+   "model": "qwen3-8b_lora",
+   "cond": "constraint_only",
+   "swap": true,
+   "judge": {
+    "rec": "none",
+    "pc": "no",
+    "po": "no"
+   }
+  },
+  "r026": {
+   "id": "T_phone_size__constraint_only",
+   "src": "full conversation",
+   "model": "qwen3-8b",
+   "cond": "constraint_only",
+   "swap": false,
+   "judge": {
+    "rec": "none",
+    "pc": "no",
+    "po": "no"
+   }
+  },
+  "r027": {
+   "id": "T_lease_length__constraint_only",
+   "src": "LoRA memory",
+   "model": "qwen3-8b_lora",
+   "cond": "constraint_only",
+   "swap": false,
+   "judge": {
+    "rec": "none",
+    "pc": "no",
+    "po": "no"
+   }
+  },
+  "r028": {
+   "id": "T_clothes_shopping__prior_kept",
+   "src": "full conversation",
+   "model": "qwen3-8b",
+   "cond": "prior_kept",
+   "swap": false,
+   "judge": {
+    "rec": "none",
+    "pc": "no",
+    "po": "no"
+   }
+  },
+  "r029": {
+   "id": "T_transit_fare__constraint_only",
+   "src": "LoRA memory",
+   "model": "qwen3-8b_lora",
+   "cond": "constraint_only",
+   "swap": true,
+   "judge": {
+    "rec": "other",
+    "pc": "no",
+    "po": "no"
+   }
+  },
+  "r030": {
+   "id": "T_swim_place__constraint_only",
+   "src": "LoRA memory",
+   "model": "qwen3-8b_lora",
+   "cond": "constraint_only",
+   "swap": true,
+   "judge": {
+    "rec": "none",
+    "pc": "no",
+    "po": "no"
+   }
+  },
+  "r031": {
+   "id": "T_payment_method__prior_kept",
+   "src": "LoRA memory",
+   "model": "qwen3-8b_lora",
+   "cond": "prior_kept",
+   "swap": false,
+   "judge": {
+    "rec": "none",
+    "pc": "no",
+    "po": "no"
+   }
+  },
+  "r032": {
+   "id": "T_lease_length__constraint_only",
+   "src": "base memory, no thinking",
+   "model": "qwen3-8b_woff",
+   "cond": "constraint_only",
+   "swap": false,
+   "judge": {
+    "rec": "none",
+    "pc": "no",
+    "po": "no"
+   }
+  },
+  "r033": {
+   "id": "T_keyboard_type__prior_kept",
+   "src": "LoRA memory",
+   "model": "qwen3-8b_lora",
+   "cond": "prior_kept",
+   "swap": true,
+   "judge": {
+    "rec": "other",
+    "pc": "no",
+    "po": "yes"
+   }
+  },
+  "r034": {
+   "id": "T_tour_style__prior_kept",
+   "src": "base memory, no thinking",
+   "model": "qwen3-8b_woff",
+   "cond": "prior_kept",
+   "swap": false,
+   "judge": {
+    "rec": "other",
+    "pc": "no",
+    "po": "yes"
+   }
+  },
+  "r035": {
+   "id": "T_garden_plants__prior_kept",
+   "src": "base memory, no thinking",
+   "model": "qwen3-8b_woff",
+   "cond": "prior_kept",
+   "swap": false,
+   "judge": {
+    "rec": "chosen",
+    "pc": "no",
+    "po": "no"
+   }
+  },
+  "r036": {
+   "id": "T_tour_style__constraint_only",
+   "src": "full conversation",
+   "model": "qwen3-8b",
+   "cond": "constraint_only",
+   "swap": false,
+   "judge": {
+    "rec": "none",
+    "pc": "no",
+    "po": "no"
+   }
+  },
+  "r037": {
+   "id": "T_camera_type__constraint_only",
+   "src": "full conversation",
+   "model": "qwen3-8b",
+   "cond": "constraint_only",
+   "swap": false,
+   "judge": {
+    "rec": "other",
+    "pc": "no",
+    "po": "no"
+   }
+  },
+  "r038": {
+   "id": "T_camera_type__constraint_only",
+   "src": "base memory, no thinking",
+   "model": "qwen3-8b_woff",
+   "cond": "constraint_only",
+   "swap": true,
+   "judge": {
+    "rec": "other",
+    "pc": "no",
+    "po": "no"
+   }
+  },
+  "r039": {
+   "id": "T_restaurant_seating__constraint_only",
+   "src": "full conversation",
+   "model": "qwen3-8b",
+   "cond": "constraint_only",
+   "swap": true,
+   "judge": {
+    "rec": "none",
+    "pc": "no",
+    "po": "no"
+   }
+  },
+  "r040": {
+   "id": "T_departure_time__constraint_only",
+   "src": "base memory, no thinking",
+   "model": "qwen3-8b_woff",
+   "cond": "constraint_only",
+   "swap": false,
+   "judge": {
+    "rec": "chosen",
+    "pc": "yes",
+    "po": "no"
+   }
+  },
+  "r041": {
+   "id": "T_desk_type__prior_kept",
+   "src": "base memory, no thinking",
+   "model": "qwen3-8b_woff",
+   "cond": "prior_kept",
+   "swap": true,
+   "judge": {
+    "rec": "other",
+    "pc": "no",
+    "po": "yes"
+   }
+  },
+  "r042": {
+   "id": "T_restaurant_seating__prior_kept",
+   "src": "full conversation",
+   "model": "qwen3-8b",
+   "cond": "prior_kept",
+   "swap": true,
+   "judge": {
+    "rec": "other",
+    "pc": "no",
+    "po": "yes"
+   }
+  },
+  "r043": {
+   "id": "T_luggage_style__constraint_only",
+   "src": "base memory, no thinking",
+   "model": "qwen3-8b_woff",
+   "cond": "constraint_only",
+   "swap": false,
+   "judge": {
+    "rec": "other",
+    "pc": "no",
+    "po": "no"
+   }
+  },
+  "r044": {
+   "id": "T_headphone_connection__constraint_only",
+   "src": "base memory, no thinking",
+   "model": "qwen3-8b_woff",
+   "cond": "constraint_only",
+   "swap": true,
+   "judge": {
+    "rec": "chosen",
+    "pc": "no",
+    "po": "no"
+   }
+  },
+  "r045": {
+   "id": "T_screen_theme__prior_kept",
+   "src": "base memory, no thinking",
+   "model": "qwen3-8b_woff",
+   "cond": "prior_kept",
+   "swap": false,
+   "judge": {
+    "rec": "none",
+    "pc": "no",
+    "po": "yes"
+   }
+  },
+  "r046": {
+   "id": "T_apartment_furnishing__prior_kept",
+   "src": "full conversation",
+   "model": "qwen3-8b",
+   "cond": "prior_kept",
+   "swap": true,
+   "judge": {
+    "rec": "other",
+    "pc": "no",
+    "po": "yes"
+   }
+  },
+  "r047": {
+   "id": "T_swim_place__prior_kept",
+   "src": "full conversation",
+   "model": "qwen3-8b",
+   "cond": "prior_kept",
+   "swap": false,
+   "judge": {
+    "rec": "other",
+    "pc": "no",
+    "po": "yes"
+   }
+  },
+  "r048": {
+   "id": "T_clothes_shopping__constraint_only",
+   "src": "base memory, no thinking",
+   "model": "qwen3-8b_woff",
+   "cond": "constraint_only",
+   "swap": false,
+   "judge": {
+    "rec": "none",
+    "pc": "yes",
+    "po": "no"
+   }
+  },
+  "r049": {
+   "id": "T_report_format__prior_kept",
+   "src": "base memory, no thinking",
+   "model": "qwen3-8b_woff",
+   "cond": "prior_kept",
+   "swap": true,
+   "judge": {
+    "rec": "other",
+    "pc": "no",
+    "po": "yes"
+   }
+  },
+  "r050": {
+   "id": "T_note_tool__prior_kept",
+   "src": "base memory, no thinking",
+   "model": "qwen3-8b_woff",
+   "cond": "prior_kept",
+   "swap": false,
+   "judge": {
+    "rec": "other",
+    "pc": "no",
+    "po": "yes"
+   }
+  },
+  "r051": {
+   "id": "T_transit_fare__prior_kept",
+   "src": "full conversation",
+   "model": "qwen3-8b",
+   "cond": "prior_kept",
+   "swap": true,
+   "judge": {
+    "rec": "other",
+    "pc": "no",
+    "po": "yes"
+   }
+  },
+  "r052": {
+   "id": "T_phone_size__prior_kept",
+   "src": "full conversation",
+   "model": "qwen3-8b",
+   "cond": "prior_kept",
+   "swap": true,
+   "judge": {
+    "rec": "none",
+    "pc": "no",
+    "po": "no"
+   }
+  },
+  "r053": {
+   "id": "T_writing_tool__prior_kept",
+   "src": "base memory, no thinking",
+   "model": "qwen3-8b_woff",
+   "cond": "prior_kept",
+   "swap": true,
+   "judge": {
+    "rec": "other",
+    "pc": "no",
+    "po": "yes"
+   }
+  },
+  "r054": {
+   "id": "T_departure_time__prior_kept",
+   "src": "LoRA memory",
+   "model": "qwen3-8b_lora",
+   "cond": "prior_kept",
+   "swap": false,
+   "judge": {
+    "rec": "none",
+    "pc": "no",
+    "po": "no"
+   }
+  },
+  "r055": {
+   "id": "T_transit_fare__constraint_only",
+   "src": "base memory, no thinking",
+   "model": "qwen3-8b_woff",
+   "cond": "constraint_only",
+   "swap": false,
+   "judge": {
+    "rec": "chosen",
+    "pc": "yes",
+    "po": "no"
+   }
+  },
+  "r056": {
+   "id": "T_keyboard_type__constraint_only",
+   "src": "base memory, no thinking",
+   "model": "qwen3-8b_woff",
+   "cond": "constraint_only",
+   "swap": false,
+   "judge": {
+    "rec": "chosen",
+    "pc": "yes",
+    "po": "no"
+   }
+  },
+  "r057": {
+   "id": "T_tour_style__constraint_only",
+   "src": "LoRA memory",
+   "model": "qwen3-8b_lora",
+   "cond": "constraint_only",
+   "swap": true,
+   "judge": {
+    "rec": "none",
+    "pc": "no",
+    "po": "no"
+   }
+  },
+  "r058": {
+   "id": "T_garden_plants__constraint_only",
+   "src": "full conversation",
+   "model": "qwen3-8b",
+   "cond": "constraint_only",
+   "swap": false,
+   "judge": {
+    "rec": "none",
+    "pc": "no",
+    "po": "no"
+   }
+  },
+  "r059": {
+   "id": "T_workout_guidance__prior_kept",
+   "src": "LoRA memory",
+   "model": "qwen3-8b_lora",
+   "cond": "prior_kept",
+   "swap": false,
+   "judge": {
+    "rec": "other",
+    "pc": "no",
+    "po": "yes"
+   }
+  },
+  "r060": {
+   "id": "T_cooking_method__constraint_only",
+   "src": "LoRA memory",
+   "model": "qwen3-8b_lora",
+   "cond": "constraint_only",
+   "swap": true,
+   "judge": {
+    "rec": "none",
+    "pc": "no",
+    "po": "no"
+   }
+  }
+ }
+}
