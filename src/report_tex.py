@@ -4,6 +4,7 @@ Build the PDF from report/acl/:  tectonic report.tex   (or pdflatex report.tex)
 Sections or tables listed in APPX are moved to the appendix to keep the main text within the page limit.
 """
 import re
+import textwrap
 
 SRC, OUT = 'report/report.md', 'report/acl/report.tex'
 AUTHORS = [('Yufeng Zeng', 'University of Michigan'), ('Hanyun Cui', 'University of Michigan'), ('Ze Dong', 'University of Michigan')]
@@ -44,16 +45,20 @@ def inline(t):
     return ''.join(o)
 
 
-def table(rows, wide):
+def table(rows):
     cells = [[c.strip() for c in r.strip().strip('|').split('|')] for r in rows if not re.match(r'^\|[-|\s]+\|$', r.strip())]
     n = max(len(r) for r in cells)
     spec = 'l' + 'r' * (n - 1) if all(re.match(r'^[\d.–\- /()%]*$', r[-1] or '0') for r in cells[1:]) else 'l' * n
-    if wide:
-        spec = 'p{3.2cm}' + spec[1:] if n > 3 else spec
+    if cells[0][0] == 'Point raised':
+        spec = r'@{}>{\raggedright\arraybackslash}p{0.31\linewidth}>{\raggedright\arraybackslash}p{\dimexpr0.69\linewidth-2\tabcolsep\relax}@{}'
+    def header(c):
+        width = 12 if n >= 8 else 19
+        lines = textwrap.wrap(c, width, break_long_words=False, break_on_hyphens=False)
+        return r'\shortstack[l]{' + r'\\'.join(r'\textbf{' + inline(x) + '}' for x in lines) + '}'
     L = [r'\begin{tabular}{' + spec + '}', r'\toprule']
     for i, r in enumerate(cells):
         r = r + [''] * (n - len(r))
-        f = (lambda c: r'\textbf{' + inline(c) + '}') if i == 0 else inline
+        f = header if i == 0 else inline
         L.append(' & '.join(f(c) for c in r) + r' \\')
         if i == 0:
             L.append(r'\midrule')
@@ -63,21 +68,18 @@ def table(rows, wide):
 
 
 def float_table(rows, cap):
-    n, tab = table(rows, False)
+    n, tab = table(rows)
     longest = max(len(r) for r in rows)
     wide = n >= 5 or longest > 75
     env = 'table*' if wide else 'table'
-    width = r'\textwidth' if wide else r'\columnwidth'
-    if wide:
-        n, tab = table(rows, n > 6 and longest > 140)
     cap = r'\caption{' + inline(cap) + '}\n' if cap else ''
-    return (f'\\begin{{{env}}}[t]\n\\centering\\small\n{cap}\\resizebox{{{width}}}{{!}}{{%\n{tab}}}\n\\end{{{env}}}\n')
+    return (f'\\begin{{{env}}}[t]\n\\centering\\small\\setlength{{\\tabcolsep}}{{3pt}}\\renewcommand{{\\arraystretch}}{{1.12}}\n{cap}\\fitdata{{%\n{tab}}}\n\\end{{{env}}}\n')
 
 
 def convert(md):
     lines = md.split('\n')
     title = lines[0].lstrip('# ').strip()
-    body, appx = [], []
+    body, appx, reviews, charts = [], [], [], []
     cur = body
     sec, ntab = '', 0
     i = 0
@@ -85,6 +87,9 @@ def convert(md):
     in_appx_sec = False
     abstract = []
     mode = None
+    ref_no = 0
+    refs = md.partition('## References')[2].partition('## Appendix')[0]
+    ref_break = 1 + len(re.findall(r'^- ', refs, re.M)) // 2
 
     def flush():
         if para:
@@ -106,13 +111,13 @@ def convert(md):
             elif h == 'References':
                 mode = 'refs'
                 cur = body
-                body.append('\\section*{References}\\label{refs}\n\\begin{small}\n')
+                body.append('\\clearpage\\section*{References}\\label{refs}\n\\begin{small}\n')
             elif h.startswith('Appendix'):
                 if mode == 'refs':
                     body.append('\\end{small}\n')
                 mode = 'appx'
-                cur = appx
-                appx.append(r'\section{' + inline(re.sub(r'^Appendix [A-Z]: ', '', h)) + '}\n')
+                cur = reviews
+                reviews.append(r'\section{' + inline(re.sub(r'^Appendix [A-Z]: ', '', h)) + '}\n')
             else:
                 if mode == 'abs':
                     mode = None
@@ -128,6 +133,9 @@ def convert(md):
             continue
         if mode == 'refs':
             if l.startswith('- '):
+                ref_no += 1
+                if ref_no == ref_break:
+                    body.append(r'\newpage')
                 body.append(r'\noindent\hangindent=1em ' + inline(l[2:]) + '\n\n')
             i += 1
             continue
@@ -141,20 +149,37 @@ def convert(md):
             while i < len(lines) and lines[i].startswith('|'):
                 rows.append(lines[i])
                 i += 1
-            dest = appx if (sec, ntab) in APPX_TAB else cur
-            if dest is appx and cur is not appx:
-                body.append(f'(Table in Appendix~\\ref{{tab:{re.sub(r"[^a-z0-9]+", "-", sec.lower())}-{ntab}}}.)\n')
-                cap = (cap + ' ' if cap else '') + f'({sec})'
-            t = float_table(rows, cap)
-            k = t.rindex('\\end{table')
-            t = t[:k] + f'\\label{{tab:{re.sub(r"[^a-z0-9]+", "-", sec.lower())}-{ntab}}}\n' + t[k:]
-            dest.append(t)
+            key = re.sub(r"[^a-z0-9]+", "-", sec.lower()) + f'-{ntab}'
+            if mode == 'appx':
+                reviews.append(r'\normalsize\raggedright\renewcommand{\arraystretch}{1.45}' + '\n' + table(rows)[1])
+            elif (sec, ntab) in APPX_TAB:
+                captions = {
+                    'RQ1': ['Full conversation, Qwen3.5-9B', 'Full conversation, Llama-3.1-8B', 'Per-class precision and recall, Qwen3-8B'],
+                    'RQ2': ['Memory and full conversation, Qwen3.5-9B', 'Memory and full conversation, Llama-3.1-8B', 'Memory word budget, Qwen3-8B'],
+                    'RQ3': ['Writer fine-tuning on the peer dataset', 'Writer fine-tuning on the test set with distractors']}
+                if sec[:3] in captions:
+                    cap = captions[sec[:3]][ntab - 1]
+                elif sec == 'Recommendation answers':
+                    cap = 'Recommendations and preference claims by source and condition'
+                else:
+                    cap = 'Reader accuracy by memory content'
+                body[-1] = body[-1].rstrip(' .:\n') + r' (Appendix~B, Table~\ref{tab:' + key + '}).\n'
+                appx.append(r'\begin{minipage}{\linewidth}\centering\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.02}\setlength{\abovecaptionskip}{4pt}' +
+                            r'\tabletype\caption{' + inline(cap) + r'.}\label{tab:' + key + r'}\fitdata{%' + '\n' +
+                            table(rows)[1] + '}\n' + r'\end{minipage}\par\smallskip')
+            else:
+                cur.append(float_table(rows, cap))
             ntab += 1
             continue
         m = re.match(r'^!\[([^]]*)\]\(([^)]*)\)', l)
         if m:
             flush()
-            dest = appx if (m.group(2) in APPX_FIG or cur is appx) else cur
+            if m.group(2) in APPX_FIG:
+                charts.append(r'\begin{minipage}{0.48\linewidth}\centering\figuretype\includegraphics[width=\linewidth]{../' +
+                              m.group(2) + r'}\caption{' + inline(m.group(1)) + r'.}\end{minipage}')
+                i += 1
+                continue
+            dest = cur
             dest.append(f'\\begin{{figure}}[t]\n\\centering\n\\includegraphics[width=\\columnwidth]{{../{m.group(2)}}}\n'
                         f'\\caption{{{inline(m.group(1))}.}}\\label{{fig:{m.group(2)}}}\n\\end{{figure}}\n')
             i += 1
@@ -169,7 +194,7 @@ def convert(md):
                     items[-1] += ' ' + lines[i].strip()
                 i += 1
             tgt = abstract if mode == 'abs' else cur
-            tgt.append('\\begin{itemize}\\setlength\\itemsep{0pt}\n' + ''.join(r'\item ' + inline(x) + '\n' for x in items) + '\\end{itemize}\n')
+            tgt.append('\\begin{itemize}\\setlength\\itemsep{0pt}\\setlength\\parsep{1pt}\n' + ''.join(r'\item ' + inline(x) + '\n' for x in items) + '\\end{itemize}\n')
             continue
         if not l.strip():
             flush()
@@ -190,11 +215,23 @@ def convert(md):
 \usepackage{inconsolata}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{array}
+\newsavebox{\databox}
+\newcommand{\fitdata}[1]{\sbox{\databox}{#1}\ifdim\wd\databox>\linewidth\resizebox{\linewidth}{!}{\usebox{\databox}}\else\usebox{\databox}\fi}
+\makeatletter
+\newcommand{\tabletype}{\def\@captype{table}}
+\newcommand{\figuretype}{\def\@captype{figure}}
+\makeatother
 \usepackage{url}
 ''' + f'\\title{{{inline(title)}}}\n\\author{{{auth} \\\\ \\\\ \\textbf{{{TEAM}}}}}\n'
             + '\\begin{document}\n\\maketitle\n\\begin{abstract}\n' + ''.join(abstract) + '\\end{abstract}\n')
     head = head.replace('\\begin{document}', '\\usepackage{lastpage}\n\\begin{document}')
-    return head + '\n'.join(body) + ('\n\\appendix\n\\label{appx}\n' + '\n'.join(appx) if appx else '') + '\n\\end{document}\n'
+    extra = [r'\onecolumn\appendix\raggedbottom\setlength{\parindent}{0pt}', r'\begingroup', *reviews, r'\endgroup',
+             r'\clearpage\section{Supplementary results}', *appx]
+    if charts:
+        extra.append(r'\par\noindent' + r'\hfill'.join(charts[:2]) + r'\par\medskip')
+        extra.extend(r'\centerline{' + c + '}' for c in charts[2:])
+    return head + '\n'.join(body + extra) + '\n\\end{document}\n'
 
 
 if __name__ == '__main__':

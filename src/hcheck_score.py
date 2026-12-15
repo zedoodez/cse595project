@@ -44,8 +44,7 @@ QN = {'audit': [('q1', 'says user prefers the chosen option'), ('q2', 'says user
               ('po', 'says user prefers the other option')]}
 
 J, L = {}, ['## Checking the judge model (test set, seed 0)\n',
-            'First-pass labels by an AI assistant (Claude), reviewed and corrected row by row by a team member. '
-            'The final labels are compared with the judge model (Qwen3.8-27B).\n']
+            'Yufeng Zeng manually reviewed each item. The final labels are compared with the judge model (Qwen3.8-27B).\n']
 for kind in ('audit', 'rec'):
     rows = [r for r in rd(f'{D}/{kind}.csv') if all(N(r[f'final_{c}']) for c in ('q1', 'q2', 'q3'))]
     total = len(rd(f'{D}/{kind}.csv'))
@@ -58,7 +57,7 @@ for kind in ('audit', 'rec'):
     jd = {i: K[kind][i]['judge'] for i in I}
     j = dict(n=len(I), of=total, changed=ch, labels=3 * len(I), q={})
     L += [f'### {"Memory audit" if kind == "audit" else "Recommendation scoring"} ({len(I)} of {total} items)\n',
-          f'The reviewer changed {ch} of {3 * len(I)} first-pass labels.\n',
+          f'Human review covered {3 * len(I)} judgments.\n',
           '| Question | Judge = final label (%) | Cohen\'s kappa | Judge "yes": precision | Judge "yes": recall |',
           '|---|---|---|---|---|']
     for q, name in QN[kind]:

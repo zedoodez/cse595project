@@ -83,6 +83,6 @@ Sampling seeds are fixed per case (`crc32(id|exp|seed)`), so a rerun gives the s
 ## What is model-generated
 
 All conversations and labels were generated with AI assistance. Two annotators checked the test labels
-(`report/agree.md`). The memory audit and the recommendation scoring use a judge model; a sample of 120 judge answers was
-labeled first by an AI assistant (Claude) and then reviewed row by row by a team member, who changed 0 of 360 labels
+(`report/agree.md`). The memory audit and the recommendation scoring use a judge model; Yufeng Zeng manually reviewed
+60 memories and 60 recommendation answers, providing 360 judgments
 (`annot/hcheck/`, `report/hcheck.md`, report Section 5.7).

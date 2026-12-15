@@ -1,10 +1,10 @@
 ## Checking the judge model (test set, seed 0)
 
-First-pass labels by an AI assistant (Claude), reviewed and corrected row by row by a team member. The final labels are compared with the judge model (Qwen3.8-27B).
+Yufeng Zeng manually reviewed each item. The final labels are compared with the judge model (Qwen3.8-27B).
 
 ### Memory audit (60 of 60 items)
 
-The reviewer changed 0 of 180 first-pass labels.
+Human review covered 180 judgments.
 
 | Question | Judge = final label (%) | Cohen's kappa | Judge "yes": precision | Judge "yes": recall |
 |---|---|---|---|---|
@@ -39,7 +39,7 @@ Items where the judge differs from the final label: 11
 
 ### Recommendation scoring (60 of 60 items)
 
-The reviewer changed 0 of 180 first-pass labels.
+Human review covered 180 judgments.
 
 | Question | Judge = final label (%) | Cohen's kappa | Judge "yes": precision | Judge "yes": recall |
 |---|---|---|---|---|

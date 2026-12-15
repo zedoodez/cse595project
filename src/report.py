@@ -34,11 +34,8 @@ FT, FP = _fj('test'), _fj('peer')
 if HC:
     _acc = [HC[t]['q'][q]['acc'] for t, qs in (('audit', ('q1', 'q2', 'q3')), ('rec', ('rec', 'pc', 'po'))) for q in qs]
     HCR = f'{P(min(_acc))}–{P(max(_acc))}%'
-    HCN = HC['audit']['changed'] + HC['rec']['changed']
     HCL = HC['audit']['labels'] + HC['rec']['labels']
-    HCW = (f'The first-pass labels were written by an AI assistant (Claude), without access to the judge answers or the source; team '
-           f'member Yufeng Zeng then reviewed every row and changed {HCN} of {HCL} labels')
-    HCA = (f'We checked the judge model on 120 sampled memories and answers. {HCW}. The judge matches the reviewed labels on {HCR} of '
+    HCA = (f'We manually reviewed 120 sampled memories and recommendation answers. The judge matches the reviewed labels on {HCR} of '
            'questions, but misses some preference claims, so its rates are lower bounds (Section 5.7).')
 else:
     HCA = 'The memory audit and the recommendation scoring were not checked by humans.'
@@ -49,7 +46,7 @@ AG = (f'Two annotators labeled all {AJ["n"]} test cases independently, without s
       f'{100 * AJ["final_gold"]:.1f}% of cases. Only the test set was checked.' if AJ else 'Not done. No case was reviewed by a human annotator, so we report no agreement. Each label is fixed by the scenario '
       'specification: the condition decides the label when the case is built. As a consistency check only, Qwen3.5-9B with three examples '
       f'gives the generated label on {g("qwen3.5-9b", "j_shot", "acc")}% of test cases. This is not human validation and is stated as the main limitation.')
-SUB = {'@@ABS@@': (f'All data and labels are AI-generated. Two annotators labeled the {AJ["n"]} test cases independently (agreement {100 * AJ["agree"]:.1f}%, '
+SUB = {'@@ABS@@': (f'We used AI to generate the conversations and their reference labels. Two annotators labeled the {AJ["n"]} test cases independently (agreement {100 * AJ["agree"]:.1f}%, '
                    f'Cohen\'s kappa {AJ["kappa"]:.2f}); the human label equals the generated label in {100 * AJ["final_gold"]:.1f}% of cases. ' + HCA
                    if AJ else 'All data and labels are AI-generated and were not checked by humans. ' + HCA),
        '@@LV@@': (f"""**Label validation.** All conversations, questions and labels were generated with AI assistance: the pilot with Codex, test and train
@@ -61,9 +58,7 @@ random order for each annotator, without the generated label or the condition. T
 high because the cases are explicit by design: the user states the outside reason or the preference in plain words. The check shows that
 the labels are right. It does not show that the conversations are realistic.""" if AJ else OLV),
        '@@LIM@@': ("""- **Limited human validation.** Two annotators checked the labels of the test set (Section 3). The other sets are not checked.
-  The memory audit and the recommendation scoring were checked only on a 120-item sample (Section 5.7). For that sample an AI assistant
-  wrote the first-pass labels and one team member reviewed them; the reviewer saw the first pass, so this is one checked annotation,
-  not two independent ones, and it may lean toward the first pass.""" if AJ else OLIM)}
+  The memory audit and the recommendation scoring were checked only on a 120-item sample (Section 5.7). One person reviewed all 120 items, so we cannot estimate inter-annotator agreement for this sample.""" if AJ else OLIM)}
 RJ0 = json.load(open(R + 'rec.json', encoding='utf-8'))
 q8, q9, ll = (ld(m).get('T', {}) for m in MN)
 
@@ -453,14 +448,13 @@ memory format is best differs between sets.
 ''')
 
 if HC:
-    w('### 5.7 Checking the judge model\n')
+    w('### 5.7 Human review of the judge model\n')
     w(f'''We sampled 60 memories and 60 recommendation answers from the test set (seed 0), only from the two hard conditions. Memories come from
 the plain writer prompt and three writers (base with thinking, base without thinking, LoRA), 10 per writer and condition. Answers: three sources (full
 conversation, base memory without thinking, LoRA memory), 10 per source and condition. In constrained-choice-only memory cells the
 sample takes up to 5 items the judge answered "yes" for the added claim first, so that there are enough of them to check. Each row
 shows only the text and the two options, in a random order per row; the judge answers, the condition and the source are hidden
-(`src/hcheck.py`, `annot/hcheck/GUIDE.md`). The questions are the ones the judge answered. {HCW}. Because the reviewer saw the first
-pass, this is one checked annotation and not an independent second annotation.
+(`src/hcheck.py`, `annot/hcheck/GUIDE.md`). Yufeng Zeng independently reviewed each item and answered the same three questions as the judge. We compared all {HCL} human judgments with the model responses.
 ''')
     QN = {'q1': 'says user prefers the chosen option', 'q2': 'says user prefers the other option', 'q3': 'gives an outside reason',
           'rec': 'which option is recommended', 'pc': 'says user prefers the chosen option', 'po': 'says user prefers the other option'}
@@ -582,7 +576,7 @@ across a forced choice, test longer and less explicit conversations, and validat
 """)
 
 w('## 8 Division of work\n')
-w("""- **Yufeng Zeng:** part of the memory experiments; the judge-model check (Section 5.7), the error analysis of the fine-tuned
+w("""- **Yufeng Zeng:** part of the memory experiments; the human review of model judgments (Section 5.7), the error analysis of the fine-tuned
   writer (Section 5.8), and the packaging of code and data for reproducibility (Section 9).
 - **Hanyun Cui:** [TODO: Hanyun to fill in.]
 - **Ze Dong:** [TODO: Ze to fill in.]

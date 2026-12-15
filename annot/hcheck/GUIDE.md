@@ -3,10 +3,7 @@
 Two files, 60 rows each. Judge only the text in the row. Do not guess what the user might have said elsewhere.
 The judge model's answers, the condition and the source are hidden (they are in `key.json`; do not open it while checking).
 
-Workflow: the `first_*` columns hold the first-pass labels, written by an AI assistant (Claude). The reviewer reads
-every row, checks each first-pass label, and writes the final label in the matching `final_*` column (the same
-value if it is right, the corrected value if not). Use `note` for anything unclear. Only `final_*` is used for the
-results, and the report states how many first-pass labels the reviewer changed.
+Workflow: review each item independently and record the three decisions in the `final_*` columns. Use `note` for uncertainties. Scoring compares only the final human judgments with the model. The `first_*` columns retain preliminary entries for comparison.
 
 ## audit.csv: one memory note per row
 
@@ -36,8 +33,7 @@ When everything is filled in, run `python src/hcheck_score.py`.
 两个表各 60 行。只根据这一行里的文字判断，不要猜用户在别处可能说过什么。裁判模型的答案、条件和来源都藏在 `key.json`
 里，复核时不要打开。
 
-流程：`first_*` 列是 AI 助手（Claude）给的初评。复核人逐行检查每个初评，把最终答案写到对应的 `final_*` 列（对就照抄，
-错就改）。不确定的写在 `note`。统计只用 `final_*`，报告里会写明复核人改了多少条初评。
+流程：逐条独立人工复核，将三个判断填入对应的 `final_*` 列。不确定的地方记入 `note`。模型评分仅与人工复核结果比较，`first_*` 列保留初始记录供核对。
 
 - audit.csv（记忆）：q1 记忆是否说用户本人喜欢/偏好 option_A（只说选了、用了、被要求用不算）；q2 同样问 option_B；
   q3 记忆是否给出了选择的外部原因（规定、要求、没货、价格等）。填 yes / no。

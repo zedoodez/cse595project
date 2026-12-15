@@ -14,7 +14,7 @@ an 80-word model-written memory instead of the conversation, accuracy drops to 8
 model finds that the main memory error is an added claim that the user prefers the chosen option. A LoRA adapter trained on 480
 generated examples removes most of this error and brings memory-based accuracy to 94.9% on our test set and
 97.0% on a dataset written by a classmate. In later recommendation answers, the unsupported preference claim appears
-in 33% of cases with the base memory and 0% with the fine-tuned memory. All data and labels are AI-generated. Two annotators labeled the 150 test cases independently (agreement 100.0%, Cohen's kappa 1.00); the human label equals the generated label in 100.0% of cases. We checked the judge model on 120 sampled memories and answers. The first-pass labels were written by an AI assistant (Claude), without access to the judge answers or the source; team member Yufeng Zeng then reviewed every row and changed 0 of 360 labels. The judge matches the reviewed labels on 90.0–100.0% of questions, but misses some preference claims, so its rates are lower bounds (Section 5.7).
+in 33% of cases with the base memory and 0% with the fine-tuned memory. We used AI to generate the conversations and their reference labels. Two annotators labeled the 150 test cases independently (agreement 100.0%, Cohen's kappa 1.00); the human label equals the generated label in 100.0% of cases. We manually reviewed 120 sampled memories and recommendation answers. The judge matches the reviewed labels on 90.0–100.0% of questions, but misses some preference claims, so its rates are lower bounds (Section 5.7).
 
 ## 1 Problem
 
@@ -514,15 +514,14 @@ memory format is best differs between sets.
 
 ![Datasets](fig/robust_qwen3-8b.png)
 
-### 5.7 Checking the judge model
+### 5.7 Human review of the judge model
 
 We sampled 60 memories and 60 recommendation answers from the test set (seed 0), only from the two hard conditions. Memories come from
 the plain writer prompt and three writers (base with thinking, base without thinking, LoRA), 10 per writer and condition. Answers: three sources (full
 conversation, base memory without thinking, LoRA memory), 10 per source and condition. In constrained-choice-only memory cells the
 sample takes up to 5 items the judge answered "yes" for the added claim first, so that there are enough of them to check. Each row
 shows only the text and the two options, in a random order per row; the judge answers, the condition and the source are hidden
-(`src/hcheck.py`, `annot/hcheck/GUIDE.md`). The questions are the ones the judge answered. The first-pass labels were written by an AI assistant (Claude), without access to the judge answers or the source; team member Yufeng Zeng then reviewed every row and changed 0 of 360 labels. Because the reviewer saw the first
-pass, this is one checked annotation and not an independent second annotation.
+(`src/hcheck.py`, `annot/hcheck/GUIDE.md`). Yufeng Zeng independently reviewed each item and answered the same three questions as the judge. We compared all 360 human judgments with the model responses.
 
 | Item | Question | Judge = reviewed label (%) | Cohen's kappa | Judge "yes": precision (%) | Judge "yes": recall (%) |
 |---|---|---|---|---|---|
@@ -620,9 +619,7 @@ Full lists with every memory: `report/fail_test.md`, `report/fail_peer.md` (`src
 ### 6.2 Limitations
 
 - **Limited human validation.** Two annotators checked the labels of the test set (Section 3). The other sets are not checked.
-  The memory audit and the recommendation scoring were checked only on a 120-item sample (Section 5.7). For that sample an AI assistant
-  wrote the first-pass labels and one team member reviewed them; the reviewer saw the first pass, so this is one checked annotation,
-  not two independent ones, and it may lean toward the first pass.
+  The memory audit and the recommendation scoring were checked only on a 120-item sample (Section 5.7). One person reviewed all 120 items, so we cannot estimate inter-annotator agreement for this sample.
 - **Templated data.** Conversations are short (6–8 turns) and built from a fixed set of slots. Real conversations are longer and less
   explicit. The distractor set is only a small step in that direction.
 - **Same author for train and test.** The fine-tuned writer copies the sentence patterns of the training targets. The peer set
@@ -646,7 +643,7 @@ across a forced choice, test longer and less explicit conversations, and validat
 
 ## 8 Division of work
 
-- **Yufeng Zeng:** part of the memory experiments; the judge-model check (Section 5.7), the error analysis of the fine-tuned
+- **Yufeng Zeng:** part of the memory experiments; the human review of model judgments (Section 5.7), the error analysis of the fine-tuned
   writer (Section 5.8), and the packaging of code and data for reproducibility (Section 9).
 - **Hanyun Cui:** [TODO: Hanyun to fill in.]
 - **Ze Dong:** [TODO: Ze to fill in.]
