@@ -20,6 +20,7 @@ src/       spec_test.py, spec_train.py   scenario specifications
            train.py                      LoRA adapter for the memory writer
            audit.py, rec.py              judge model on memories / on recommendation answers
            score.py, audit_score.py, rec_score.py, bow.py, agree.py, hcheck_score.py, fail.py   tables
+           rec_ci.py                     Wilson intervals and McNemar tests for the recommendation answers
            fig.py, report.py             figures and report/report.md
            hcheck.py                     sample for checking the judge model
 annot/     GUIDE.md, labels_*.csv, key.json      human label check of the test set
@@ -68,13 +69,15 @@ python src/rec.py
 python src/score.py --model qwen3-8b --sets test                    # one call per model / tag / set, see report/
 python src/audit_score.py qwen3-8b test
 python src/rec_score.py
+python src/rec_ci.py                                                # intervals and paired tests for report Section 5.5
 python src/bow.py test peer dev
 python src/agree.py                                                 # human label check
 python src/hcheck.py                                                # sample for the judge check (once)
 python src/hcheck_score.py                                          # after annot/hcheck/*.csv are filled in
 python src/fail.py test && python src/fail.py peer                  # errors left after fine-tuning
 python src/fig.py && python src/report.py
-python src/report_tex.py && (cd report/acl && tectonic report.tex)   # ACL-format PDF (or pdflatex)
+# report/acl/report.tex is now edited by hand; rerunning report_tex.py overwrites it
+(cd report/acl && pdflatex report.tex && bibtex report && pdflatex report.tex && pdflatex report.tex)   # ACL-format PDF
 ```
 
 All GPU scripts skip work that is already in `runs/`, so a cut-off job continues when it is submitted again.
