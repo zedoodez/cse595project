@@ -1,7 +1,8 @@
 # Choice Is Not Preference
 
 CSE 595 (Fall 2026), Team 18: Yufeng Zeng, Hanyun Cui, Ze Dong.
-Report: [report/report.md](report/report.md) · Slides: [slides/18-slides.pdf](slides/18-slides.pdf)
+
+[Final report (PDF)](report/acl/report.pdf) · [LaTeX source](report/acl/report.tex) · [Slides](slides/18-slides.pdf) · [Detailed results](report/report.md)
 
 Assistants that keep a memory can mistake what a user chose for what the user likes. We build controlled conversations
 in which the final choice is the same but the reason differs, test whether models keep that difference when they judge
@@ -25,7 +26,7 @@ src/       spec_test.py, spec_train.py   scenario specifications
            hcheck.py                     sample for checking the judge model
 annot/     GUIDE.md, labels_*.csv, key.json      human label check of the test set
            hcheck/                               check of the memory audit and the recommendation scoring
-report/    report.md, per-model tables (*.md, *.json), fig/
+report/    acl/ (final report and LaTeX source), report.md, per-model tables (*.md, *.json), fig/
 slurm/     job scripts used on Great Lakes (one A40)
 runs/      raw model outputs and judge answers (rec.jsonl gzipped, see below)
 ```

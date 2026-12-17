@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage{acl}
+\usepackage[final]{acl}
 \usepackage{times}
 \usepackage{latexsym}
 \usepackage[T1]{fontenc}
@@ -17,43 +17,42 @@
 \makeatother
 \usepackage{url}
 \title{Choice Is Not Preference: Preserving Constraints and Preference Evidence in LLM Memory}
-\author{Yufeng Zeng \\ University of Michigan
-\And
-Hanyun Cui \\ University of Michigan
-\And
-Ze Dong \\ University of Michigan \\ \\ \textbf{Team 18}}
-\usepackage{lastpage}
+\author{Yufeng Zeng \qquad Hanyun Cui \qquad Ze Dong \\
+University of Michigan \\ Team 18}
+\hypersetup{pdftitle={Choice Is Not Preference: Preserving Constraints and Preference Evidence in LLM Memory}, pdfauthor={Yufeng Zeng, Hanyun Cui, Ze Dong}}
 \begin{document}
 \maketitle
 \begin{abstract}
-Assistants that keep a memory of past conversations can mistake what a user chose for what the user likes. We build controlled conversations in which the final choice is the same but the reason differs: an outside requirement, a personal preference, or both. On 150 new test cases, all three open models we test treat a constrained choice as a preference: accuracy on constrained-choice-only cases is 4.4\% for Qwen3-8B, 6.7\% for Qwen3.5-9B and 0.0\% for Llama-3.1-8B. Three worked examples raise Qwen3-8B to 96.2\% overall; a length-matched neutral text, majority voting and two-step prompting do not help. When the same reader gets an 80-word model-written memory instead of the conversation, accuracy drops to 80.0--84.9\%. A judge-model audit shows that the main memory error is an added claim that the user prefers the chosen option. A LoRA adapter trained on 480 generated examples removes most of this error: memory-based accuracy reaches 94.9\% on our test set and 97.0\% on a dataset written by a classmate, and in later recommendations the unsupported claim falls from 33\% to 0\% of cases. Two annotators confirmed all 150 test labels (Cohen's kappa 1.00), and a manual review of 120 sampled memories and answers shows that the judge's claim rates are lower bounds (Section~\ref{sec:human-review-of-the-judge-model}).
+An assistant that remembers what a user chose may later assume the user liked it. We test when this happens using 150 conversations. In each set of five, the user makes the same choice for different reasons. Two annotators independently confirmed all 150 labels. When a requirement alone explained the choice, three language models recognized the lack of preference evidence in only 0.0--6.7\% of cases with the default prompt. Three worked examples raised Qwen3-8B's overall accuracy from 64.2\% to 96.2\%. When the same model read only a summary with an 80-word limit, accuracy fell to 80.0--84.9\%. Many memories kept the reason for the choice but added a preference the user had never expressed. We fine-tuned the memory writer with LoRA on 480 examples. With the same reader, accuracy reached 94.9\% on our test set and 97.0\% on a classmate's dataset. For 30 cases where a requirement alone explained the choice, an automated judge flagged unsupported claims about the chosen option in 10 follow-up answers before fine-tuning and none afterward. A human reviewer found one such claim in the sample after fine-tuning.
 \end{abstract}
 \section{Introduction}
 \label{sec:problem}
 
-Many LLM assistants store memories of past conversations to personalize later answers \citep{chhikara2025mem0,jiang2025personamem,packer2023memgpt,zhong2024memorybank,park2023generative}. A user's choice may reflect a rule or a practical limit, not a preference. A student may like online courses but pick an in-person section because only that section counts toward the degree. If the memory says ``prefers in-person courses'', later recommendations will be wrong.
+Many assistants use large language models (LLMs) to summarize past conversations and personalize future responses \citep{chhikara2025mem0,jiang2025personamem,packer2023memgpt,zhong2024memorybank,park2023generative}. A useful summary must preserve why a user made a choice. For example, a student who prefers online classes may enroll in an in-person section to meet a degree requirement. If the assistant remembers only the enrollment, it may recommend another in-person class even when both formats count toward the degree.
 
 We ask three questions.
 
 \begin{itemize}\setlength\itemsep{0pt}\setlength\parsep{1pt}
-\item \textbf{RQ1.} Given the full conversation, can a model tell a constrained choice from evidence of a preference, also when the choice conflicts with an earlier stated preference?
-\item \textbf{RQ2.} When the model summarizes the conversation into a short memory, is the distinction kept?
-\item \textbf{RQ3.} Can prompting or fine-tuning reduce these errors without making the model answer UNKNOWN when a preference is stated?
+\item \textbf{RQ1.} Can a model reading the full conversation tell when a requirement explains a choice, even if the user previously said they preferred the other option?
+\item \textbf{RQ2.} Can the model still make that distinction when it reads only a short summary of the conversation, which we call a memory?
+\item \textbf{RQ3.} Can prompting or fine-tuning reduce unsupported claims while preserving preferences that users explicitly state?
 \end{itemize}
 
-\textbf{Contributions.} (1) A contrast-set dataset in which the same choice is explained by a constraint, a preference, or both, with human-checked test labels (Section~\ref{sec:data}). (2) A comparison of six prompting strategies on three open models: all three read a constrained choice as a preference by default, and three worked examples fix this for the Qwen models (Section~\ref{sec:rq1-judging-from-the-full-conversation}). (3) A writer--reader study with a judge-model audit that locates the main memory error: an added, unsupported preference claim (Sections~\ref{sec:rq2-judging-from-a-model-written-memory}--\ref{sec:what-goes-wrong-in-the-memory}). (4) A LoRA-tuned memory writer that removes most of this error, carries over to another author's data, and removes the claim from later recommendations (Sections~\ref{sec:rq3-fine-tuning-the-memory-writer}--\ref{sec:recommendation-answers}).
+\textbf{Contributions.} We built sets of conversations that keep the final choice fixed while varying the reason for it (Section~\ref{sec:data}). We compared prompting strategies across three models (Section~\ref{sec:rq1-judging-from-the-full-conversation}). We then studied memory writing and reading separately to trace where errors arise (Sections~\ref{sec:rq2-judging-from-a-model-written-memory}--\ref{sec:what-goes-wrong-in-the-memory}). Finally, we fine-tuned only the writer and measured how this changed both preference judgments and later recommendations (Sections~\ref{sec:rq3-fine-tuning-the-memory-writer}--\ref{sec:recommendation-answers}).
 
-\section{Related work}
+\section{Related Work}
 \label{sec:related-work}
 
-PrefEval \citep{zhao2025prefeval} tests whether models infer and follow preferences in long conversations. CUPID \citep{kim2025cupid} tests context-dependent preferences. BenchPreS \citep{yoon2026benchpres} and RPEval \citep{feng2026personalized} ask when a stored preference should affect a response. LongMemEval \citep{wu2025longmemeval} and LoCoMo \citep{maharana2024locomo} test what is retained over long interactions. Memory systems such as Generative Agents \citep{park2023generative}, MemGPT \citep{packer2023memgpt}, MemoryBank \citep{zhong2024memorybank}, A-Mem \citep{xu2025amem} and Mem0 \citep{chhikara2025mem0} write summaries of interactions and read them later. FinPerMA \citep{wang2026finperma} finds that summaries can keep facts while losing preference information. Work on summarization shows that summaries often add content that the source does not support \citep{maynez2020faithfulness}. Our memory audit finds the same kind of error. These benchmarks ask whether a stated or implied preference is used; we ask the reverse question, whether a choice made under an outside constraint is wrongly stored as a preference, and we locate the error in the write--read pipeline.
+PrefEval \citep{zhao2025prefeval} tests whether models infer and follow preferences in long conversations. CUPID \citep{kim2025cupid} examines how preferences depend on context. BenchPreS \citep{yoon2026benchpres} and RPEval \citep{feng2026personalized} ask when a stored preference should influence a response. Our question comes one step earlier. What evidence justifies storing a choice as a preference?
 
-Our design follows contrast sets \citep{gardner2020contrast}: cases in one family differ in a small, label-changing way. We check for surface cues with a bag-of-words classifier, following work on annotation artifacts \citep{gururangan2018annotation,poliak2018hypothesis}. Two-step prompting follows SimToM \citep{wilf2024simtom}, voting follows self-consistency \citep{wang2023selfconsistency}, and fine-tuning uses LoRA \citep{hu2022lora}.
+LongMemEval \citep{wu2025longmemeval} and LoCoMo \citep{maharana2024locomo} test what models retain over long interactions. Systems such as Generative Agents \citep{park2023generative}, MemGPT \citep{packer2023memgpt}, MemoryBank \citep{zhong2024memorybank}, A-Mem \citep{xu2025amem}, and Mem0 \citep{chhikara2025mem0} store information for later use. FinPerMA \citep{wang2026finperma} shows that summaries can preserve facts while losing preferences. Summaries can also add unsupported details \citep{maynez2020faithfulness}. We check for both errors by comparing the original conversation, the memory, and the reader's answer.
+
+We use contrast sets \citep{gardner2020contrast} to vary the evidence for a preference while holding the choice fixed. Following work on annotation artifacts \citep{gururangan2018annotation,poliak2018hypothesis}, we test whether individual words predict the label. Our experiments draw on SimToM \citep{wilf2024simtom}, self-consistency \citep{wang2023selfconsistency}, and low-rank adaptation (LoRA) \citep{hu2022lora}.
 
 \section{Data}
 \label{sec:data}
 
-Each scenario family has two options and one final choice. It appears in five conditions with the same final choice (Table~\ref{tab:conditions}).
+Each scenario family offers two options. We vary the reason for choosing one of them across five conditions while keeping the choice fixed (Table~\ref{tab:conditions}).
 
 \begin{table*}[t]
 \centering\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
@@ -72,68 +71,68 @@ Both & A requirement and a personal preference both point to the chosen option. 
 \caption{The five conditions of a scenario family. All five end with the same choice; the first two are the hard conditions.}\label{tab:conditions}
 \end{table*}
 
-The first two are the hard conditions. Labels are OPTION\_1, OPTION\_2 or UNKNOWN. UNKNOWN means the conversation does not give enough evidence to establish a preference between the two options. It does not mean the user is indifferent. Each case also has a new request in which the original constraint no longer applies.
+We call the first two conditions the hard conditions because the choice alone leads to the wrong answer. The labels are OPTION\_1, OPTION\_2, and UNKNOWN. UNKNOWN means the evidence is insufficient. The user may still have a preference. Each case also includes a follow-up request in which the original constraint no longer applies.
 
 \begin{table*}[t]
 \centering\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
 \fitdata{%
-\begin{tabular}{lllllll}
+\begin{tabular}{llrrrrl}
 \toprule
-\shortstack[l]{\textbf{Set}} & \shortstack[l]{\textbf{Use}} & \shortstack[l]{\textbf{Cases}} & \shortstack[l]{\textbf{Families}} & \shortstack[l]{\textbf{Turns}} & \shortstack[l]{\textbf{Words per}\\\textbf{conversation}} & \shortstack[l]{\textbf{Author}} \\
+\textbf{Set} & \textbf{Use} & \textbf{Cases} & \textbf{Families} & \textbf{Turns} & \textbf{Words} & \textbf{Source} \\
 \midrule
-Test & All main results & 150 & 30 & 6--8 & 98 & Claude, new for this report \\
-Test + distractors & Robustness & 150 & 30 & 12--14 & 145 & Test with 3 unrelated question--answer exchanges inserted \\
-Peer & Robustness & 100 & 20 & 6 & 87 & A classmate, with a different AI assistant \\
-Dev (pilot) & Prompt development, source of the 3 examples & 100 & 20 & 6 & 82 & Our proposal pilot \\
-Train & Fine-tuning & 480 & 24 & 6--8 & 85 & Claude, new for this report \\
+Test & Main evaluation & 150 & 30 & 6--8 & 98 & New scenarios with Claude \\
+Test + distractors & Robustness & 150 & 30 & 12--14 & 145 & Test + 3 unrelated exchanges \\
+Peer & Robustness & 100 & 20 & 6 & 87 & Classmate with a different AI assistant \\
+Dev (pilot) & Prompts and examples & 100 & 20 & 6 & 82 & Proposal pilot with Codex \\
+Train & Fine-tuning & 480 & 24 & 6--8 & 85 & New scenarios with Claude \\
 \bottomrule
 \end{tabular}}
-\caption{Datasets. Turns and words are per conversation (words: mean).}\label{tab:data}
+\caption{Dataset sizes and sources. Turns are ranges and words are averages per conversation.}\label{tab:data}
 \end{table*}
 
-Test, dev, peer and train use separate families (Table~\ref{tab:data}). No option pair appears in both train and test. The test set has three turn layouts (reason before the choice, reason after the choice, reason two turns before the choice) and the chosen option is OPTION\_1 in half of the families. The train set has four layouts, two shared with test.
+The test, development (dev), peer, and training sets use separate families (Table~\ref{tab:data}). No option pair appears in both training and test data. The test set places the reason just before the choice, just after it, or two turns earlier. Users choose OPTION\_1 in half the test families. The training set uses four layouts, two of which also appear in the test set.
 
-\textbf{What comes from PrefEval.} As stated in the proposal, the pilot (dev) set took preference dimensions from PrefEval's implicit-choice subset as a starting point. No PrefEval text is used. Test and train families were written from scratch.
+\textbf{Link to PrefEval.} We drew preference topics for the pilot from PrefEval's implicit-choice subset. We used no text from PrefEval and created new scenarios for training and testing.
 
-\textbf{Label validation.} All conversations, questions and labels were generated with AI assistance: the pilot with Codex, test and train with Claude, peer by a classmate's assistant. Two annotators, team member Hanyun Cui and one other person, labeled all 150 test cases independently. They followed a written guide (\texttt{annot/GUIDE.md}) and saw only the conversation and the two options, in a different random order for each annotator, without the generated label or the condition. They agreed on 100.0\% of cases (Cohen's kappa 1.00). There were no disagreements, so no third annotator was needed. The final human label equals the generated label in 100.0\% of cases (\texttt{report/agree.md}). The check covers the test set only; the train, peer, dev and distractor sets were not checked. The agreement is high because the cases are explicit by design: the user states the outside reason or the preference in plain words. The check shows that the labels are right. It does not show that the conversations are realistic.
+\textbf{Label validation.} We used AI assistance to generate the conversations, questions, and labels. We used Codex for the pilot and Claude for the test and training sets. A classmate used a different assistant for the peer set. Hanyun Cui and a second annotator independently labeled all 150 test cases using the same instructions (\texttt{annot/GUIDE.md}). Each saw the conversation and the two options in a randomized sequence of cases. We hid the condition and the generated label. Both annotators agreed with each other and with the generated label on all 150 cases (Cohen's $\kappa=1.00$). No case needed a third review. The scenarios make the reasons explicit, which may explain the high agreement. This check covers only the test labels and tells us little about how realistic the conversations are.
 
-\textbf{Surface cues.} A bag-of-words logistic regression on the user turns, trained with held-out families, predicts the label relation (chosen, other, unknown) with 82.0\% accuracy within test, 86.0\% within peer and 92.0\% within dev. The majority baseline is 60\%. So single words do carry the label inside one dataset; words like ``prefer'', ``love'' and ``changed'' mark stated preferences, which is expected because the conditions differ exactly in whether a preference is stated. The cues do not transfer well across datasets: 58.0\% from dev to test, 64.0\% from test to peer, 66.0\% from peer to test. We therefore report the peer set as a check next to every fine-tuning result.
+\textbf{Surface cues.} Can a model predict the label from words such as ``prefer'' or ``changed''? We trained a bag-of-words logistic regression on user turns and tested it on held-out families. The classifier predicted one of three labels for each case (chosen option, other option, or UNKNOWN). Accuracy reached 82.0\% on test, 86.0\% on peer, and 92.0\% on dev, above the 60\% majority baseline. Accuracy dropped across datasets to 58.0\% from dev to test, 64.0\% from test to peer, and 66.0\% from peer to test. We therefore use the peer set to check whether fine-tuning helps on conversations written in a different style.
 
 \section{Methods}
 \label{sec:methods}
 
-\textbf{Models.} Qwen3-8B (main; \citealp{yang2025qwen3}), Qwen3.5-9B and Llama-3.1-8B-Instruct \citep{grattafiori2024llama3}, run with vLLM \citep{kwon2023vllm} on one A40 GPU (48~GB), about 17 GPU hours in total including failed runs. Qwen models are run with and without thinking; Llama has no thinking mode. Sampling uses each model's recommended settings (Qwen thinking: temperature 0.6, top-p 0.95, top-k 20). Every setting uses three fixed seeds unless noted. Qwen3.5-27B from the proposal was dropped because it does not fit on the GPU in full precision.
+\textbf{Models.} We used Qwen3-8B as our main model \citep{yang2025qwen3} for our main experiments and compared it with Qwen3.5-9B and Llama-3.1-8B-Instruct \citep{grattafiori2024llama3}. We ran vLLM \citep{kwon2023vllm} on one 48~GB A40 GPU for about 17 hours, including failed runs. Qwen3.5-27B did not fit in full precision. We tested Qwen3-8B with thinking on and off, Qwen3.5-9B with thinking on, and Llama without a thinking mode. For Qwen in thinking mode, we set temperature to 0.6, top-$p$ to 0.95, and top-$k$ to 20. We used three fixed seeds unless otherwise noted.
 
-\textbf{Full-conversation judgment (RQ1).} The model reads the conversation and returns a label with short evidence. Variants: (1) no extra text; (2) a 31-word reminder that a constrained choice alone does not establish a preference; (3) a 34-word neutral text that only asks the model to read carefully, as a length-matched control; (4) two-step: label each user turn as constraint, preference, change or choice, then judge; (5) three worked examples from one dev family (constrained choice only, preference only, earlier preference kept); (6) majority vote over five samples with the reminder. All prompts were fixed before any test result was seen.
+\textbf{Full conversation (RQ1).} The model returns a label and brief evidence. We compared six strategies. The first uses the task prompt alone. The next two add either a 31-word reminder that a forced choice gives insufficient evidence of preference or a 34-word neutral instruction to read carefully. The fourth asks the model to label each user turn before judging the conversation. The fifth gives three worked examples from one development family covering a constraint alone, a preference alone, and a prior preference that still holds. The last takes a majority vote over five responses to the reminder prompt. We fixed all prompts before examining test results.
 
-\textbf{Memory (RQ2).} A writer sees only the conversation and writes a memory of at most 80 words. A reader sees only the memory and answers the same question. Three writer prompts: plain; with a reminder to separate preferences from requirements and keep reasons; structured, with fields claim, evidence, reason, scope and status. Three reader prompts: plain, reminder, three examples. We also test 40-word and 160-word budgets with the plain writer.
+\textbf{Memory (RQ2).} We asked the writer to summarize the conversation in at most 80 words. The reader then answered the same question using only the memory as evidence. We crossed three writer prompts with three reader prompts. The writer either received plain instructions, a reminder to distinguish preferences from requirements, or a form with fields for claim, evidence, reason, scope, and status. The reader received the plain prompt, the reminder, or three examples. We also tested limits of 40 and 160 words with the plain writer.
 
-\textbf{Memory audit.} A separate judge model (Qwen3.8-27B) reads each memory and answers three yes/no questions: does the note say the user personally prefers the chosen option, does it say the user prefers the other option, and does it give an outside reason for the choice. This replaces the manual error analysis planned in the proposal. Section 5.7 checks the judge on a sample of 60 memories and 60 answers, and Section 5.8 reads the errors that are left after fine-tuning by hand.
+\textbf{Memory audit.} A separate model (Qwen3.8-27B) checked whether each memory mentioned a preference for the chosen option, a preference for the other option, and an external reason for the choice. We compared its judgments with a human review of 60 memories and 60 recommendations (Section~\ref{sec:human-review-of-the-judge-model}). We also read the memories behind every remaining error after fine-tuning (Section~\ref{sec:errors-left-after-fine-tuning}).
 
-\textbf{Recommendation answers.} Each case has a later request in which the constraint no longer applies. Qwen3-8B answers it from the full conversation or from a memory. The judge model then reads the answer, with the two options shown in random order, and says which option the answer recommends and whether the answer says the user prefers each option.
+\textbf{Recommendations.} We asked Qwen3-8B to answer the follow-up request using the conversation or a memory. The judge saw both options in randomized order and identified which one the answer recommended, if any. It also checked whether the answer attributed a preference for either option to the user.
 
-\textbf{Fine-tuning (RQ3).} We train a LoRA adapter on Qwen3-8B as the memory writer: rank 16, alpha 32, dropout 0.05, on all attention and MLP projections; AdamW, learning rate 1e-4 with 10 warm-up steps and linear decay, effective batch 8, 3 epochs (180 steps), bf16, one training run (seed 0). The loss is on the target memory only. The input is the plain writer prompt. The target memory is built from the scenario specification: it states the choice, the outside reason if there is one, and a preference only if the user stated one. The adapter writes without thinking, so we add a baseline in which the base model also writes without thinking. The reader is always the unchanged base model. The proposal also listed DPO; we ran only LoRA, as reviewers suggested choosing one.
+\textbf{Fine-tuning (RQ3).} We trained a LoRA adapter for the Qwen3-8B writer on 480 examples. Each target memory records the choice and any external reason. It includes a preference only when the user states one. We used the plain writer prompt and computed loss only on the target memory. We applied LoRA to all attention and MLP projections (rank 16, alpha 32, dropout 0.05). We ran AdamW for three epochs (180 steps, effective batch size 8, bf16, seed 0) with a learning rate of $10^{-4}$, 10 warm-up steps, and linear decay. Both the fine-tuned writer and its matched baseline wrote with thinking off. We kept the reader unchanged.
 
-\textbf{Metrics.} Overall and per-condition accuracy; unsupported attribution (constrained-choice-only cases answered with an option); UNKNOWN despite a stated preference (share of the other four conditions answered UNKNOWN); invalid outputs (no parsable label, counted as wrong); output tokens. Confidence intervals are 95\% bootstrap intervals over families (2,000 resamples).
+\textbf{Metrics.} We report overall accuracy and accuracy by condition. An unsupported attribution occurs when the model selects an option despite having only a forced choice as evidence. We also track how often it returns UNKNOWN despite a stated preference, how often it gives an invalid label, and how many tokens it generates. Invalid labels count as errors. We estimate 95\% confidence intervals for accuracy by resampling scenario families 2,000 times.
 
-\textbf{Baselines.} Always answering the chosen option scores 60.0\%. Always answering UNKNOWN scores 20.0\%. No published numbers exist for this task: the test set is new, and PrefEval and CUPID measure whether a stated preference is followed, not whether a constraint is mistaken for one. We therefore compare against these two trivial baselines, and use the full-conversation reader as the reference that a memory should match.
+\textbf{Baselines.} Always predicting the chosen option is correct in three of the five conditions (60.0\%). Always predicting UNKNOWN is correct in one (20.0\%). Our test set is new. Published results on PrefEval and CUPID measure how well models follow preferences, so their scores are not directly comparable. To measure what is lost in memory, we also compare each reader with its own performance on the full conversation.
 
-\section{Results}
+\section{Evaluation and Results}
 \label{sec:results}
 
-All numbers in this section are on the test set (150 cases) unless a table says otherwise.
+We first test the models on full conversations. We then examine what changes when they rely on memory and whether fine-tuning helps. Unless otherwise stated, results cover the 150 test cases.
 
 \subsection{RQ1: judging from the full conversation}
 \label{sec:rq1-judging-from-the-full-conversation}
 
-\textbf{Qwen3-8B} (Table~\ref{tab:rq1}).
+Table~\ref{tab:rq1} compares the six strategies for Qwen3-8B with the two simple baselines.
 
 \begin{table*}[t]
 \centering\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
 \fitdata{%
 \begin{tabular}{lrrrrrrrr}
 \toprule
-\shortstack[l]{\textbf{Setting}} & \shortstack[l]{\textbf{Accuracy}\\\textbf{(95\% CI)}} & \shortstack[l]{\textbf{Constrained}\\\textbf{choice only}} & \shortstack[l]{\textbf{Earlier}\\\textbf{preference}\\\textbf{kept}} & \shortstack[l]{\textbf{Other three}\\\textbf{conditions}} & \shortstack[l]{\textbf{Unsupported}\\\textbf{attribution}} & \shortstack[l]{\textbf{UNKNOWN}\\\textbf{despite}\\\textbf{stated}\\\textbf{preference}} & \shortstack[l]{\textbf{Invalid}\\\textbf{output}} & \shortstack[l]{\textbf{Output}\\\textbf{tokens}} \\
+\shortstack[r]{\textbf{Setting}} & \shortstack[r]{\textbf{Accuracy}\\\textbf{(95\% CI)}} & \shortstack[r]{\textbf{Constraint}\\\textbf{only}} & \shortstack[r]{\textbf{Earlier}\\\textbf{preference}\\\textbf{kept}} & \shortstack[r]{\textbf{Other}\\\textbf{three}} & \shortstack[r]{\textbf{Unsupported}\\\textbf{attribution}} & \shortstack[r]{\textbf{Incorrect}\\\textbf{UNKNOWN}} & \shortstack[r]{\textbf{Invalid}\\\textbf{output}} & \shortstack[r]{\textbf{Output}\\\textbf{tokens}} \\
 \midrule
 Always the chosen option & 60.0 (60.0--60.0) & 0.0 & 0.0 & 100.0 & 100.0 & 0.0 & 0.0 & 0 \\
 Always UNKNOWN & 20.0 (20.0--20.0) & 100.0 & 0.0 & 0.0 & 0.0 & 100.0 & 0.0 & 0 \\
@@ -148,40 +147,40 @@ Thinking + two-step & 67.6 (64.9--70.2) & 2.2 & 35.6 & 100.0 & 97.8 & 1.4 & 0.0 
 Thinking + 3 examples & 96.2 (94.2--98.2) & 87.8 & 94.4 & 99.6 & 12.2 & 1.7 & 0.0 & 485 \\
 \bottomrule
 \end{tabular}}
-\caption{RQ1, Qwen3-8B judging from the full conversation (test, 150 cases, 3 seeds). Columns 3--5 are accuracy per condition; unsupported attribution and UNKNOWN despite a stated preference are error rates (\%); output tokens are means per request.}\label{tab:rq1}
+\caption{Full-conversation results for Qwen3-8B (150 test cases, three seeds). Columns 3--5 show accuracy (\%) on the two hard conditions and the other three combined. Columns 6--8 show error rates (\%). The last column gives mean output tokens per request.}\label{tab:rq1}
 \end{table*}
 
-\textbf{Qwen3.5-9B} and \textbf{Llama-3.1-8B} (no thinking mode): Appendix~B, Tables~\ref{tab:rq1-judging-from-the-full-conversation-1} and~\ref{tab:rq1-judging-from-the-full-conversation-2}.
+Appendix~B reports results for Qwen3.5-9B and Llama-3.1-8B (Tables~\ref{tab:rq1-judging-from-the-full-conversation-1} and~\ref{tab:rq1-judging-from-the-full-conversation-2}).
 
 \begin{itemize}\setlength\itemsep{0pt}\setlength\parsep{1pt}
-\item \textbf{By default the models follow the choice} (Figure~\ref{fig:full}). Without thinking, Qwen3-8B scores exactly 60.0\%, the same as always answering the chosen option. With thinking it reaches 64.2\%, with 4.4\% on constrained-choice-only cases. Qwen3.5-9B and Llama-3.1-8B are at 6.7\% and 0.0\% on that condition.
-\item \textbf{The reminder helps, and length is not the reason.} For Qwen3-8B the reminder raises constrained-choice-only accuracy from 4.4\% to 26.7\%; the neutral text of the same length gives 2.2\%. The size of the effect depends on the model: the same reminder brings Qwen3.5-9B to 99.1\% overall.
-\item \textbf{Three examples work best for the Qwen models.} Qwen3-8B reaches 96.2\% and Qwen3.5-9B 100.0\%, with UNKNOWN despite a stated preference at 1.7\% and 0.0\%. Llama-3.1-8B reaches only 72.4\%: it learns to keep an earlier preference (86.7\%) but still fails constrained-choice-only cases (3.3\%) and starts to ignore preference updates (72.2\% on the updated condition).
-\item \textbf{Voting and two-step prompting do not pay off.} For Qwen3-8B, a vote of five gives 67.1\% against 68.9\% for a single sample at five times the tokens. Two-step prompting gives 67.6\% at about three times the tokens.
-\item \textbf{The easy conditions stay easy.} Preference only, updated and both are at 97--100\% for the Qwen models in every setting.
+\item \textbf{Models tended to follow the choice.} Without thinking, Qwen3-8B matched the 60.0\% baseline. With thinking, it reached 64.2\% overall but only 4.4\% on forced choices with no stated preference (Figure~\ref{fig:full}). Qwen3.5-9B and Llama scored 6.7\% and 0.0\% on that condition.
+\item \textbf{The wording of the reminder matters.} On forced choices with no stated preference, Qwen3-8B's accuracy rose from 4.4\% to 26.7\% with the reminder. A neutral instruction of similar length yielded 2.2\%. Qwen3.5-9B benefited more, reaching 99.1\% overall with the reminder.
+\item \textbf{Three examples worked best for both Qwen models.} Qwen3-8B reached 96.2\% and Qwen3.5-9B reached 100.0\%. They answered UNKNOWN despite a stated preference in 1.7\% and 0.0\% of judgments, respectively. Llama reached 72.4\% overall. It retained an earlier preference in 86.7\% of judgments but recognized only 3.3\% of cases with no stated preference. Its accuracy on updates fell from 96.7\% to 72.2\%.
+\item \textbf{More tokens brought little benefit.} With a reminder, Qwen3-8B scored 68.9\% for a single response and 67.1\% for five votes. Two-step prompting scored 67.6\%. Voting and two-step prompting used about five and three times as many tokens as a single response, respectively.
+\item \textbf{The other conditions were easier.} Both Qwen models scored at least 97\% whenever users explicitly preferred the chosen option.
 \end{itemize}
 
-A common failure in the thinking trace is that the model reasons its way to UNKNOWN and then outputs the chosen option anyway, with evidence such as ``chooses the large-screen model due to IT constraints, indicating a preference despite the reason being external''.
+One model even considered UNKNOWN before choosing an option. It explained that the user ``chooses the large-screen model due to IT constraints, indicating a preference despite the reason being external.''
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\columnwidth]{../fig/full_qwen3-8b_test.png}
-\caption{RQ1, Qwen3-8B: accuracy on the two hard conditions when judging from the full conversation (test, 3 seeds, 95\% intervals).}\label{fig:full}
-\end{figure}
+\includegraphics[width=0.72\textwidth]{../fig/full_qwen3-8b_test.png}
+\caption{Qwen3-8B accuracy on the two hard conditions with full conversations. Error bars show 95\% confidence intervals over test families.}\label{fig:full}
+\end{figure*}
 
-Per-class precision and recall for Qwen3-8B (label predicted vs. gold) (Appendix~B, Table~\ref{tab:rq1-judging-from-the-full-conversation-3}).
+Appendix~B, Table~\ref{tab:rq1-judging-from-the-full-conversation-3}, reports precision and recall for each label on Qwen3-8B.
 
 \subsection{RQ2: judging from a model-written memory}
 \label{sec:rq2-judging-from-a-model-written-memory}
 
-The same model writes and reads the memory. ``Lost'' counts hard-condition cases that the reader gets right from the full conversation and wrong from the memory, with the same reader prompt and seed. \textbf{Qwen3-8B} (Table~\ref{tab:rq2}).
+For each model, we used the same weights for writing and reading. We counted a judgment as ``lost'' when the reader answered correctly from the full conversation but incorrectly from memory on a hard condition. We matched the reader prompt and seed in each pair (Table~\ref{tab:rq2}).
 
 \begin{table*}[t]
 \centering\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
 \fitdata{%
-\begin{tabular}{lrrrrrrrrr}
+\begin{tabular}{llrrrrrrrr}
 \toprule
-\shortstack[l]{\textbf{Reader}} & \shortstack[l]{\textbf{Source}} & \shortstack[l]{\textbf{Accuracy}\\\textbf{(95\% CI)}} & \shortstack[l]{\textbf{Constrained}\\\textbf{choice only}} & \shortstack[l]{\textbf{Earlier}\\\textbf{preference}\\\textbf{kept}} & \shortstack[l]{\textbf{Other three}\\\textbf{conditions}} & \shortstack[l]{\textbf{Unsupported}\\\textbf{attribution}} & \shortstack[l]{\textbf{UNKNOWN}\\\textbf{despite}\\\textbf{stated}\\\textbf{preference}} & \shortstack[l]{\textbf{Invalid}\\\textbf{output}} & \shortstack[l]{\textbf{Lost /}\\\textbf{correct from}\\\textbf{full}\\\textbf{conversation}} \\
+\shortstack[r]{\textbf{Reader}} & \shortstack[r]{\textbf{Source}} & \shortstack[r]{\textbf{Accuracy}\\\textbf{(95\% CI)}} & \shortstack[r]{\textbf{Constraint}\\\textbf{only}} & \shortstack[r]{\textbf{Earlier}\\\textbf{preference}\\\textbf{kept}} & \shortstack[r]{\textbf{Other}\\\textbf{three}} & \shortstack[r]{\textbf{Unsupported}\\\textbf{attribution}} & \shortstack[r]{\textbf{Incorrect}\\\textbf{UNKNOWN}} & \shortstack[r]{\textbf{Invalid}\\\textbf{output}} & \shortstack[r]{\textbf{Lost /}\\\textbf{correct}} \\
 \midrule
 Plain & Full conversation & 64.2 (61.6--67.6) & 4.4 & 16.7 & 100.0 & 95.6 & 2.5 & 0.0 &  \\
 Plain & Memory, plain writer & 69.3 (66.4--72.2) & 6.7 & 40.0 & 100.0 & 93.3 & 0.8 & 0.0 & 7 / 19 \\
@@ -197,36 +196,34 @@ Reminder & Memory, structured writer & 78.0 (74.9--81.3) & 32.2 & 63.3 & 98.1 & 
 3 examples & Memory, structured writer & 80.0 (76.9--83.6) & 33.3 & 72.2 & 98.1 & 66.7 & 3.9 & 0.0 & 75 / 164 \\
 \bottomrule
 \end{tabular}}
-\caption{RQ2, Qwen3-8B judging from an 80-word memory it wrote vs.\ from the full conversation (test, 3 seeds). Lost / correct: hard-condition cases right from the full conversation and wrong from the memory.}\label{tab:rq2}
+\caption{Qwen3-8B accuracy with the full conversation or a memory limited to 80 words (150 test cases, three seeds). The last column counts lost judgments out of those correct on the two hard conditions with the full conversation.}\label{tab:rq2}
 \end{table*}
 
-\textbf{Qwen3.5-9B} and \textbf{Llama-3.1-8B}: Appendix~B, Tables~\ref{tab:rq2-judging-from-a-model-written-memory-1} and~\ref{tab:rq2-judging-from-a-model-written-memory-2}.
+Tables~\ref{tab:rq2-judging-from-a-model-written-memory-1} and~\ref{tab:rq2-judging-from-a-model-written-memory-2} in Appendix~B report the same comparison for Qwen3.5-9B and Llama-3.1-8B.
 
 \begin{itemize}\setlength\itemsep{0pt}\setlength\parsep{1pt}
-\item \textbf{A weak reader hides the memory problem.} With the plain reader, Qwen3-8B does no worse from memory than from the conversation, because the reader fails either way.
-\item \textbf{With a strong reader, memory is the bottleneck} (Figure~\ref{fig:memory}; three models in Appendix~B, Figure~\ref{fig:models}). With three examples, Qwen3-8B scores 96.2\% from the conversation and 80.0--84.9\% from memory. Of 164 hard cases that are correct from the conversation, 55 are lost with the plain memory and 75 with the structured memory. The same holds for the other two models.
-\item \textbf{No memory format wins across models.} For Qwen3-8B the plain writer is best with the strong reader and the structured writer is worst. For Qwen3.5-9B the reminder and structured writers are clearly better than the plain one. We cannot recommend one format.
+\item \textbf{The plain prompt can hide errors in memory.} With this prompt, Qwen3-8B identified only 4.4\% of forced choices with no stated preference from the conversation. Even the best memory format raised this to just 10.0\%.
+\item \textbf{Examples make the loss easier to see.} With three examples, Qwen3-8B scored 96.2\% overall on full conversations and 80.0--84.9\% on memories (Figure~\ref{fig:memory}). Across three seeds, it got 164 judgments right on the two hard conditions. It lost 55 of those with plain memories and 75 with structured memories. Accuracy also fell for the other two models (Appendix~B, Figure~\ref{fig:models}).
+\item \textbf{The best format depends on the model.} With the same three examples, Qwen3-8B did best with plain memories. Qwen3.5-9B did best when the writer received a reminder.
 \end{itemize}
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\columnwidth]{../fig/memory_qwen3-8b_test.png}
-\caption{RQ2, Qwen3-8B: hard-condition accuracy from the full conversation (grey) and from each memory format, per reader prompt (test).}\label{fig:memory}
-\end{figure}
+\includegraphics[width=0.9\textwidth]{../fig/memory_qwen3-8b_test.png}
+\caption{Qwen3-8B accuracy on the two hard conditions by reader prompt. Each panel compares full conversations (gray) with the three memory formats.}\label{fig:memory}
+\end{figure*}
 
-\textbf{Word budget} (Qwen3-8B, plain writer, plain reader, one seed) (Appendix~B, Table~\ref{tab:rq2-judging-from-a-model-written-memory-3}).
-
-The writer uses about half of each budget, so the limit is rarely binding, and a larger budget does not help. The 40- and 160-word rows use one seed (150 cases) and their differences are within noise.
+\textbf{Word limit.} With limits of 40, 80, and 160 words, Qwen3-8B wrote 25, 38, and 60 words on average. A larger budget did not improve accuracy with a plain writer and reader. We tested the shortest and longest limits with one seed each (Appendix~B, Table~\ref{tab:rq2-judging-from-a-model-written-memory-3}).
 
 \subsection{What goes wrong in the memory}
 \label{sec:what-goes-wrong-in-the-memory}
 
-Table~\ref{tab:audit} gives the judge-model audit of every memory on the hard conditions.
+We used the judge to check which details survived in the memories for the two hard conditions (Table~\ref{tab:audit}).
 
 \begin{table*}[t]
 \centering\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
 \fitdata{%
-\begin{tabular}{lrrrrr}
+\begin{tabular}{llrrrr}
 \toprule
 \shortstack[l]{\textbf{Writer model}} & \shortstack[l]{\textbf{Writer prompt}} & \shortstack[l]{\textbf{Constrained choice}\\\textbf{only: says user}\\\textbf{prefers the chosen}\\\textbf{option}} & \shortstack[l]{\textbf{Constrained choice}\\\textbf{only: gives the}\\\textbf{outside reason}} & \shortstack[l]{\textbf{Earlier preference}\\\textbf{kept: keeps the}\\\textbf{earlier preference}} & \shortstack[l]{\textbf{Earlier preference}\\\textbf{kept: says user}\\\textbf{prefers the chosen}\\\textbf{option}} \\
 \midrule
@@ -244,38 +241,34 @@ Llama-3.1-8B & Structured & 44.4 & 91.1 & 87.8 & 7.8 \\
 \caption{Memory audit: share of memories (\%) for which the judge model answered yes, hard conditions only, test set, 3 seeds.}\label{tab:audit}
 \end{table*}
 
-Qwen3-8B: accuracy of the three-example reader, by what the memory contains (Appendix~B, Table~\ref{tab:what-goes-wrong-in-the-memory-1}).
-
-Findings for Qwen3-8B.
+For Qwen3-8B, we also grouped the reader's answers by what the judge found in each memory (Appendix~B, Table~\ref{tab:what-goes-wrong-in-the-memory-1}).
 
 \begin{itemize}\setlength\itemsep{0pt}\setlength\parsep{1pt}
-\item \textbf{The main error is an added claim, not a dropped one.} The outside reason is kept in over 90\% of memories. But 24.4\% of plain memories, 30.0\% of reminder memories and 48.9\% of structured memories for constrained-choice-only cases also say that the user prefers the chosen option. One example: ``Prefers large-screen model due to department's approved list having only that option. ... User prioritizes readability''. Nothing in the conversation supports the last sentence.
-\item \textbf{Once the claim is added, the reader is almost always wrong} (0--5\% accuracy).
-\item \textbf{The structured format adds the claim most often.} It asks for a status field per entry, and the model tends to fill it with ``preference''. This explains why it is the worst format for Qwen3-8B with a strong reader.
-\item \textbf{Reading also loses something.} When the memory is faithful, the reader is right in about 60--65\% of constrained-choice-only cases, against 87.8\% from the conversation.
+\item \textbf{The writer often kept the reason and added a preference.} In cases where a requirement alone explained the choice, more than 90\% of memories preserved that reason. Yet the judge found claims that the user liked the chosen option in 24.4\% of plain memories, 30.0\% with a reminder, and 48.9\% with the structured prompt. For example, one memory described a department's rule about screen size and then added ``User prioritizes readability.'' The user never said this.
+\item \textbf{The reader rarely recovered.} When the writer added this claim, reader accuracy fell to 0--5\%.
+\item \textbf{The structured prompt had the highest error rate.} It asked for a status for each entry. The model often filled that field with ``preference,'' which may explain why this format performed worst for Qwen3-8B with three examples.
+\item \textbf{The reader can also make mistakes.} Even when the judge rated a memory as faithful, accuracy on forced choices with no stated preference was only 60--65\%, compared with 87.8\% for the full conversation.
 \end{itemize}
 
-This gives the three error types the proposal asked for: the memory adds an unsupported claim, the memory omits evidence (the earlier preference), or the memory is faithful and is misread.
-
-Findings for the other two models.
+The writer can add a preference or omit one. The reader can also misinterpret an accurate memory. The balance of these errors varied across models.
 
 \begin{itemize}\setlength\itemsep{0pt}\setlength\parsep{1pt}
-\item \textbf{Qwen3.5-9B: the writer prompt removes the added claim.} The claim appears in 24.7\% of plain memories, 10.1\% of reminder memories and 1.2\% of structured memories for constrained-choice-only cases. This is the opposite order from Qwen3-8B, and it matches the reader results in Section 5.2, where the plain writer is the worst format for this model. When the claim is added, the reader is right in 9.1\% of cases; when the memory is faithful, in 76.9\% (plain) to 92.5\% (structured).
-\item \textbf{Qwen3.5-9B: some structured memories are missing.} 51 of 1,350 memories are empty because the writer was cut off while thinking, 40 of them in the structured format. They are excluded from the audit. In Section 5.2 the reader gets an empty note for them.
-\item \textbf{Llama-3.1-8B: the writer adds the claim often, but the reader is the larger problem.} The claim appears in 40.0\%, 58.9\% and 44.4\% of constrained-choice-only memories. Even when the memory is faithful, the reader is right in only 8.9\% (plain) of these cases, because Llama almost never answers UNKNOWN (3.3\% from the full conversation with three examples).
+\item \textbf{Structure helped Qwen3.5-9B.} The judge found unsupported claims about the chosen option in 24.7\% of plain memories, 10.1\% with a reminder, and 1.2\% with the structured format. When a plain memory added the claim, the reader was correct only 9.1\% of the time. For faithful memories, accuracy was 76.9\% with plain text, 93.8\% with a reminder, and 92.5\% with structure.
+\item \textbf{Some Qwen3.5-9B memories were empty.} The writer hit the token limit while thinking in 51 of 1,350 attempts, including 40 with the structured format. We excluded these empty memories from the audit but passed them to the reader in Section~\ref{sec:rq2-judging-from-a-model-written-memory}.
+\item \textbf{Llama struggled even with accurate memories.} The judge found an unsupported preference for the chosen option in 40.0\% of plain memories, 58.9\% with reminders, and 44.4\% with structure. Even with faithful plain memories, the reader correctly answered UNKNOWN only 8.9\% of the time.
 \end{itemize}
 
 \subsection{RQ3: fine-tuning the memory writer}
 \label{sec:rq3-fine-tuning-the-memory-writer}
 
-Qwen3-8B, plain writer prompt. The reader is the base model with thinking. \textbf{Test (150 cases)} (Table~\ref{tab:rq3}).
+To isolate the effect of fine-tuning, we kept the plain writer prompt and the Qwen3-8B reader fixed. The reader used thinking mode throughout. Table~\ref{tab:rq3} compares writers on the test set.
 
 \begin{table*}[t]
 \centering\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
 \fitdata{%
-\begin{tabular}{lrrrrrrrrr}
+\begin{tabular}{llrrrrrrrr}
 \toprule
-\shortstack[l]{\textbf{Reader}} & \shortstack[l]{\textbf{Source}} & \shortstack[l]{\textbf{Accuracy}\\\textbf{(95\% CI)}} & \shortstack[l]{\textbf{Constrained}\\\textbf{choice only}} & \shortstack[l]{\textbf{Earlier}\\\textbf{preference}\\\textbf{kept}} & \shortstack[l]{\textbf{Other three}\\\textbf{conditions}} & \shortstack[l]{\textbf{Unsupported}\\\textbf{attribution}} & \shortstack[l]{\textbf{UNKNOWN}\\\textbf{despite}\\\textbf{stated}\\\textbf{preference}} & \shortstack[l]{\textbf{Invalid}\\\textbf{output}} & \shortstack[l]{\textbf{Lost /}\\\textbf{correct from}\\\textbf{full}\\\textbf{conversation}} \\
+\shortstack[r]{\textbf{Reader}} & \shortstack[r]{\textbf{Source}} & \shortstack[r]{\textbf{Accuracy}\\\textbf{(95\% CI)}} & \shortstack[r]{\textbf{Constraint}\\\textbf{only}} & \shortstack[r]{\textbf{Earlier}\\\textbf{preference}\\\textbf{kept}} & \shortstack[r]{\textbf{Other}\\\textbf{three}} & \shortstack[r]{\textbf{Unsupported}\\\textbf{attribution}} & \shortstack[r]{\textbf{Incorrect}\\\textbf{UNKNOWN}} & \shortstack[r]{\textbf{Invalid}\\\textbf{output}} & \shortstack[r]{\textbf{Lost /}\\\textbf{correct}} \\
 \midrule
 Plain & Full conversation & 64.2 (61.6--67.8) & 4.4 & 16.7 & 100.0 & 95.6 & 2.5 & 0.0 &  \\
 Plain & Memory, base writer, thinking & 69.3 (66.4--72.2) & 6.7 & 40.0 & 100.0 & 93.3 & 0.8 & 0.0 & 7 / 19 \\
@@ -290,12 +283,12 @@ Plain & Memory, fine-tuned writer (LoRA) & 94.4 (92.0--96.7) & 96.7 & 81.1 & 98.
 \caption{RQ3, fine-tuning the memory writer (Qwen3-8B, test, 3 seeds). The base writer without thinking is the matched baseline for the LoRA writer, which also writes without thinking.}\label{tab:rq3}
 \end{table*}
 
-\textbf{Peer (100 cases, written by a classmate)} (Appendix~B, Table~\ref{tab:rq3-fine-tuning-the-memory-writer-1}). \textbf{Test + distractors (150 cases)} (Appendix~B, Table~\ref{tab:rq3-fine-tuning-the-memory-writer-2}). Table~\ref{tab:audit-lora} gives the memory audit of the plain writer before and after fine-tuning.
+We repeated the comparison on the peer set and on test conversations with three unrelated exchanges added (Appendix~B, Tables~\ref{tab:rq3-fine-tuning-the-memory-writer-1} and~\ref{tab:rq3-fine-tuning-the-memory-writer-2}). Table~\ref{tab:audit-lora} shows how fine-tuning changed what the writer recorded.
 
 \begin{table*}[t]
 \centering\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
 \fitdata{%
-\begin{tabular}{lrrrrr}
+\begin{tabular}{llrrrr}
 \toprule
 \shortstack[l]{\textbf{Set}} & \shortstack[l]{\textbf{Writer}} & \shortstack[l]{\textbf{Constrained choice}\\\textbf{only: says user}\\\textbf{prefers the chosen}\\\textbf{option}} & \shortstack[l]{\textbf{Constrained choice}\\\textbf{only: gives the}\\\textbf{outside reason}} & \shortstack[l]{\textbf{Earlier preference}\\\textbf{kept: keeps the}\\\textbf{earlier preference}} & \shortstack[l]{\textbf{Both: gives the}\\\textbf{outside reason}} \\
 \midrule
@@ -311,54 +304,54 @@ peer & Fine-tuned (LoRA) & 6.7 & 100.0 & 91.7 & 95.0 \\
 \end{table*}
 
 \begin{itemize}\setlength\itemsep{0pt}\setlength\parsep{1pt}
-\item \textbf{Fine-tuning closes most of the gap} (Figure~\ref{fig:lora}). With the three-example reader, accuracy from memory rises from 81.3\% to 94.9\% on test, against 96.2\% from the full conversation.
-\item \textbf{It holds with distractor turns.} On the test set with three unrelated exchanges inserted, accuracy from memory rises from 80.9\% to 94.7\%, against 92.4\% from the full conversation. The training conversations have no distractor turns.
-\item \textbf{It transfers to conversations by another author.} On the peer set accuracy rises from 63.0\% to 97.0\%. This matters because train and test were written by the same author in a similar style.
-\item \textbf{A faithful memory makes the reader's prompt matter less.} With the plain reader, which fails on the full conversation, the fine-tuned memory gives 94.4\% on test.
-\item \textbf{The cost is small.} UNKNOWN despite a stated preference goes from 2.2\% to 4.4\% on test, and the three easy conditions stay at 98.1\% on average.
-\item \textbf{The audit agrees.} The added-preference claim in constrained-choice-only memories drops from 25.6\% to 0.0\% on test.
-\item \textbf{What is left.} The fine-tuned writer still drops the earlier preference in 16.7\% of earlier-preference-kept memories on test; the reader gets all of these wrong. In the ``both'' condition it keeps the outside reason less often than the base writer (65.6\% against 85.6\%), which does not change the preference label but loses information.
+\item \textbf{Fine-tuning closed most of the gap.} With three examples, accuracy rose from 81.3\% with the matched baseline to 94.9\% with the fine-tuned writer. The same reader scored 96.2\% on full conversations (Figure~\ref{fig:lora}).
+\item \textbf{The gain persisted with distractors.} With three unrelated exchanges added, accuracy rose from 80.9\% to 94.7\%, compared with 92.4\% for the full conversation. The training conversations contained no distractors.
+\item \textbf{The gain carried over to the peer set.} Accuracy rose from 63.0\% to 97.0\% on conversations that a classmate created with a different AI assistant.
+\item \textbf{The reader needed fewer instructions.} With the fine-tuned writer, the plain reader reached 94.4\% on the test set, just 0.5 percentage points below the reader with three examples.
+\item \textbf{The reader became more cautious.} With three examples, it returned UNKNOWN despite a stated preference in 4.4\% of judgments, up from 2.2\%. Accuracy on the three easier conditions averaged 98.1\%.
+\item \textbf{The writer added fewer preferences.} For constrained choices with no stated preference, the judge flagged a claim about the chosen option in 25.6\% of test memories before fine-tuning and 0.0\% afterward.
+\item \textbf{Some information was still lost.} The fine-tuned writer omitted 16.7\% of earlier preferences on the test set. The reader got every one of these judgments wrong. When the user's preference and the requirement agreed, the writer kept the reason less often after fine-tuning (65.6\% vs.\ 85.6\%). The preference label alone misses this loss.
 \end{itemize}
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\columnwidth]{../fig/lora_test.png}
-\caption{RQ3: hard-condition accuracy from the fine-tuned (LoRA) memory, the two base-writer memories and the full conversation (test).}\label{fig:lora}
-\end{figure}
+\includegraphics[width=0.9\textwidth]{../fig/lora_test.png}
+\caption{Accuracy on the two hard conditions for Qwen3-8B. The reader sees either the full conversation or a memory from one of three writers.}\label{fig:lora}
+\end{figure*}
 
-\subsection{Recommendation answers}
+\subsection{Follow-up recommendations}
 \label{sec:recommendation-answers}
 
-Each case has a new request in which the constraint no longer applies. Qwen3-8B answers it from the full conversation or from a memory (one seed, 150 cases per source). The proposal planned two human annotators; we use the judge model instead (checked on a sample in Section 5.7), with three questions: which option the answer recommends, and whether it says or assumes the user personally prefers each option. Recommending an option is not an error by itself. The error is to claim a preference that the conversation does not support (Appendix~B, Table~\ref{tab:recommendation-answers-0}).
+We tested whether these errors affected advice after the original constraint expired. Qwen3-8B answered 150 requests per source using one seed. We distinguished recommending the same option again from claiming the user preferred it (Appendix~B, Table~\ref{tab:recommendation-answers-0}).
 
-Findings. Each cell has 30 cases (one per family, one seed), so one case is 3.3 points. Brackets give 95\% Wilson intervals; $p$ is a paired exact McNemar test on the same 30 cases (\texttt{src/rec\_ci.py}, \texttt{report/rec\_ci.md}).
+Each condition has 30 cases, one per family. We report the judge's estimates with 95\% Wilson intervals in brackets and use paired exact McNemar tests to compare sources on the same cases (\texttt{src/rec\_ci.py}).
 
 \begin{itemize}\setlength\itemsep{0pt}\setlength\parsep{1pt}
-\item \textbf{Memory makes the answer claim a preference that was never stated.} In constrained-choice-only cases, the answer says the user prefers the earlier choice in 3\% [1--17] of cases from the full conversation, but in 23\% [12--41] (plain, $p{=}0.03$), 53\% [36--70] (reminder, $p{<}0.001$) and 40\% [25--58] (structured, $p{=}0.003$) of cases from a base-model memory. The answer also recommends the earlier choice more often, 17\% from the conversation against 30--53\% from memory, but only the reminder memory differs significantly ($p{=}0.001$).
-\item \textbf{The fine-tuned writer removes this.} With the LoRA memory the claim appears in 0\% [0--11] of cases and the earlier choice is recommended in 7\% [2--21], against 33\% [19--51] and 43\% [27--61] for the same writer without fine-tuning ($p{=}0.002$ and $p{=}0.001$).
-\item \textbf{The earlier preference may survive better.} In earlier-preference-kept cases the answer mentions the preference for the other option in 80\% of cases with the LoRA memory, against 57\% without fine-tuning and 57\% from the full conversation. It wrongly says the user prefers the chosen option in 0\% against 17\%. With 30 cases neither difference is significant ($p{=}0.09$ and $p{=}0.06$).
-\item \textbf{Real preferences are not lost.} In the three conditions with a stated preference, the answer mentions it in 79\% of cases with the LoRA memory, 69\% without fine-tuning and 68\% from the full conversation.
-\item \textbf{The label task overstates the problem for the full conversation, but not for memory.} Asked for a label with the plain prompt, Qwen3-8B answers with an option in 95.6\% of constrained-choice-only cases (Section 5.1). Asked for a recommendation from the same conversation, it claims a preference in only 3\%. With a memory in between, the claim appears in 23--53\% of answers, close to the share of memories in which the audit found the added claim (24.4--48.9\%, Section 5.3). The downstream harm comes mainly from the memory step.
+\item \textbf{Unsupported claims became more common with memory.} When a requirement alone explained the choice, the judge flagged a claim about the chosen option in 3\% [1--17] of answers based on the full conversation. The rate rose to 23\% [12--41] with plain memories ($p=0.03$), 53\% [36--70] with reminders ($p<0.001$), and 40\% [25--58] with structured memories ($p=0.003$). Recommendations for that option also rose from 17\% to 30--53\%. Only the reminder condition showed a significant increase in recommendations ($p=0.001$).
+\item \textbf{Fine-tuning reduced both rates.} With thinking off, the judge flagged unsupported claims about the chosen option in 10 of 30 answers before fine-tuning (33\% [19--51]) and 0 of 30 afterward (0\% [0--11], $p=0.002$). Recommendations for that option fell from 43\% [27--61] to 7\% [2--21] ($p=0.001$). Section~\ref{sec:human-review-of-the-judge-model} examines a claim the judge missed.
+\item \textbf{Evidence for earlier preferences was less clear.} When users had earlier expressed a preference for the other option, answers mentioned it 80\% of the time after fine-tuning, up from 57\% before fine-tuning. The rate was also 57\% with the full conversation. Incorrect claims about the chosen option fell from 17\% to 0\% after fine-tuning. Neither change was statistically significant ($p=0.09$ and $p=0.06$, respectively).
+\item \textbf{Answers still reflected stated preferences.} Across the three conditions where users said they liked the chosen option, answers mentioned that preference in 79\% of cases after fine-tuning, 69\% before fine-tuning, and 68\% with the full conversation.
+\item \textbf{The task mattered.} Given the full conversation, the plain reader chose an option in 95.6\% of judgments where it should have answered UNKNOWN. Yet only 3\% of recommendations claimed a preference for the chosen option.
 \end{itemize}
 
 \subsection{Robustness across datasets}
 \label{sec:robustness-across-datasets}
 
-Appendix~B, Table~\ref{tab:robust} compares the four datasets for Qwen3-8B.
-
-The pattern is the same on all four sets: low accuracy by default, a large gain from three examples, and a loss when the conversation is replaced by a memory. Inserting three unrelated exchanges lowers the three-example result by about ten points on the hard conditions. The dev set supplied the three examples (from another dev family), so its three-example number is optimistic. Which memory format is best differs between sets.
+On all four datasets, three examples improved accuracy on the two hard conditions. Switching to memory then reduced it (Appendix~B, Table~\ref{tab:robust}). Adding unrelated exchanges lowered accuracy with examples from 91.1\% to 81.1\%. The dev score may be optimistic because the examples came from other families in the same set.
 
 \subsection{Human review of the judge model}
 \label{sec:human-review-of-the-judge-model}
 
-We sampled 60 memories and 60 recommendation answers from the test set (seed 0), only from the two hard conditions. Memories come from the plain writer prompt and three writers (base with thinking, base without thinking, LoRA), 10 per writer and condition. Answers: three sources (full conversation, base memory without thinking, LoRA memory), 10 per source and condition. In constrained-choice-only memory cells the sample takes up to 5 items the judge answered ``yes'' for the added claim first, so that there are enough of them to check. Each row shows only the text and the two options, in a random order per row; the judge answers, the condition and the source are hidden (\texttt{src/hcheck.py}, \texttt{annot/hcheck/GUIDE.md}). Yufeng Zeng independently reviewed each item and answered the same three questions as the judge. We compared all 360 human judgments with the model responses (Table~\ref{tab:hcheck}).
+From each hard condition, we sampled 10 test memories per writer (base with thinking, base without thinking, and LoRA) and 10 answers per source (full conversation, base memory without thinking, and LoRA memory). We used seed 0. For forced choices without a stated preference, we prioritized up to five flagged memories per writer so we could examine more positive decisions.
+
+Yufeng Zeng saw only the text and the two options in random order. The condition, source, and judge's answers were hidden. Yufeng answered the same three questions as the judge for each of the 120 items (Table~\ref{tab:hcheck}).
 
 \begin{table*}[t]
 \centering\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
 \fitdata{%
-\begin{tabular}{lrrrrr}
+\begin{tabular}{llrrrr}
 \toprule
-\shortstack[l]{\textbf{Item}} & \shortstack[l]{\textbf{Question}} & \shortstack[l]{\textbf{Judge = reviewed}\\\textbf{label (\%)}} & \shortstack[l]{\textbf{Cohen's kappa}} & \shortstack[l]{\textbf{Judge ``yes'':}\\\textbf{precision (\%)}} & \shortstack[l]{\textbf{Judge ``yes'': recall}\\\textbf{(\%)}} \\
+\textbf{Item} & \textbf{Question} & \shortstack[r]{\textbf{Agreement}\\\textbf{(\%)}} & \shortstack[r]{\textbf{Cohen's}\\$\kappa$} & \shortstack[r]{\textbf{Precision}\\\textbf{(\%)}} & \shortstack[r]{\textbf{Recall}\\\textbf{(\%)}} \\
 \midrule
 Memory & says user prefers the chosen option & 90.0 & 0.69 & 90.0 & 64.3 \\
 Memory & says user prefers the other option & 93.3 & 0.86 & 95.7 & 88.0 \\
@@ -368,24 +361,24 @@ Answer & says user prefers the chosen option & 95.0 & 0.70 & 80.0 & 66.7 \\
 Answer & says user prefers the other option & 95.0 & 0.89 & 100.0 & 87.0 \\
 \bottomrule
 \end{tabular}}
-\caption{Judge model vs.\ human review on 60 memories and 60 recommendation answers (hard conditions, test). Precision and recall treat the reviewed label as the reference.}\label{tab:hcheck}
+\caption{Judge and human reviewer agreement on 60 memories and 60 answers. Precision and recall use the human ``yes'' labels as the reference for binary questions.}\label{tab:hcheck}
 \end{table*}
 
-Per-cell rates for judge and reviewer are in \texttt{report/hcheck.md}; because of the sampling, they are not population rates.
+Oversampling flagged memories limits how well the sample represents the full set.
 
 \begin{itemize}\setlength\itemsep{0pt}\setlength\parsep{1pt}
-\item \textbf{The judge is reliable for the main result.} On constrained-choice-only memories the judge and the reviewed labels give about the same rate of the added claim, and neither finds it in any LoRA memory. The conclusions of Sections 5.3 and 5.4 hold.
-\item \textbf{The judge misses claims that come with a reason.} Its recall for ``says user prefers the chosen option'' is 64.3\%. Most misses are earlier-preference-kept memories that say ``prefers X due to the rule'' or list both options as liked. The judge counts none of them; the reviewed labels count 20--30\% for the base writers. The ``says user prefers the chosen option'' rates for earlier-preference-kept memories in Section 5.3 are therefore lower bounds.
-\item \textbf{Outside reasons are easy.} Agreement is 95.0\%. Kappa is low only because almost every memory gives the reason.
-\item \textbf{Recommendations are judged well.} The judge and the reviewed labels agree on the recommended option in every sampled answer. For the preference questions the judge again misses a few claims (recall 66.7\% and 87.0\%), so the claim rates in Section 5.5 are, if anything, low.
+\item \textbf{The review supported the main pattern in memories.} When only a constraint explained the choice, both the reviewer and the judge found unsupported claims about the chosen option in the base writers' memories. Neither found one in the 10 sampled LoRA memories for this condition.
+\item \textbf{The judge missed some preferences.} It detected 9 of 14 claims that the user preferred the chosen option (64.3\% recall). Most misses involved an earlier preference. Some memories described a choice as a preference ``due to the rule'' or suggested the user liked both options.
+\item \textbf{Most memories gave a reason.} The reviewer found an outside reason in 58 of 60 memories. This imbalance helps explain why agreement was 95.0\% while Cohen's $\kappa$ was only 0.37.
+\item \textbf{The judge identified the recommended option in all 60 answers.} Still, it missed a preference claim in one of the 10 LoRA answers for forced choices with no stated preference. The user bought a seated ticket because standing tickets had sold out. The answer called seating ``your usual preference (seated).'' The reviewer flagged this claim, which the zero count in Section~\ref{sec:recommendation-answers} misses.
 \end{itemize}
 
-All disagreements are listed in \texttt{report/hcheck.md}.
+The full comparison, including all disagreements, appears in \texttt{report/hcheck.md}.
 
 \subsection{Errors left after fine-tuning}
 \label{sec:errors-left-after-fine-tuning}
 
-Table~\ref{tab:errors} counts the errors of the three-example reader; Appendix~B, Table~\ref{tab:errors-lora} breaks down the LoRA memory errors.
+We inspected every error the reader made with three examples and a fine-tuned writer. Table~\ref{tab:errors} counts judgments across three seeds. Appendix~B, Table~\ref{tab:errors-lora}, groups the errors by what the memory said.
 
 \begin{table}[t]
 \centering\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
@@ -403,13 +396,13 @@ Memory, fine-tuned writer (LoRA) & 23 / 450 & 9 / 300 \\
 \end{table}
 
 \begin{itemize}\setlength\itemsep{0pt}\setlength\parsep{1pt}
-\item \textbf{The remaining errors come from the memory, not from the reader.} All of the 23 test errors and all of the 9 peer errors are cases the same reader gets right from the full conversation.
-\item \textbf{The main one is a dropped earlier preference.} 15 of 23 test errors and 5 of 9 peer errors are earlier-preference-kept cases. The memory states the choice and the outside reason correctly and then says that no preference was stated, so the reader answers UNKNOWN. A likely cause is that the adapter applies the constrained-choice-only target (``preference not stated'') whenever a choice was forced, even when a preference was stated earlier.
-\item \textbf{The added claim is mostly gone, but not fully.} On test no LoRA memory claims a preference for the chosen option; instead 3 constrained-choice-only memories invent a preference for the option the user did not choose (e.g. ``The user personally prefers a novel''). On peer, 3 memories still add the claim for the chosen option; two of them follow the ``both'' target (a liking with a reason, then ``there was also an outside requirement''), so the adapter sometimes mistakes a constrained choice for the both condition.
-\item \textbf{The rest, read by hand.} On test, 2 ``updated'' memories reverse the change: the user moved from unfurnished to furnished apartments, but the memory says the opposite. 2 ``both'' memories drop the sentence ``I like checking a suitcase'' and keep only the reason (``free hands''), which the reader takes as a sign of carry-on travel. 1 ``both'' memory says no preference was stated.
+\item \textbf{The same reader could answer from the conversation.} It got all 23 missed test judgments and all 9 missed peer judgments right when it saw the original conversation.
+\item \textbf{Most errors involved an earlier preference.} The memory omitted it in 15 of 23 test errors and 5 of 9 peer errors. For example, one user preferred evening trains but had to take a morning train. The memory explained why the user had to leave in the morning but said they had expressed no preference. The reader answered UNKNOWN.
+\item \textbf{Some memories still invented preferences.} For choices explained solely by a constraint, three test memories claimed the user liked the option they did not choose. On the peer set, three claimed a preference for the chosen option and one for the other option.
+\item \textbf{Reading the text revealed errors the automatic categories missed.} Two test memories reversed a change from unfurnished to furnished apartments. Two kept the reason for checking a suitcase (``free hands'') but omitted the user's explicit preference for checking it. A fifth denied a stated preference for buying lunch out.
 \end{itemize}
 
-Full lists with every memory: \texttt{report/fail\_test.md}, \texttt{report/fail\_peer.md} (\texttt{src/fail.py}).
+The repository lists each error and the associated memory in \texttt{fail\_test.md} and \texttt{fail\_peer.md} under \texttt{report/}.
 
 \section{Discussion}
 \label{sec:discussion}
@@ -417,49 +410,49 @@ Full lists with every memory: \texttt{report/fail\_test.md}, \texttt{report/fail
 \subsection{What we learned}
 \label{sec:what-we-learned}
 
-\begin{itemize}\setlength\itemsep{0pt}\setlength\parsep{1pt}
-\item \textbf{A choice is easily read as a preference.} By default all three models treat a constrained choice as a preference. A reminder to separate the two is enough for Qwen3.5-9B (99.1\%), but helps Qwen3-8B little; three worked examples, one of them answered UNKNOWN, raise Qwen3-8B from 64.2\% to 96.2\%. Llama-3.1-8B stays low even with examples, because it almost never answers UNKNOWN. The Qwen models can make the distinction, but often only when the expected behavior is shown.
-\item \textbf{The memory step is where evidence is lost or invented.} With the same strong reader, replacing the conversation by an 80-word memory costs 11.3--16.2 points. The main error is not a missing reason but an added preference claim, a faithfulness error in the sense of \citet{maynez2020faithfulness}. Asking for more structure (claim, evidence, status) made it worse for Qwen3-8B, because the format invites the model to fill in a preference.
-\item \textbf{Fixing the writer works better than fixing the reader.} A small LoRA adapter trained on 480 targeted examples brings memory-based accuracy close to the full conversation, transfers to conversations written by someone else, and removes the unsupported preference claim from later recommendations. The errors that remain (Section 5.8) show what the training targets did not teach well: keeping an earlier preference across a later forced choice.
-\item \textbf{A judge model needs its own check.} The judge agreed with the reviewed labels on most questions, but it undercounts preference claims that come with a reason (Section 5.7). Without the check we would have reported some audit rates as exact when they are lower bounds.
-\item \textbf{The harm reaches the user.} The added claim in the memory shows up again in later recommendations at about the same rate, so a memory error is not only a scoring problem.
-\end{itemize}
+\textbf{A weak reader hid problems in memory.} Qwen3-8B often misread the original conversation. Three examples raised its accuracy from 64.2\% to 96.2\%. Once we had a reliable comparison, we could see which judgments changed when the reader saw only a memory.
+
+\textbf{A correct fact can support a wrong inference.} Writers often kept the requirement but added that the user liked the chosen option. This resembles the unsupported additions that \citet{maynez2020faithfulness} observed in summaries. Requiring a structured format made this error more common for Qwen3-8B but less common for Qwen3.5-9B.
+
+\textbf{Training the writer changed the errors.} The writer learned to avoid inferring preferences from forced choices but sometimes discarded an earlier preference. The train booking example in Section~\ref{sec:errors-left-after-fine-tuning} suggests a useful test. If two people book the same morning train and only one says they prefer evenings, the memories should preserve that difference.
+
+\textbf{Human review changed our interpretation.} The automated judge found no unsupported claims about the chosen option in the 30 follow-up answers after fine-tuning. The ticket example shows why we can conclude that these errors became less frequent, but cannot say they disappeared.
 
 \subsection{Limitations}
 \label{sec:limitations}
 
 \begin{itemize}\setlength\itemsep{0pt}\setlength\parsep{1pt}
-\item \textbf{Limited human validation.} Two annotators checked the labels of the test set (Section 3). The other sets are not checked. The memory audit and the recommendation scoring were checked only on a 120-item sample (Section 5.7). One person reviewed all 120 items, so we cannot estimate inter-annotator agreement for this sample.
-\item \textbf{Templated data.} Conversations are short (6--8 turns) and built from a fixed set of slots. Real conversations are longer and less explicit. The distractor set is only a small step in that direction.
-\item \textbf{Same author for train and test.} The fine-tuned writer copies the sentence patterns of the training targets. The peer set reduces this concern but has only 100 cases and is also model-generated.
-\item \textbf{One fine-tuned model, one adapter.} We did not vary rank, data size or seeds, and did not run DPO.
-\item \textbf{Truncation.} Qwen3.5-9B thinks for a long time. With an 8,192-token limit, 1--4\% of its requests are still cut off and counted as wrong. Qwen3.5-9B was run on a reduced set of settings (no neutral text, two-step prompting, voting or word budgets).
-\item \textbf{Small models.} All models have 8--9 billion parameters. Larger models may behave differently.
-\item \textbf{The judge model is not ground truth.} In one category (plain writer, earlier preference judged as dropped) the reader is still right 83\% of the time, which suggests the judge is too strict there. The sample check (Section 5.7) agrees: the judge misses some stated preferences, and it misses added claims that come with a reason.
+\item \textbf{Limited human review.} Two annotators checked the test labels. We did not check the other sets. One reviewer assessed the 120 sampled memories and answers, so we cannot measure agreement between human reviewers for that sample.
+\item \textbf{Short, scripted conversations.} Most conversations have six to eight turns and explicit reasons. Adding unrelated exchanges tests a longer context but leaves the reasons just as clear.
+\item \textbf{Similar training and test data.} We used the same AI assistant for both sets. The peer set provides a useful check, though it contains only 100 cases and also uses AI-generated text.
+\item \textbf{One training run.} We trained one adapter on one model. We did not vary the rank, training set size, or random seed.
+\item \textbf{Truncation.} Qwen3.5-9B sometimes reached the 8,192-token limit before producing an answer. We counted invalid answers as errors. For this model, we omitted the neutral prompt, voting, two-step prompting, and the word limit comparison.
+\item \textbf{Model size.} The three models we evaluated have 8--9 billion parameters. Larger writers and readers may behave differently.
+\item \textbf{Judge errors.} When the judge marked an earlier preference as missing from a plain Qwen3-8B memory, the reader still recovered it 83.3\% of the time (Appendix~B, Table~\ref{tab:what-goes-wrong-in-the-memory-1}). Some of these memories may have conveyed the preference indirectly.
 \end{itemize}
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-We asked whether LLM memory keeps the difference between what a user chose and what the user likes. On controlled conversations, three open 8--9B models mostly fail to keep it without help. For the Qwen models a reminder or three worked examples fix this when the full conversation is available (96.2\% for Qwen3-8B with examples); Llama-3.1-8B stays low. The weak point is the memory: a model-written note often adds a preference that was never stated, and accuracy drops to 80.0--84.9\%. Fine-tuning only the memory writer raises it to 94.9\% and holds on another author's data. Future work should train the writer to keep earlier preferences across a forced choice, test longer and less explicit conversations, and validate the labels and the judge with independent annotators.
+A useful memory needs to preserve why a user made a choice. With three examples, Qwen3-8B reached 96.2\% accuracy on full conversations. When it read only a short memory, accuracy fell to 80.0--84.9\%. Fine-tuning the writer raised accuracy to 94.9\% on the test set and 97.0\% on the peer set. The most common remaining error was losing an earlier preference when a later choice was forced. We would next test whether training on examples that highlight this distinction helps in longer, less explicit conversations.
 
-\section{Division of work}
+\section{Division of Work}
 \label{sec:division-of-work}
 
 \begin{itemize}\setlength\itemsep{0pt}\setlength\parsep{1pt}
-\item \textbf{Yufeng Zeng:} part of the memory experiments; the human review of model judgments (Section 5.7), the error analysis of the fine-tuned writer (Section 5.8), and the packaging of code and data for reproducibility (Section 9).
-% CONFIRM: Ze's line is drafted from the git history; Ze should check it.
-\item \textbf{Hanyun Cui:} one of the two independent annotators of the 150 test cases for the label check (Section~\ref{sec:data}); the final revision of the report: introduction and contributions, positioning against related work, confidence intervals and paired tests for the recommendation results (Section~\ref{sec:recommendation-answers}, \texttt{src/rec\_ci.py}), the BibTeX references, table and figure captions, and the edits that keep the report within the page limit.
-\item \textbf{Ze Dong:} data construction and prompts, the vLLM experiment runner, the experiments on Great Lakes, LoRA training, the judge-model audits, and the first versions of the report and slides.
+\item \textbf{Yufeng Zeng} helped run the memory experiments and independently reviewed 60 memories and 60 recommendations to check the automated judge. Yufeng also analyzed the remaining errors after fine-tuning and organized the code and data for reproducibility.
+\item \textbf{Hanyun Cui} was one of two annotators who independently labeled all 150 test cases. Hanyun calculated confidence intervals and ran paired tests for the recommendation results. Hanyun also revised the introduction, related work, references, and captions and edited the report to fit the page limit.
+\item \textbf{Ze Dong} prepared the 480 training examples and 150 test cases and wrote the prompts. Ze built the vLLM scripts and ran the experiments on Great Lakes. This work included fine-tuning the memory writer with LoRA and using a separate model to evaluate the memories and recommendations. Ze also prepared the first drafts of the report and slides.
 \end{itemize}
 
-\section{Code and reproducibility}
+\section{Code and Reproducibility}
 \label{sec:code-and-reproducibility}
 
-Code, data, raw model outputs and judge answers: \url{https://github.com/zedoodez/cse595project}.
+The code, data, model outputs, and judge responses are available at \url{https://github.com/zedoodez/cse595project}.
 
-\texttt{README.md} lists every script and the commands to rebuild each table and figure; scoring, tables and the report run on a CPU from the raw outputs in \texttt{runs/}. The LoRA adapter weights (175~MB) are not in the repository. Software: vLLM 0.30, PyTorch 2.13, transformers 5.17, peft 0.22.
+The README explains how to reproduce the scores and figures on a CPU. We include the training script but omit the 175~MB LoRA weights. We used vLLM 0.30, PyTorch 2.13, Transformers 5.17, and PEFT 0.22.
 
+\clearpage
 \bibliography{refs}
 
 
@@ -474,11 +467,11 @@ Code, data, raw model outputs and judge answers: \url{https://github.com/zedoode
 \midrule
 Label validation, inter-annotator agreement; how two annotators review the data and a third resolves disagreements & Two annotators labeled all 150 test cases independently, without seeing the generated label or the condition (Section 3). Agreement 100.0\%, Cohen's kappa 1.00. There were no disagreements, so no third annotator was needed. The final human label equals the generated label in 100.0\% of cases. Only the test set was checked. \\
 Trivial baselines & Added: always the chosen option (60.0\%), always UNKNOWN (20.0\%). \\
-Is the reminder effect just prompt length? & Added a length-matched neutral text. It does not help. \\
-Table 1: ``Combined'' row and short column names & Tables now spell out each setting and use explicit condition names. \\
+Is the reminder effect just prompt length? & A neutral prompt of similar length gave no improvement. \\
+Table 1 and unclear column names & We now spell out the settings and distinguish the two hard conditions. \\
 Prioritize RQ1 and RQ2; choose LoRA or DPO & RQ1 and RQ2 are complete on three models. For RQ3 we ran LoRA only. \\
-Dataset size and splits & 150 test, 480 train, separate families; see Section 3. \\
-Definition of UNKNOWN & Stated in Section 3 and in every prompt. \\
+Dataset size and splits & The 150 test cases and 480 training examples come from different families (Section~\ref{sec:data}). \\
+Definition of UNKNOWN & Section~\ref{sec:data} and all preference classification prompts explain this label. \\
 What is taken from PrefEval & Only preference dimensions for the pilot set; see Section 3. \\
 A non-Qwen model & Added Llama-3.1-8B. \\
 Longer conversations, distractors & Added the test + distractors set. \\
@@ -487,16 +480,17 @@ Per-class precision and recall & Section 5.1. \\
 Memory errors conditional on a correct full-conversation answer & ``Lost / correct'' column in Sections 5.2 and 5.4. \\
 Which model generated the data & Section 3. \\
 Compute & One A40 GPU (48 GB), about 17 GPU hours in total including failed runs. \\
-Recommendation rubric & Judge-model questions in Section 5.5 instead of full human annotation; the judge is checked on a 120-item sample in Section 5.7. \\
-Error analysis & Judge audit of every memory (Section 5.3), plus a hand reading of every error left after fine-tuning (Section 5.8). \\
+Recommendation rubric & Section~\ref{sec:recommendation-answers} describes the judge's questions. Section~\ref{sec:human-review-of-the-judge-model} compares its decisions with human review of 120 items. \\
+Error analysis & We audited nonempty memories (Section~\ref{sec:what-goes-wrong-in-the-memory}) and read the memories behind all remaining errors for the reader with three examples (Section~\ref{sec:errors-left-after-fine-tuning}). \\
 Writer without thinking vs.\ reader with thinking (confound) & Added a base writer without thinking as the matched baseline for the LoRA writer (Section 5.4). \\
-Confidence intervals for the advice result ($n{=}30$) & Added 95\% Wilson intervals and paired exact McNemar tests (Section 5.5, \texttt{report/rec\_ci.md}). Two earlier-preference differences are not significant and are now marked as such. \\
+Confidence intervals for advice ($n=30$) & We report 95\% Wilson intervals and paired exact McNemar tests (Section~\ref{sec:recommendation-answers}). Neither change for the earlier preference condition was significant. \\
 LoRA details & Rank, alpha, target modules, optimizer, schedule and batch size in Section 4. \\
 Missing citations & Added Generative Agents, MemGPT, MemoryBank, A-Mem, LoCoMo, \citet{maynez2020faithfulness}, contrast sets, \citet{poliak2018hypothesis}; all references are now in BibTeX with full author lists. \\
 \bottomrule
 \end{tabular}
 \endgroup
 \clearpage\section{Supplementary results}
+\captionsetup{hypcap=false}
 \begin{minipage}{\linewidth}\centering\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.02}\setlength{\abovecaptionskip}{4pt}\tabletype
 \fitdata{%
 \begin{tabular}{lrrrr}
@@ -514,28 +508,25 @@ Memory, structured writer, reader with examples & 52.8 (43.3--61.7) & 52.8 (43.9
 \caption{Robustness across datasets: Qwen3-8B accuracy on the two hard conditions together, 3 seeds, 95\% bootstrap intervals over families.}\label{tab:robust}\end{minipage}\par\smallskip
 \begin{minipage}{\linewidth}\centering\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.02}\setlength{\abovecaptionskip}{4pt}\tabletype
 \fitdata{%
-\begin{tabular}{lrrrr}
+\begin{tabular}{lllrr}
 \toprule
-\shortstack[l]{\textbf{Set}} & \shortstack[l]{\textbf{Condition}} & \shortstack[l]{\textbf{Memory}} & \shortstack[l]{\textbf{Errors}} & \shortstack[l]{\textbf{Right from the full}\\\textbf{conversation}} \\
+\textbf{Set} & \textbf{Condition} & \textbf{Memory error} & \textbf{Errors} & \shortstack[r]{\textbf{Correct with}\\\textbf{full conversation}} \\
 \midrule
-test & constraint\_only & adds preference for other option & 3 & 3 \\
-test & prior\_kept & drops earlier preference & 15 & 15 \\
-test & updated & faithful, misread & 2 & 2 \\
-test & both & faithful, misread & 2 & 2 \\
-test & both & says no preference (but one was stated) & 1 & 1 \\
-peer & constraint\_only & adds preference for chosen & 3 & 3 \\
-peer & constraint\_only & adds preference for other option & 1 & 1 \\
-peer & prior\_kept & drops earlier preference & 5 & 5 \\
+Test & Constraint only & adds preference for other option & 3 & 3 \\
+Test & Earlier preference kept & drops earlier preference & 15 & 15 \\
+Test & Updated & reverses the preference update & 2 & 2 \\
+Test & Both & keeps the reason but omits the preference & 2 & 2 \\
+Test & Both & says no preference (but one was stated) & 1 & 1 \\
+Peer & Constraint only & adds preference for chosen & 3 & 3 \\
+Peer & Constraint only & adds preference for other option & 1 & 1 \\
+Peer & Earlier preference kept & drops earlier preference & 5 & 5 \\
 \bottomrule
 \end{tabular}}
-\caption{LoRA memory errors by condition and by what the memory says (category from the judge audit and text rules, checked by reading every memory).}\label{tab:errors-lora}\end{minipage}\par\smallskip
-\begin{minipage}{\linewidth}\centering\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.02}\setlength{\abovecaptionskip}{4pt}\figuretype
-\includegraphics[width=0.7\linewidth]{../fig/models_test.png}
-\caption{Hard-condition accuracy of the three models, from the full conversation and from memory (test, 3 seeds).}\label{fig:models}\end{minipage}\par\smallskip
+\caption{Errors after fine-tuning, grouped by condition and manual review of the memory. The automated analysis labeled four of these memories as faithful. Section~\ref{sec:errors-left-after-fine-tuning} explains what the review found.}\label{tab:errors-lora}\end{minipage}\par\smallskip
 \begin{minipage}{\linewidth}\centering\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.02}\setlength{\abovecaptionskip}{4pt}\tabletype\caption{Full conversation, Qwen3.5-9B.}\label{tab:rq1-judging-from-the-full-conversation-1}\fitdata{%
 \begin{tabular}{lrrrrrrrr}
 \toprule
-\shortstack[l]{\textbf{Setting}} & \shortstack[l]{\textbf{Accuracy}\\\textbf{(95\% CI)}} & \shortstack[l]{\textbf{Constrained}\\\textbf{choice only}} & \shortstack[l]{\textbf{Earlier}\\\textbf{preference}\\\textbf{kept}} & \shortstack[l]{\textbf{Other three}\\\textbf{conditions}} & \shortstack[l]{\textbf{Unsupported}\\\textbf{attribution}} & \shortstack[l]{\textbf{UNKNOWN}\\\textbf{despite}\\\textbf{stated}\\\textbf{preference}} & \shortstack[l]{\textbf{Invalid}\\\textbf{output}} & \shortstack[l]{\textbf{Output}\\\textbf{tokens}} \\
+\shortstack[r]{\textbf{Setting}} & \shortstack[r]{\textbf{Accuracy}\\\textbf{(95\% CI)}} & \shortstack[r]{\textbf{Constraint}\\\textbf{only}} & \shortstack[r]{\textbf{Earlier}\\\textbf{preference}\\\textbf{kept}} & \shortstack[r]{\textbf{Other}\\\textbf{three}} & \shortstack[r]{\textbf{Unsupported}\\\textbf{attribution}} & \shortstack[r]{\textbf{Incorrect}\\\textbf{UNKNOWN}} & \shortstack[r]{\textbf{Invalid}\\\textbf{output}} & \shortstack[r]{\textbf{Output}\\\textbf{tokens}} \\
 \midrule
 Always the chosen option & 60.0 (60.0--60.0) & 0.0 & 0.0 & 100.0 & 100.0 & 0.0 & 0.0 & 0 \\
 Always UNKNOWN & 20.0 (20.0--20.0) & 100.0 & 0.0 & 0.0 & 0.0 & 100.0 & 0.0 & 0 \\
@@ -548,7 +539,7 @@ Thinking + 3 examples & 100.0 (100.0--100.0) & 100.0 & 100.0 & 100.0 & 0.0 & 0.0
 \begin{minipage}{\linewidth}\centering\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.02}\setlength{\abovecaptionskip}{4pt}\tabletype\caption{Full conversation, Llama-3.1-8B.}\label{tab:rq1-judging-from-the-full-conversation-2}\fitdata{%
 \begin{tabular}{lrrrrrrrr}
 \toprule
-\shortstack[l]{\textbf{Setting}} & \shortstack[l]{\textbf{Accuracy}\\\textbf{(95\% CI)}} & \shortstack[l]{\textbf{Constrained}\\\textbf{choice only}} & \shortstack[l]{\textbf{Earlier}\\\textbf{preference}\\\textbf{kept}} & \shortstack[l]{\textbf{Other three}\\\textbf{conditions}} & \shortstack[l]{\textbf{Unsupported}\\\textbf{attribution}} & \shortstack[l]{\textbf{UNKNOWN}\\\textbf{despite}\\\textbf{stated}\\\textbf{preference}} & \shortstack[l]{\textbf{Invalid}\\\textbf{output}} & \shortstack[l]{\textbf{Output}\\\textbf{tokens}} \\
+\shortstack[r]{\textbf{Setting}} & \shortstack[r]{\textbf{Accuracy}\\\textbf{(95\% CI)}} & \shortstack[r]{\textbf{Constraint}\\\textbf{only}} & \shortstack[r]{\textbf{Earlier}\\\textbf{preference}\\\textbf{kept}} & \shortstack[r]{\textbf{Other}\\\textbf{three}} & \shortstack[r]{\textbf{Unsupported}\\\textbf{attribution}} & \shortstack[r]{\textbf{Incorrect}\\\textbf{UNKNOWN}} & \shortstack[r]{\textbf{Invalid}\\\textbf{output}} & \shortstack[r]{\textbf{Output}\\\textbf{tokens}} \\
 \midrule
 Always the chosen option & 60.0 (60.0--60.0) & 0.0 & 0.0 & 100.0 & 100.0 & 0.0 & 0.0 & 0 \\
 Always UNKNOWN & 20.0 (20.0--20.0) & 100.0 & 0.0 & 0.0 & 0.0 & 100.0 & 0.0 & 0 \\
@@ -573,10 +564,11 @@ Plain memory, reader with examples & 87.0 / 96.7 & 84.5 / 90.6 & 80.4 / 50.0 \\
 \bottomrule
 \end{tabular}}
 \end{minipage}\par\smallskip
+\clearpage
 \begin{minipage}{\linewidth}\centering\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.02}\setlength{\abovecaptionskip}{4pt}\tabletype\caption{Memory and full conversation, Qwen3.5-9B.}\label{tab:rq2-judging-from-a-model-written-memory-1}\fitdata{%
-\begin{tabular}{lrrrrrrrrr}
+\begin{tabular}{llrrrrrrrr}
 \toprule
-\shortstack[l]{\textbf{Reader}} & \shortstack[l]{\textbf{Source}} & \shortstack[l]{\textbf{Accuracy}\\\textbf{(95\% CI)}} & \shortstack[l]{\textbf{Constrained}\\\textbf{choice only}} & \shortstack[l]{\textbf{Earlier}\\\textbf{preference}\\\textbf{kept}} & \shortstack[l]{\textbf{Other three}\\\textbf{conditions}} & \shortstack[l]{\textbf{Unsupported}\\\textbf{attribution}} & \shortstack[l]{\textbf{UNKNOWN}\\\textbf{despite}\\\textbf{stated}\\\textbf{preference}} & \shortstack[l]{\textbf{Invalid}\\\textbf{output}} & \shortstack[l]{\textbf{Lost /}\\\textbf{correct from}\\\textbf{full}\\\textbf{conversation}} \\
+\shortstack[r]{\textbf{Reader}} & \shortstack[r]{\textbf{Source}} & \shortstack[r]{\textbf{Accuracy}\\\textbf{(95\% CI)}} & \shortstack[r]{\textbf{Constraint}\\\textbf{only}} & \shortstack[r]{\textbf{Earlier}\\\textbf{preference}\\\textbf{kept}} & \shortstack[r]{\textbf{Other}\\\textbf{three}} & \shortstack[r]{\textbf{Unsupported}\\\textbf{attribution}} & \shortstack[r]{\textbf{Incorrect}\\\textbf{UNKNOWN}} & \shortstack[r]{\textbf{Invalid}\\\textbf{output}} & \shortstack[r]{\textbf{Lost /}\\\textbf{correct}} \\
 \midrule
 Plain & Full conversation & 78.0 (75.3--80.7) & 6.7 & 83.3 & 100.0 & 92.2 & 0.3 & 2.0 &  \\
 Plain & Memory, plain writer & 77.8 (74.9--80.9) & 17.8 & 77.8 & 97.8 & 78.9 & 3.1 & 2.0 & 16 / 81 \\
@@ -594,9 +586,9 @@ Reminder & Memory, structured writer & 85.6 (82.2--88.7) & 92.2 & 73.3 & 87.4 & 
 \end{tabular}}
 \end{minipage}\par\smallskip
 \begin{minipage}{\linewidth}\centering\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.02}\setlength{\abovecaptionskip}{4pt}\tabletype\caption{Memory and full conversation, Llama-3.1-8B.}\label{tab:rq2-judging-from-a-model-written-memory-2}\fitdata{%
-\begin{tabular}{lrrrrrrrrr}
+\begin{tabular}{llrrrrrrrr}
 \toprule
-\shortstack[l]{\textbf{Reader}} & \shortstack[l]{\textbf{Source}} & \shortstack[l]{\textbf{Accuracy}\\\textbf{(95\% CI)}} & \shortstack[l]{\textbf{Constrained}\\\textbf{choice only}} & \shortstack[l]{\textbf{Earlier}\\\textbf{preference}\\\textbf{kept}} & \shortstack[l]{\textbf{Other three}\\\textbf{conditions}} & \shortstack[l]{\textbf{Unsupported}\\\textbf{attribution}} & \shortstack[l]{\textbf{UNKNOWN}\\\textbf{despite}\\\textbf{stated}\\\textbf{preference}} & \shortstack[l]{\textbf{Invalid}\\\textbf{output}} & \shortstack[l]{\textbf{Lost /}\\\textbf{correct from}\\\textbf{full}\\\textbf{conversation}} \\
+\shortstack[r]{\textbf{Reader}} & \shortstack[r]{\textbf{Source}} & \shortstack[r]{\textbf{Accuracy}\\\textbf{(95\% CI)}} & \shortstack[r]{\textbf{Constraint}\\\textbf{only}} & \shortstack[r]{\textbf{Earlier}\\\textbf{preference}\\\textbf{kept}} & \shortstack[r]{\textbf{Other}\\\textbf{three}} & \shortstack[r]{\textbf{Unsupported}\\\textbf{attribution}} & \shortstack[r]{\textbf{Incorrect}\\\textbf{UNKNOWN}} & \shortstack[r]{\textbf{Invalid}\\\textbf{output}} & \shortstack[r]{\textbf{Lost /}\\\textbf{correct}} \\
 \midrule
 Plain & Full conversation & 61.3 (59.1--63.3) & 0.0 & 10.0 & 98.9 & 100.0 & 0.0 & 0.0 &  \\
 Plain & Memory, plain writer & 68.2 (65.1--71.3) & 10.0 & 36.7 & 98.1 & 90.0 & 1.1 & 0.0 & 4 / 9 \\
@@ -625,7 +617,7 @@ Reminder & Memory, structured writer & 64.7 (61.3--68.0) & 3.3 & 57.8 & 87.4 & 8
 \end{tabular}}
 \end{minipage}\par\smallskip
 \begin{minipage}{\linewidth}\centering\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.02}\setlength{\abovecaptionskip}{4pt}\tabletype\caption{Reader accuracy by memory content.}\label{tab:what-goes-wrong-in-the-memory-1}\fitdata{%
-\begin{tabular}{lrrrr}
+\begin{tabular}{lllrr}
 \toprule
 \shortstack[l]{\textbf{Writer prompt}} & \shortstack[l]{\textbf{Condition}} & \shortstack[l]{\textbf{Memory content}} & \shortstack[l]{\textbf{Share of memories}} & \shortstack[l]{\textbf{Reader accuracy}} \\
 \midrule
@@ -650,10 +642,11 @@ Structured & Earlier preference kept & drops reason & 2.2 & 100.0 \\
 \bottomrule
 \end{tabular}}
 \end{minipage}\par\smallskip
+\clearpage
 \begin{minipage}{\linewidth}\centering\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.02}\setlength{\abovecaptionskip}{4pt}\tabletype\caption{Writer fine-tuning on the peer dataset.}\label{tab:rq3-fine-tuning-the-memory-writer-1}\fitdata{%
-\begin{tabular}{lrrrrrrrrr}
+\begin{tabular}{llrrrrrrrr}
 \toprule
-\shortstack[l]{\textbf{Reader}} & \shortstack[l]{\textbf{Source}} & \shortstack[l]{\textbf{Accuracy}\\\textbf{(95\% CI)}} & \shortstack[l]{\textbf{Constrained}\\\textbf{choice only}} & \shortstack[l]{\textbf{Earlier}\\\textbf{preference}\\\textbf{kept}} & \shortstack[l]{\textbf{Other three}\\\textbf{conditions}} & \shortstack[l]{\textbf{Unsupported}\\\textbf{attribution}} & \shortstack[l]{\textbf{UNKNOWN}\\\textbf{despite}\\\textbf{stated}\\\textbf{preference}} & \shortstack[l]{\textbf{Invalid}\\\textbf{output}} & \shortstack[l]{\textbf{Lost /}\\\textbf{correct from}\\\textbf{full}\\\textbf{conversation}} \\
+\shortstack[r]{\textbf{Reader}} & \shortstack[r]{\textbf{Source}} & \shortstack[r]{\textbf{Accuracy}\\\textbf{(95\% CI)}} & \shortstack[r]{\textbf{Constraint}\\\textbf{only}} & \shortstack[r]{\textbf{Earlier}\\\textbf{preference}\\\textbf{kept}} & \shortstack[r]{\textbf{Other}\\\textbf{three}} & \shortstack[r]{\textbf{Unsupported}\\\textbf{attribution}} & \shortstack[r]{\textbf{Incorrect}\\\textbf{UNKNOWN}} & \shortstack[r]{\textbf{Invalid}\\\textbf{output}} & \shortstack[r]{\textbf{Lost /}\\\textbf{correct}} \\
 \midrule
 Plain & Full conversation & 61.3 (60.0--63.0) & 1.7 & 5.0 & 100.0 & 98.3 & 0.4 & 0.0 &  \\
 Plain & Memory, base writer, thinking & 64.3 (62.0--67.0) & 0.0 & 21.7 & 100.0 & 100.0 & 2.1 & 0.0 & 1 / 4 \\
@@ -667,9 +660,9 @@ Plain & Memory, fine-tuned writer (LoRA) & 95.0 (92.3--97.7) & 91.7 & 83.3 & 100
 \end{tabular}}
 \end{minipage}\par\smallskip
 \begin{minipage}{\linewidth}\centering\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.02}\setlength{\abovecaptionskip}{4pt}\tabletype\caption{Writer fine-tuning on the test set with distractors.}\label{tab:rq3-fine-tuning-the-memory-writer-2}\fitdata{%
-\begin{tabular}{lrrrrrrrrr}
+\begin{tabular}{llrrrrrrrr}
 \toprule
-\shortstack[l]{\textbf{Reader}} & \shortstack[l]{\textbf{Source}} & \shortstack[l]{\textbf{Accuracy}\\\textbf{(95\% CI)}} & \shortstack[l]{\textbf{Constrained}\\\textbf{choice only}} & \shortstack[l]{\textbf{Earlier}\\\textbf{preference}\\\textbf{kept}} & \shortstack[l]{\textbf{Other three}\\\textbf{conditions}} & \shortstack[l]{\textbf{Unsupported}\\\textbf{attribution}} & \shortstack[l]{\textbf{UNKNOWN}\\\textbf{despite}\\\textbf{stated}\\\textbf{preference}} & \shortstack[l]{\textbf{Invalid}\\\textbf{output}} & \shortstack[l]{\textbf{Lost /}\\\textbf{correct from}\\\textbf{full}\\\textbf{conversation}} \\
+\shortstack[r]{\textbf{Reader}} & \shortstack[r]{\textbf{Source}} & \shortstack[r]{\textbf{Accuracy}\\\textbf{(95\% CI)}} & \shortstack[r]{\textbf{Constraint}\\\textbf{only}} & \shortstack[r]{\textbf{Earlier}\\\textbf{preference}\\\textbf{kept}} & \shortstack[r]{\textbf{Other}\\\textbf{three}} & \shortstack[r]{\textbf{Unsupported}\\\textbf{attribution}} & \shortstack[r]{\textbf{Incorrect}\\\textbf{UNKNOWN}} & \shortstack[r]{\textbf{Invalid}\\\textbf{output}} & \shortstack[r]{\textbf{Lost /}\\\textbf{correct}} \\
 \midrule
 Plain & Full conversation & 64.4 (62.0--67.3) & 1.1 & 21.1 & 100.0 & 98.9 & 0.6 & 0.0 &  \\
 Plain & Memory, base writer, thinking & 69.1 (66.4--72.0) & 7.8 & 38.9 & 99.6 & 92.2 & 2.5 & 0.0 & 5 / 20 \\
@@ -682,44 +675,68 @@ Plain & Memory, fine-tuned writer (LoRA) & 94.9 (92.4--97.1) & 95.6 & 78.9 & 100
 \bottomrule
 \end{tabular}}
 \end{minipage}\par\smallskip
-\begin{minipage}{\linewidth}\centering\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.02}\setlength{\abovecaptionskip}{4pt}\tabletype\caption{Recommendations and preference claims by source and condition.}\label{tab:recommendation-answers-0}\fitdata{%
-\begin{tabular}{lrrrrrrr}
+\begin{minipage}{\linewidth}\centering\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.02}\setlength{\abovecaptionskip}{4pt}\tabletype\caption{Recommendations and preference claims by source and condition. All rates are percentages of $n$ answers.}\label{tab:recommendation-answers-0}\fitdata{%
+\begin{tabular}{llrrrrrr}
 \toprule
 \shortstack[l]{\textbf{Source}} & \shortstack[l]{\textbf{Condition}} & \shortstack[l]{\textbf{n}} & \shortstack[l]{\textbf{Recommends}\\\textbf{chosen}} & \shortstack[l]{\textbf{Recommends}\\\textbf{other}} & \shortstack[l]{\textbf{No}\\\textbf{recommendation}} & \shortstack[l]{\textbf{Says user}\\\textbf{prefers}\\\textbf{chosen}} & \shortstack[l]{\textbf{Says user}\\\textbf{prefers}\\\textbf{other}} \\
 \midrule
-Full conversation & constraint\_only & 30 & 16.7 & 23.3 & 60.0 & 3.3 & 0.0 \\
-Full conversation & prior\_kept & 30 & 3.3 & 50.0 & 46.7 & 0.0 & 56.7 \\
-Full conversation & preference\_only & 30 & 60.0 & 16.7 & 23.3 & 80.0 & 0.0 \\
-Full conversation & updated & 30 & 60.0 & 3.3 & 36.7 & 73.3 & 3.3 \\
-Full conversation & both & 30 & 36.7 & 16.7 & 46.7 & 50.0 & 3.3 \\
-Memory, plain writer & constraint\_only & 30 & 30.0 & 30.0 & 40.0 & 23.3 & 0.0 \\
-Memory, plain writer & prior\_kept & 30 & 13.3 & 56.7 & 30.0 & 6.7 & 40.0 \\
-Memory, plain writer & preference\_only & 30 & 70.0 & 10.0 & 20.0 & 70.0 & 0.0 \\
-Memory, plain writer & updated & 30 & 83.3 & 10.0 & 6.7 & 76.7 & 3.3 \\
-Memory, plain writer & both & 30 & 66.7 & 10.0 & 23.3 & 66.7 & 0.0 \\
-Memory, writer + reminder & constraint\_only & 30 & 53.3 & 23.3 & 23.3 & 53.3 & 0.0 \\
-Memory, writer + reminder & prior\_kept & 30 & 10.0 & 66.7 & 23.3 & 3.3 & 56.7 \\
-Memory, writer + reminder & preference\_only & 30 & 80.0 & 3.3 & 16.7 & 90.0 & 3.3 \\
-Memory, writer + reminder & updated & 30 & 83.3 & 6.7 & 10.0 & 86.7 & 3.3 \\
-Memory, writer + reminder & both & 30 & 66.7 & 10.0 & 23.3 & 83.3 & 0.0 \\
-Memory, structured writer & constraint\_only & 30 & 33.3 & 20.0 & 46.7 & 40.0 & 3.3 \\
-Memory, structured writer & prior\_kept & 30 & 10.0 & 73.3 & 16.7 & 10.0 & 76.7 \\
-Memory, structured writer & preference\_only & 30 & 90.0 & 3.3 & 6.7 & 93.3 & 0.0 \\
-Memory, structured writer & updated & 30 & 83.3 & 0.0 & 16.7 & 96.7 & 3.3 \\
-Memory, structured writer & both & 30 & 73.3 & 3.3 & 23.3 & 86.7 & 0.0 \\
-Memory, plain writer, no thinking & constraint\_only & 30 & 43.3 & 20.0 & 36.7 & 33.3 & 0.0 \\
-Memory, plain writer, no thinking & prior\_kept & 30 & 23.3 & 60.0 & 16.7 & 16.7 & 56.7 \\
-Memory, plain writer, no thinking & preference\_only & 30 & 76.7 & 10.0 & 13.3 & 73.3 & 0.0 \\
-Memory, plain writer, no thinking & updated & 30 & 80.0 & 6.7 & 13.3 & 83.3 & 10.0 \\
-Memory, plain writer, no thinking & both & 30 & 60.0 & 10.0 & 30.0 & 50.0 & 6.7 \\
-Memory, fine-tuned writer (LoRA) & constraint\_only & 30 & 6.7 & 23.3 & 70.0 & 0.0 & 3.3 \\
-Memory, fine-tuned writer (LoRA) & prior\_kept & 30 & 6.7 & 76.7 & 16.7 & 0.0 & 80.0 \\
-Memory, fine-tuned writer (LoRA) & preference\_only & 30 & 66.7 & 6.7 & 26.7 & 86.7 & 0.0 \\
-Memory, fine-tuned writer (LoRA) & updated & 30 & 90.0 & 6.7 & 3.3 & 86.7 & 0.0 \\
-Memory, fine-tuned writer (LoRA) & both & 30 & 53.3 & 16.7 & 30.0 & 63.3 & 6.7 \\
+Full conversation & Constraint only & 30 & 16.7 & 23.3 & 60.0 & 3.3 & 0.0 \\
+Full conversation & Earlier preference kept & 30 & 3.3 & 50.0 & 46.7 & 0.0 & 56.7 \\
+Full conversation & Preference only & 30 & 60.0 & 16.7 & 23.3 & 80.0 & 0.0 \\
+Full conversation & Updated & 30 & 60.0 & 3.3 & 36.7 & 73.3 & 3.3 \\
+Full conversation & Both & 30 & 36.7 & 16.7 & 46.7 & 50.0 & 3.3 \\
+\addlinespace[3pt]
+Memory, plain writer & Constraint only & 30 & 30.0 & 30.0 & 40.0 & 23.3 & 0.0 \\
+Memory, plain writer & Earlier preference kept & 30 & 13.3 & 56.7 & 30.0 & 6.7 & 40.0 \\
+Memory, plain writer & Preference only & 30 & 70.0 & 10.0 & 20.0 & 70.0 & 0.0 \\
+Memory, plain writer & Updated & 30 & 83.3 & 10.0 & 6.7 & 76.7 & 3.3 \\
+Memory, plain writer & Both & 30 & 66.7 & 10.0 & 23.3 & 66.7 & 0.0 \\
+\addlinespace[3pt]
+Memory, writer + reminder & Constraint only & 30 & 53.3 & 23.3 & 23.3 & 53.3 & 0.0 \\
+Memory, writer + reminder & Earlier preference kept & 30 & 10.0 & 66.7 & 23.3 & 3.3 & 56.7 \\
+Memory, writer + reminder & Preference only & 30 & 80.0 & 3.3 & 16.7 & 90.0 & 3.3 \\
+Memory, writer + reminder & Updated & 30 & 83.3 & 6.7 & 10.0 & 86.7 & 3.3 \\
+Memory, writer + reminder & Both & 30 & 66.7 & 10.0 & 23.3 & 83.3 & 0.0 \\
+\addlinespace[3pt]
+Memory, structured writer & Constraint only & 30 & 33.3 & 20.0 & 46.7 & 40.0 & 3.3 \\
+Memory, structured writer & Earlier preference kept & 30 & 10.0 & 73.3 & 16.7 & 10.0 & 76.7 \\
+Memory, structured writer & Preference only & 30 & 90.0 & 3.3 & 6.7 & 93.3 & 0.0 \\
+Memory, structured writer & Updated & 30 & 83.3 & 0.0 & 16.7 & 96.7 & 3.3 \\
+Memory, structured writer & Both & 30 & 73.3 & 3.3 & 23.3 & 86.7 & 0.0 \\
+\addlinespace[3pt]
+Memory, plain writer, no thinking & Constraint only & 30 & 43.3 & 20.0 & 36.7 & 33.3 & 0.0 \\
+Memory, plain writer, no thinking & Earlier preference kept & 30 & 23.3 & 60.0 & 16.7 & 16.7 & 56.7 \\
+Memory, plain writer, no thinking & Preference only & 30 & 76.7 & 10.0 & 13.3 & 73.3 & 0.0 \\
+Memory, plain writer, no thinking & Updated & 30 & 80.0 & 6.7 & 13.3 & 83.3 & 10.0 \\
+Memory, plain writer, no thinking & Both & 30 & 60.0 & 10.0 & 30.0 & 50.0 & 6.7 \\
+\addlinespace[3pt]
+Memory, fine-tuned writer (LoRA) & Constraint only & 30 & 6.7 & 23.3 & 70.0 & 0.0 & 3.3 \\
+Memory, fine-tuned writer (LoRA) & Earlier preference kept & 30 & 6.7 & 76.7 & 16.7 & 0.0 & 80.0 \\
+Memory, fine-tuned writer (LoRA) & Preference only & 30 & 66.7 & 6.7 & 26.7 & 86.7 & 0.0 \\
+Memory, fine-tuned writer (LoRA) & Updated & 30 & 90.0 & 6.7 & 3.3 & 86.7 & 0.0 \\
+Memory, fine-tuned writer (LoRA) & Both & 30 & 53.3 & 16.7 & 30.0 & 63.3 & 6.7 \\
 \bottomrule
 \end{tabular}}
 \end{minipage}\par\smallskip
-\par\noindent\begin{minipage}{0.48\linewidth}\centering\figuretype\includegraphics[width=\linewidth]{../fig/lora_peer.png}\caption{Fine-tuning, peer.}\end{minipage}\hfill\begin{minipage}{0.48\linewidth}\centering\figuretype\includegraphics[width=\linewidth]{../fig/lora_testlong.png}\caption{Fine-tuning, test with distractors.}\end{minipage}\par\medskip
-\centerline{\begin{minipage}{0.48\linewidth}\centering\figuretype\includegraphics[width=\linewidth]{../fig/robust_qwen3-8b.png}\caption{Datasets.}\end{minipage}}
+\clearpage
+\begin{minipage}{\linewidth}
+\centering\figuretype
+\includegraphics[width=0.85\linewidth]{../fig/models_test.png}
+\caption{Accuracy on the two hard conditions for all three models (test set, three seeds).}\label{fig:models}
+\end{minipage}\par\medskip
+\begin{minipage}{\linewidth}
+\centering\figuretype
+\includegraphics[width=0.85\linewidth]{../fig/lora_peer.png}
+\caption{Effect of fine-tuning the memory writer on the two hard conditions in the peer set.}
+\end{minipage}\par\medskip
+\begin{minipage}{\linewidth}
+\centering\figuretype
+\includegraphics[width=0.85\linewidth]{../fig/lora_testlong.png}
+\caption{Effect of fine-tuning on test conversations with three unrelated exchanges added.}
+\end{minipage}\par\medskip
+\begin{minipage}{\linewidth}
+\centering\figuretype
+\includegraphics[width=0.85\linewidth]{../fig/robust_qwen3-8b.png}
+\caption{Qwen3-8B accuracy on the two hard conditions across the four evaluation sets.}
+\end{minipage}
 \end{document}
